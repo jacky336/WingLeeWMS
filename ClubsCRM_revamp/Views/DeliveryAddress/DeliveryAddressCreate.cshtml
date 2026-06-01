@@ -1,0 +1,433 @@
+﻿@model ClubsCRM.Model.Model.Table.DeliveryAddress
+
+
+@Styles.Render("~/AdminLTE/plugins/datatables/css")
+@Styles.Render("~/AdminLTE/plugins/datetimepicker/css")
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        Create Delivery Address
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="@Url.Action("Index", "DeliveryAddress",new {nav=1 })"><i class="fa fa-folder"></i>Delivery Address</a></li>
+        <li>Create Channel</li>
+    </ol>
+</section>
+<!-- Main content -->
+@using (Html.BeginForm("DeliveryAddressCreate", "DeliveryAddress", FormMethod.Post, new
+{
+    enctype = "multipart/form-data",
+    id = "myForm"
+}))
+{
+    <section class="content">
+        @if (ViewBag.Error == false)
+        {
+            <div class="alert alert-success alert-dismissible">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="icon fa fa-check"></i> Success!</h4>
+                @Html.Raw(ViewBag.Message)
+            </div>
+        }
+        else if (ViewBag.Error == true)
+        {
+            <div class="alert alert-danger alert-dismissible">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="icon fa fa-ban"></i> Fail!</h4>
+                @Html.Raw(ViewBag.Message)
+            </div>
+        }
+
+
+
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="box">
+                    <div class="box-body">
+                        <div class="form-group">
+                            <label class="required">
+                                Company
+                            </label>
+                            @Html.TextBoxFor(m => m.Company, new { @class = "create_inputbox form-control" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">
+                                Remarks
+                            </label>
+                            @Html.TextAreaFor(m => m.Remarks, new { @class = "create_inputbox form-control", rows = 10, columns = 40 })
+                        </div>
+                    </div>
+                </div>
+
+                <label class="required" style="display: block;">
+                    Invoice Information
+                </label>
+                <div class="box">
+                    <div class="box-body">
+                        <div class="form-group">
+                            <label class="required">
+                                Contact Person
+                            </label>
+                            @Html.TextBoxFor(m => m.InvContact, new { @class = "create_inputbox form-control" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">
+                                Address
+                            </label>
+                            @Html.TextAreaFor(m => m.InvAddress, new { @class = "create_inputbox form-control", rows = 10, columns = 40 })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">
+                                WL1Invoice Region
+                            </label>
+                            <select id="InvRegion" name="InvRegion" class="create_inputbox form-control">
+                                <option value=""></option>
+                                <option value="WL1|ANY 00">Anywhere</option>
+                                <option value="WL1|CN 00">China 中國</option>
+                                <option value="WL1|CNBJ 00">China - Beijing 中國北京</option>
+                                <option value="WL1|CNDG 01">China - Dong Guan 中國東莞</option>
+                                <option value="WL1|CNGZ 00">China - Guangzhou 中國廣州</option>
+                                <option value="WL1|CNQD 01">China - Qingdao 中國青島</option>
+                                <option value="WL1|CNSZ 01">China - Shenzhen 中國深圳</option>
+                                <option value="WL1|CNZZ 01">China - Suzhou 中國蘇州</option>
+                                <option value="WL1|HK 28">Aberdeen – 香港仔</option>
+                                <option value="WL1|HK 23">Admiralty – 金鍾</option>
+                                <option value="WL1|HK 14">Causeway Bay – 銅鑼灣</option>
+                                <option value="WL1|HK 22">Central – 中環</option>
+                                <option value="WL1|HK 03">Chai Wan – 柴灣</option>
+                                <option value="WL1|HK 18">Cheung Chau – 長洲</option>
+                                <option value="WL1|HK 19">Discovery Bay – 愉景灣</option>
+                                <option value="WL1|HK 10">Fortress Hill – 炮台山</option>
+                                <option value="WL1|HK 13">Happy Valley – 快活谷</option>
+                                <option value="WL1|HK 04">Heng Fa Chuen – 杏花村</option>
+                                <option value="WL1|HK 00">Hong Kong - 香港</option>
+                                <option value="WL1|HK 24">Kenny Town – 堅尼地城</option>
+                                <option value="WL1|HK 16">Lamma Island – 南丫島</option>
+                                <option value="WL1|HK 17">Lantau Island – 大嶼山</option>
+                                <option value="WL1|HK 25">Mid Level – 半山</option>
+                                <option value="WL1|HK 09">North Point – 北角</option>
+                                <option value="WL1|HK 27">Pok Fu Lam – 薄扶林</option>
+                                <option value="WL1|HK 08">Quarry Bay–魚涌</option>
+                                <option value="WL1|HK 29">Repluse Bay – 淺水灣</option>
+                                <option value="WL1|HK 31">Sai Wan - 西環</option>
+                                <option value="WL1|HK 06">Sai Wan Ho –西灣河</option>
+                                <option value="WL1|HK 21">Sai Ying Pun – 西營盤</option>
+                                <option value="WL1|HK 05">Shau Kei Wan -  筲箕灣</option>
+                                <option value="WL1|HK 01">Shek O – 石澳</option>
+                                <option value="WL1|HK 32">Shek Tong Tsui - 石塘咀</option>
+                                <option value="WL1|HK 20">Sheung Wan – 上環</option>
+                                <option value="WL1|HK 02">Siu Sai Wan  - 小西灣</option>
+                                <option value="WL1|HK 30">Stanley – 赤柱</option>
+                                <option value="WL1|HK 12">Tai Hang – 大坑</option>
+                                <option value="WL1|HK 07">Tai Koo – 太古</option>
+                                <option value="WL1|HK 26">The Peak – 山頂</option>
+                                <option value="WL1|HK 11">Tin Hau – 天后</option>
+                                <option value="WL1|HK 15">Wan Chai – 灣仔</option>
+                                <option value="WL1|KL 02">Cheung Sha Wan – 長沙灣</option>
+                                <option value="WL1|KL 25">Choi Hung – 彩虹</option>
+                                <option value="WL1|KL 32">Clear Water Bay – 清水灣</option>
+                                <option value="WL1|KL 24">Diamond Hill – 鑽石山</option>
+                                <option value="WL1|KL 14">Ho Man Tin – 何文田</option>
+                                <option value="WL1|KL 12">Hung Hom – 紅磡</option>
+                                <option value="WL1|KL 10">Jordan – 佐敦</option>
+                                <option value="WL1|KL 23">Kai Tak – 啟德</option>
+                                <option value="WL1|KL 26">Kowloon Bay – 九龍灣</option>
+                                <option value="WL1|KL 19">Kowloon City – 九龍城</option>
+                                <option value="WL1|KL 16">Kowloon Tong – 九龍塘</option>
+                                <option value="WL1|KL 29">Kwun Tong  - 官塘</option>
+                                <option value="WL1|KL 03">Lai Chi Kok – 荔枝角</option>
+                                <option value="WL1|KL 30">Lam Tin – 籃田</option>
+                                <option value="WL1|KL 18">Lok Fu – 樂富</option>
+                                <option value="WL1|KL 01">Mei Foo – 美孚</option>
+                                <option value="WL1|KL 08">Mong Kok – 旺角</option>
+                                <option value="WL1|KL 28">Ngau Tau Kok – 牛頭角</option>
+                                <option value="WL1|KL 31">Pak Sha Wan – 白沙灣</option>
+                                <option value="WL1|KL 06">Prince Edward – 太子</option>
+                                <option value="WL1|KL 20">San Po Kong – 新浦崗</option>
+                                <option value="WL1|KL 05">Sham Shui Po – 深水土步</option>
+                                <option value="WL1|KL 04">Shek Kip Mei – 石峽尾</option>
+                                <option value="WL1|KL 27">Shun Lee – 順利</option>
+                                <option value="WL1|KL 07">Tai Kok Tsui – 大角咀</option>
+                                <option value="WL1|KL 13">To Kwa Wan – 土瓜灣</option>
+                                <option value="WL1|KL 33">Tseung Kwan O – 將軍澳</option>
+                                <option value="WL1|KL 11">Tsim Sha Tsui – 尖沙咀</option>
+                                <option value="WL1|KL 22">Tsz Wan Shan -慈雲山</option>
+                                <option value="WL1|KL 15">Wang Tau Hom – 橫頭磡</option>
+                                <option value="WL1|KL 21">Wong Tai Sin -黃大仙</option>
+                                <option value="WL1|KL 09">Yau Ma Tei – 油麻地</option>
+                                <option value="WL1|KL 34">Yau Tong – 油塘</option>
+                                <option value="WL1|KL 17">Yau Yat Chuen  – 又一村</option>
+                                <option value="WL1|NA 9">Hong Kong</option>
+                                <option value="WL1|NA 0">Japan</option>
+                                <option value="WL1|NT 14">Chep Lap Kok – 赤立角</option>
+                                <option value="WL1|NT 20">Chinese University – 中文大學</option>
+                                <option value="WL1|NT 11">Fairview  Park – 錦繡花園</option>
+                                <option value="WL1|NT 22">Fanling – 粉嶺</option>
+                                <option value="WL1|NT 18">Fotan – 火炭</option>
+                                <option value="WL1|NT 03">Kwai Chung – 葵涌</option>
+                                <option value="WL1|NT 04">Lai King – 荔景</option>
+                                <option value="WL1|NT 24">Lok Ma Chau – 落馬洲</option>
+                                <option value="WL1|NT 19">Ma On Shan – 馬鞍山</option>
+                                <option value="WL1|NT 15">Ma Wan – 馬灣</option>
+                                <option value="WL1|NT 08">Ping Shan – 屏山</option>
+                                <option value="WL1|NT 25">Sai Kung – 西貢</option>
+                                <option value="WL1|NT 12">Sha Tau Kok – 沙頭角</option>
+                                <option value="WL1|NT 05">Sham Tseng – 深井</option>
+                                <option value="WL1|NT 17">Shatin – 沙田</option>
+                                <option value="WL1|NT 10">Shek Kong – 石崗</option>
+                                <option value="WL1|NT 23">Sheung Shui – 上水</option>
+                                <option value="WL1|NT 06">Tai Lam Chung – 大欖涌</option>
+                                <option value="WL1|NT 21">Tai Po – 大埔</option>
+                                <option value="WL1|NT 16">Tai Wai - 大圍</option>
+                                <option value="WL1|NT 27">Tin Shui Wai 天水圍</option>
+                                <option value="WL1|NT 02">Tsing Yi – 青衣</option>
+                                <option value="WL1|NT 01">Tsuen Wan – 荃灣</option>
+                                <option value="WL1|NT 07">Tuen Mun – 屯門</option>
+                                <option value="WL1|NT 26">Tung Chung - 東涌</option>
+                                <option value="WL1|NT 09">Yuen Long – 元朗</option>
+                                <option value="WL1|PH 00">Philippines 菲律賓</option>
+                                <option value="WL1|TH NA">Thailand 泰國</option>
+                                <option value="WL1|TW 01">Taiwan 台灣</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-sm-12 col-xs-12">
+                                    <label class="required" style="display: block;">
+                                        Telephone
+                                    </label>
+                                    <div style="display: flex; align-items: center; gap: 5px;">
+                                        @Html.TextBoxFor(m => m.InvTelCode, new { @class = "form-control only-numbers", @style = "width: 100px;", @placeholder = "852", @inputmode = "numeric", @pattern = "[0-9]*" })
+                                        <span>-</span>
+                                        @Html.TextBoxFor(m => m.InvTel, new { @class = "form-control only-numbers", @style = "flex-grow: 1; max-width: 250px;", @inputmode = "numeric", @pattern = "[0-9]*" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-sm-12 col-xs-12">
+                                    <label class="required" style="display: block;">
+                                        Fax No
+                                    </label>
+                                    <div style="display: flex; align-items: center; gap: 5px;">
+                                        @Html.TextBoxFor(m => m.InvFaxCode, new { @class = "form-control only-numbers", @style = "width: 100px;", @placeholder = "852", @inputmode = "numeric", @pattern = "[0-9]*" })
+                                        <span>-</span>
+                                        @Html.TextBoxFor(m => m.InvFax, new { @class = "form-control only-numbers", @style = "flex-grow: 1; max-width: 250px;", @inputmode = "numeric", @pattern = "[0-9]*" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <label class="required" style="display: block;">
+                    Delivery Information
+                </label>
+                <div class="box">
+
+                    <div class="box-body">
+                        <div class="form-group">
+                            <label class="required">
+                                Contact Person
+                            </label>
+                            @Html.TextBoxFor(m => m.DelContact, new { @class = "create_inputbox form-control" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">
+                                Address
+                            </label>
+                            @Html.TextAreaFor(m => m.DelAddress, new { @class = "create_inputbox form-control", rows = 10, columns = 40 })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">
+                                WL1Delivery Route
+                            </label>
+                            <select id="DelRoute" name="DelRoute" class="create_inputbox form-control">
+                                <option value=""></option>
+                                <option value="WL1|ANY 00">Anywhere</option>
+                                <option value="WL1|CN 00">China 中國</option>
+                                <option value="WL1|CNBJ 00">China - Beijing 中國北京</option>
+                                <option value="WL1|CNDG 01">China - Dong Guan 中國東莞</option>
+                                <option value="WL1|CNGZ 00">China - Guangzhou 中國廣州</option>
+                                <option value="WL1|CNQD 01">China - Qingdao 中國青島</option>
+                                <option value="WL1|CNSZ 01">China - Shenzhen 中國深圳</option>
+                                <option value="WL1|CNZZ 01">China - Suzhou 中國蘇州</option>
+                                <option value="WL1|HK 28">Aberdeen – 香港仔</option>
+                                <option value="WL1|HK 23">Admiralty – 金鍾</option>
+                                <option value="WL1|HK 14">Causeway Bay – 銅鑼灣</option>
+                                <option value="WL1|HK 22">Central – 中環</option>
+                                <option value="WL1|HK 03">Chai Wan – 柴灣</option>
+                                <option value="WL1|HK 18">Cheung Chau – 長洲</option>
+                                <option value="WL1|HK 19">Discovery Bay – 愉景灣</option>
+                                <option value="WL1|HK 10">Fortress Hill – 炮台山</option>
+                                <option value="WL1|HK 13">Happy Valley – 快活谷</option>
+                                <option value="WL1|HK 04">Heng Fa Chuen – 杏花村</option>
+                                <option value="WL1|HK 00">Hong Kong - 香港</option>
+                                <option value="WL1|HK 24">Kenny Town – 堅尼地城</option>
+                                <option value="WL1|HK 16">Lamma Island – 南丫島</option>
+                                <option value="WL1|HK 17">Lantau Island – 大嶼山</option>
+                                <option value="WL1|HK 25">Mid Level – 半山</option>
+                                <option value="WL1|HK 09">North Point – 北角</option>
+                                <option value="WL1|HK 27">Pok Fu Lam – 薄扶林</option>
+                                <option value="WL1|HK 08">Quarry Bay–魚涌</option>
+                                <option value="WL1|HK 29">Repluse Bay – 淺水灣</option>
+                                <option value="WL1|HK 31">Sai Wan - 西環</option>
+                                <option value="WL1|HK 06">Sai Wan Ho –西灣河</option>
+                                <option value="WL1|HK 21">Sai Ying Pun – 西營盤</option>
+                                <option value="WL1|HK 05">Shau Kei Wan -  筲箕灣</option>
+                                <option value="WL1|HK 01">Shek O – 石澳</option>
+                                <option value="WL1|HK 32">Shek Tong Tsui - 石塘咀</option>
+                                <option value="WL1|HK 20">Sheung Wan – 上環</option>
+                                <option value="WL1|HK 02">Siu Sai Wan  - 小西灣</option>
+                                <option value="WL1|HK 30">Stanley – 赤柱</option>
+                                <option value="WL1|HK 12">Tai Hang – 大坑</option>
+                                <option value="WL1|HK 07">Tai Koo – 太古</option>
+                                <option value="WL1|HK 26">The Peak – 山頂</option>
+                                <option value="WL1|HK 11">Tin Hau – 天后</option>
+                                <option value="WL1|HK 15">Wan Chai – 灣仔</option>
+                                <option value="WL1|KL 02">Cheung Sha Wan – 長沙灣</option>
+                                <option value="WL1|KL 25">Choi Hung – 彩虹</option>
+                                <option value="WL1|KL 32">Clear Water Bay – 清水灣</option>
+                                <option value="WL1|KL 24">Diamond Hill – 鑽石山</option>
+                                <option value="WL1|KL 14">Ho Man Tin – 何文田</option>
+                                <option value="WL1|KL 12">Hung Hom – 紅磡</option>
+                                <option value="WL1|KL 10">Jordan – 佐敦</option>
+                                <option value="WL1|KL 23">Kai Tak – 啟德</option>
+                                <option value="WL1|KL 26">Kowloon Bay – 九龍灣</option>
+                                <option value="WL1|KL 19">Kowloon City – 九龍城</option>
+                                <option value="WL1|KL 16">Kowloon Tong – 九龍塘</option>
+                                <option value="WL1|KL 29">Kwun Tong  - 官塘</option>
+                                <option value="WL1|KL 03">Lai Chi Kok – 荔枝角</option>
+                                <option value="WL1|KL 30">Lam Tin – 籃田</option>
+                                <option value="WL1|KL 18">Lok Fu – 樂富</option>
+                                <option value="WL1|KL 01">Mei Foo – 美孚</option>
+                                <option value="WL1|KL 08">Mong Kok – 旺角</option>
+                                <option value="WL1|KL 28">Ngau Tau Kok – 牛頭角</option>
+                                <option value="WL1|KL 31">Pak Sha Wan – 白沙灣</option>
+                                <option value="WL1|KL 06">Prince Edward – 太子</option>
+                                <option value="WL1|KL 20">San Po Kong – 新浦崗</option>
+                                <option value="WL1|KL 05">Sham Shui Po – 深水土步</option>
+                                <option value="WL1|KL 04">Shek Kip Mei – 石峽尾</option>
+                                <option value="WL1|KL 27">Shun Lee – 順利</option>
+                                <option value="WL1|KL 07">Tai Kok Tsui – 大角咀</option>
+                                <option value="WL1|KL 13">To Kwa Wan – 土瓜灣</option>
+                                <option value="WL1|KL 33">Tseung Kwan O – 將軍澳</option>
+                                <option value="WL1|KL 11">Tsim Sha Tsui – 尖沙咀</option>
+                                <option value="WL1|KL 22">Tsz Wan Shan -慈雲山</option>
+                                <option value="WL1|KL 15">Wang Tau Hom – 橫頭磡</option>
+                                <option value="WL1|KL 21">Wong Tai Sin -黃大仙</option>
+                                <option value="WL1|KL 09">Yau Ma Tei – 油麻地</option>
+                                <option value="WL1|KL 34">Yau Tong – 油塘</option>
+                                <option value="WL1|KL 17">Yau Yat Chuen  – 又一村</option>
+                                <option value="WL1|NA 9">Hong Kong</option>
+                                <option value="WL1|NA 0">Japan</option>
+                                <option value="WL1|NT 14">Chep Lap Kok – 赤立角</option>
+                                <option value="WL1|NT 20">Chinese University – 中文大學</option>
+                                <option value="WL1|NT 11">Fairview  Park – 錦繡花園</option>
+                                <option value="WL1|NT 22">Fanling – 粉嶺</option>
+                                <option value="WL1|NT 18">Fotan – 火炭</option>
+                                <option value="WL1|NT 03">Kwai Chung – 葵涌</option>
+                                <option value="WL1|NT 04">Lai King – 荔景</option>
+                                <option value="WL1|NT 24">Lok Ma Chau – 落馬洲</option>
+                                <option value="WL1|NT 19">Ma On Shan – 馬鞍山</option>
+                                <option value="WL1|NT 15">Ma Wan – 馬灣</option>
+                                <option value="WL1|NT 08">Ping Shan – 屏山</option>
+                                <option value="WL1|NT 25">Sai Kung – 西貢</option>
+                                <option value="WL1|NT 12">Sha Tau Kok – 沙頭角</option>
+                                <option value="WL1|NT 05">Sham Tseng – 深井</option>
+                                <option value="WL1|NT 17">Shatin – 沙田</option>
+                                <option value="WL1|NT 10">Shek Kong – 石崗</option>
+                                <option value="WL1|NT 23">Sheung Shui – 上水</option>
+                                <option value="WL1|NT 06">Tai Lam Chung – 大欖涌</option>
+                                <option value="WL1|NT 21">Tai Po – 大埔</option>
+                                <option value="WL1|NT 16">Tai Wai - 大圍</option>
+                                <option value="WL1|NT 27">Tin Shui Wai 天水圍</option>
+                                <option value="WL1|NT 02">Tsing Yi – 青衣</option>
+                                <option value="WL1|NT 01">Tsuen Wan – 荃灣</option>
+                                <option value="WL1|NT 07">Tuen Mun – 屯門</option>
+                                <option value="WL1|NT 26">Tung Chung - 東涌</option>
+                                <option value="WL1|NT 09">Yuen Long – 元朗</option>
+                                <option value="WL1|PH 00">Philippines 菲律賓</option>
+                                <option value="WL1|TH NA">Thailand 泰國</option>
+                                <option value="WL1|TW 01">Taiwan 台灣</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-sm-12 col-xs-12">
+                                    <label class="required" style="display: block;">
+                                        Telephone
+                                    </label>
+                                    <div style="display: flex; align-items: center; gap: 5px;">
+                                        @Html.TextBoxFor(m => m.DelTelCode, new { @class = "form-control only-numbers", @style = "width: 100px;", @placeholder = "852", @inputmode = "numeric", @pattern = "[0-9]*" })
+                                        <span>-</span>
+                                        @Html.TextBoxFor(m => m.DelTel, new { @class = "form-control only-numbers", @style = "flex-grow: 1; max-width: 250px;", @inputmode = "numeric", @pattern = "[0-9]*" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-sm-12 col-xs-12">
+                                    <label class="required" style="display: block;">
+                                        Fax No
+                                    </label>
+                                    <div style="display: flex; align-items: center; gap: 5px;">
+                                        @Html.TextBoxFor(m => m.DelFaxCode, new { @class = "form-control only-numbers", @style = "width: 100px;", @placeholder = "852", @inputmode = "numeric", @pattern = "[0-9]*" })
+                                        <span>-</span>
+                                        @Html.TextBoxFor(m => m.DelFax, new { @class = "form-control only-numbers", @style = "flex-grow: 1; max-width: 250px;", @inputmode = "numeric", @pattern = "[0-9]*" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+                    <div class="row">
+                        <div class="box-body" style="margin-left:22px;">
+                            <button type="submit" class="btn btn-primary create_btn">Create</button>
+                            <button type="button" class="btn btn-primary" onclick="location.href = '@Url.Action("Index", "DeliveryAddress",new { isBack = 1 })'">Back</button>
+                        </div>
+                    </div>
+                    <!-- /.box-body -->
+                </div>
+                <!-- /.col -->
+                <!-- /.row -->
+</section>
+}
+<!-- /.content -->
+
+@section Scripts {
+    @Scripts.Render("~/AdminLTE/plugins/datatables/js")
+    @Scripts.Render("~/AdminLTE/plugins/datetimepicker/js")
+    @Scripts.Render("~/Scripts/Tables/Data")
+}
+<script type="text/javascript">
+
+
+
+    $('.only-numbers').on('input', function () {
+        let value = $(this).val();
+        // 清除所有非數字的字元
+        value = value.replace(/[^0-9]/g, '');
+        $(this).val(value);
+    });
+
+
+</script>

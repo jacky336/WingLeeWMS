@@ -1,0 +1,502 @@
+﻿@model ClubsCRM.Model.Model.Table.CRMWorkshopEnrollmentListViewModel
+
+
+@Styles.Render("~/AdminLTE/plugins/datatables/css")
+
+@{
+    ViewBag.Title = "Work Shop";
+}
+
+
+    <!-- Main content -->
+<section class="content-header">
+    <h1>
+        CRM Workshop Enrollment
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="@Url.Action("Index", "CRMWorkshop",new {nav=1 })"><i class="fa fa-folder"></i>CRM Workshop</a></li>
+        <li>CRM Workshop Enrollment</li>
+    </ol>
+</section>
+    <section class="content">
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="box">
+                    <div id="myForm" class="form-popup hidden">
+                        <div>
+                            <form class="form-container">
+                                <input type="hidden" value="" id="hf_enrollment_id" name="hf_enrollment_id"/>
+                                <label for="name">Ttile</label>
+                                <span class="form-control" id="info_title" name="info_title"></span>
+                                <br />
+                                <label for="name">Date</label>
+                                <select id="workshop_date" name="workshop_date" class="form-control" style="display:none"></select>
+                                <span class="form-control" id="info_date" name="info_date"></span> 
+                                <br />
+                                <label for="name">Location</label>
+                                <select id="workshop_location" name="workshop_location" class="form-control" style="display:none"></select>
+                                <span class="form-control" id="info_location" name="info_location"></span>
+                                <br />
+                                <label for="name">Timeslot</label>
+                                <select id="workshop_timeslot" name="workshop_timeslot" class="form-control" style="display:none"></select>
+                                <span class="form-control" id="info_timeslot" name="info_timeslot"></span>
+                                <br />
+                                <label for="name">First Name</label>
+                                <span class="form-control" id="info_FirstName" name="info_FirstName"></span>
+                                <br />
+                                <label for="name">Last Name</label>
+                                <span class="form-control" id="info_LastName" name="info_LastName"></span>
+                                <br />
+                                <label for="name">Email</label>
+                                <span class="form-control" id="info_email" name="info_email"></span>
+                                <br />
+                                <label for="name">Phone</label>
+                                <span class="form-control" id="info_phone" name="info_phone"></span>
+                                <br />
+                                <label for="name">Enrollment Date</label>
+                                <span class="form-control" id="info_enroll_timestamp" name="info_enroll_timestamp"></span>
+                                <br />
+                                <label for="name">Attend Status</label>
+                                <span class="form-control" id="info_attend_status" name="info_attend_status"></span>
+                                <br />
+                                <label for="name">Attend Date</label>
+                                <span class="form-control" id="info_attend_datetime" name="info_attend_datetime"></span>
+                                <br />
+                                <div class="btn-container">
+                                    <button id="form_close_btn" type="button" class="btn cancel" onclick="closeForm()">Close</button>
+                                    <button id="form_edit_btn" type="button" class="btn btn-primary update_btn">Edit</button>
+                                    <button id="form_save_btn" type="button" class="btn success update_btn" style="display:none">Save</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    @using (Html.BeginForm("Index", "CRMWorkshopEnrollment", FormMethod.Post))
+                    {
+                        <div class="box-body">
+
+                            <div class="col-xs-2">
+                                <label class="control-label">Workshop</label>
+                                <select class="form-control" id="title" name="title">
+                                    <option value="100">All</option>
+                                    @foreach (var workshop in Model.lstWorkshop)
+                                    {
+                                        if (workshop.id.ToString() == Model.title)
+                                        {
+                                            <option value="@workshop.id" selected>@workshop.title (@workshop.campaign_code)</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="@workshop.id">@workshop.title (@workshop.campaign_code)</option>
+                                        }
+
+                                    }
+                                </select>
+                            </div>
+
+                            <div class="col-xs-3">
+                                <label class="control-label">Email</label>
+                                @Html.TextBoxFor(m => m.email, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.email, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="col-xs-3">
+                                <label class="control-label">Phone</label>
+                                @Html.TextBoxFor(m => m.phone, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.phone, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="box-body" style="margin-left:22px;">
+                                <button type="submit" class="btn btn-primary">Search</button>
+                                <button type="button" class="btn btn-primary"  onclick="ExportExcel()">Export</button>
+                            </div>
+                        </div>
+                    }
+
+                    <!-- /.box-header -->
+                    <div class="box-body">
+                        <table id="datatable1" class="table table-bordered table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Title </th>
+                                    <th>Location </th>
+                                    <th>Date </th>
+                                    <th>Time slot </th>
+                                    <th>First Name</th>
+                                    <th>Last Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Attend Status</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @{
+                                    if (Model.lstEnrollment != null)
+                                    {
+                                        if (Model.lstEnrollment.Count > 0)
+                                        {
+                                            foreach (var enrollment in Model.lstEnrollment)
+                                            {
+                                                <tr>
+                                                    <td>@enrollment.title_tc</td>
+                                                    <td>@enrollment.location_tc</td>
+                                                    <td>@enrollment.date</td>
+                                                    <td>@enrollment.timeslot</td>
+                                                    <td>@enrollment.FirstName</td>
+                                                    <td>@enrollment.LastName</td>
+                                                    <td>@enrollment.Email</td>
+                                                    <td>@enrollment.Phone</td>
+
+                                                    @if(enrollment.attend_status == 0)
+                                                    {
+                                                        <td>Pending</td>
+                                                    }
+                                                    else if (enrollment.attend_status == 1)
+                                                    {
+                                                        <td>Attended</td>
+                                                    }
+                                                    else if (enrollment.attend_status == 10)
+                                                    {
+                                                        <td>On waiting list</td>
+                                                    }
+                                                    else if (enrollment.attend_status == 2)
+                                                    {
+                                                        <td>Walk in</td>
+                                                    }
+                                                     else if (enrollment.attend_status == -1)
+                                                    {
+                                                        <td>Cancelled</td>
+                                                    }
+                                                    <td>
+                                                        <button type="button" class="btn btn-success" onclick="GetEnrollmentDetail(@enrollment.id)">Detail</button>&nbsp;&nbsp;&nbsp;
+                                                    </td>
+                                                </tr>
+                                            }
+                                        }
+                                    }
+
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- /.box-body -->
+                </div>
+            </div>
+            <!-- /.col -->
+        </div>
+        <!-- /.row -->
+    </section>
+    <!-- /.content -->
+
+    <script type="text/javascript">
+     var alias = '@(System.Configuration.ConfigurationManager.AppSettings["alias"].ToString())'
+
+    $(document).ready(function () {
+        $('#datatable1').DataTable({
+            'paging': true,
+            'lengthChange': false,
+            'searching': false,
+            'ordering': false,
+            'info': true,
+            'autoWidth': false,
+            "stateSave": true,
+            "stateDuration": 60 * 10,
+        })
+    })
+
+
+    // Add an event listener to the popstate event
+    window.addEventListener('popstate', function (event) {
+        // Refresh your datatable here
+        refreshDataTable();
+    });
+
+    // Function to refresh the datatable
+    function refreshDataTable() {
+        // Code to refresh your datatable goes here
+        // For example:
+        var dataTable = $('#datatable1');
+        dataTable.clear();
+        dataTable.draw();
+        }
+
+        function closeForm() {
+            $("#myForm").addClass("hidden");
+        }
+
+        function ConvertDateTime(timestamp) {
+            var formattedDate = "";
+            if (timestamp != null) {
+                timestamp = parseInt(timestamp.replace("/Date(", "").replace(")/", ""));
+                var date = new Date(timestamp); // Example Date object
+
+                var year = date.getFullYear();
+                var month = String(date.getMonth() + 1).padStart(2, '0');
+                var day = String(date.getDate()).padStart(2, '0');
+                var hours = String(date.getHours()).padStart(2, '0');
+                var minutes = String(date.getMinutes()).padStart(2, '0');
+                var seconds = String(date.getSeconds()).padStart(2, '0');
+
+                formattedDate = year + '-' + month + '-' + day + ' ' + hours + ':' + minutes + ':' + seconds;
+            }
+
+            return formattedDate;
+        }
+
+        function ExportExcel() {
+            location.href = alias + "/CRMWorkshopEnrollment/ExportToExcel?title=" + $("#title").val() + "&email=" + $("#email").val() + "&phone=" + $("#phone").val();
+        }
+
+
+        var workshop_detail_data = "";
+        var workshop_detail
+
+        function GetWorkshopDetail(id,workshop_detail_id) {
+
+            var ddl_workshop_location = document.getElementById("workshop_date");
+            ddl_workshop_location.innerHTML = "";
+
+            $.ajax({
+                type: "GET",
+                url: alias + "/CRMWorkshop/GetCRMWorkshopDetailByWorkShopId",
+                data: { workshop_id: id },
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    workshop_detail_data = response.data.filter(function (value) {
+                        return value.id !== workshop_detail_id;
+                    })
+                    let lst_date = workshop_detail_data.reduce((acc, curr) => {
+                        if (!acc[curr.date]) {
+                            acc[curr.date] = [curr.date.toString()];
+                        }
+                        return acc;
+                    }, {});
+
+                    $.each(lst_date, function (key, value) {
+                        $('#workshop_date')
+                            .append($("<option></option>")
+                                .attr("value", value)
+                                .text(key));
+                    });
+
+                    $('#workshop_date').trigger('change');
+
+                },
+                failure: function (response) {
+                    console.log(response)
+                },
+                error: function (response) {
+                    console.log(response)
+                }
+            });
+        }
+
+
+
+
+        $(function () {
+            $("#form_edit_btn").on('click', function () {
+                $("#info_date").css("display", "none");
+                $("#info_location").css("display", "none");
+                $("#info_timeslot").css("display", "none");
+                $("#workshop_date").css("display", "inline");
+                $("#workshop_location").css("display", "inline");
+                $("#workshop_timeslot").css("display", "inline");
+                $("#form_save_btn").css("display", "inline");
+                $("#form_edit_btn").css("display", "none");
+
+            })
+        });
+
+
+            $("#workshop_date").on('change', function () { 
+                var ddl_workshop_location = document.getElementById("workshop_location");
+                ddl_workshop_location.innerHTML = "";
+
+                const filteredData = workshop_detail_data.filter(item => item.date == this.value);
+                let lst_location = filteredData.reduce((acc, curr) => {
+                    if (!acc[curr.location]) {
+                        acc[curr.location] = [curr.location_id.toString()];
+                    }
+                    return acc;
+                }, {});
+
+                $.each(lst_location, function (key, value) {
+                    $('#workshop_location')
+                        .append($("<option></option>")
+                            .attr("value", value)
+                            .text(key));
+                });
+
+                $('#workshop_location').trigger('change');
+
+            })
+
+
+        $(function () {
+            $("#workshop_location").on('change', function () {
+
+                var ddl_workshop_location = document.getElementById("workshop_timeslot");
+                ddl_workshop_location.innerHTML = "";
+
+                var objLocation = $("#workshop_date").val();
+                const filteredData = workshop_detail_data.filter(item => item.date == objLocation && item.location_id == this.value);
+                console.log(filteredData);
+                let lst_timeslot = filteredData.reduce((acc, curr) => {
+                    if (!acc[curr.timeslot]) {
+                        acc[curr.timeslot] = [curr.id.toString()];
+                    }
+                    return acc;
+                }, {});
+
+                $.each(lst_timeslot, function (key, value) {
+                    $('#workshop_timeslot')
+                        .append($("<option></option>")
+                            .attr("value", value)
+                            .text(key));
+                });
+
+            })
+
+        });
+
+
+        $("#form_save_btn").on('click', function () {
+            if (confirm("Are you sure to confirm to change timeslot ?")) {
+                $.ajax({
+                    type: "POST",
+                    url: alias + "/CRMWorkshopEnrollment/UpdateEnrollmentTimeSlot",
+                    data: JSON.stringify({ id: $("#hf_enrollment_id").val(), workshop_detail_id: $("#workshop_timeslot").val() }),
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "json",
+                    success: function (response) {
+                        alert("timeslot updated")
+                        location.reload();
+
+                    },
+                    failure: function (response) {
+                        console.log(response)
+                    },
+                    error: function (response) {
+                        console.log(response)
+                    }
+                });
+            }
+        })
+
+
+        function GetEnrollmentDetail(id) {
+            $("#info_date").css("display", "");
+            $("#info_location").css("display", "");
+            $("#info_timeslot").css("display", "");
+            $("#workshop_date").css("display", "none");
+            $("#workshop_location").css("display", "none");
+            $("#workshop_timeslot").css("display", "none");
+            $("#form_save_btn").css("display", "none");
+            $("#form_edit_btn").css("display", "");
+            $.ajax({
+                type: "GET",
+                url: alias + "/CRMWorkshopEnrollment/GetCRMWorkshopEnrollmentById",
+                data: { id: id },
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    var enroll_datetime = ConvertDateTime(response.data.enroll_timestamp);
+                    var attend_datetime = ConvertDateTime(response.data.attend_datetime);
+
+                    $("#info_title").html(response.data.title_tc);
+                    $("#info_date").html(response.data.date);
+                    $("#info_location").html(response.data.location_tc);
+                    $("#info_timeslot").html(response.data.timeslot);
+                    $("#info_FirstName").html(response.data.FirstName);
+                    $("#info_LastName").html(response.data.LastName);
+                    $("#info_email").html(response.data.Email);
+                    $("#info_phone").html(response.data.Phone);
+                    $("#info_enroll_timestamp").html(enroll_datetime);
+                    $("#hf_enrollment_id").val(response.data.id);
+                    if (response.data.attend_status == 1) {
+                        $("#info_attend_status").html("Attended");
+                    }
+                    else if (response.data.attend_status == 0) {
+                        $("#info_attend_status").html("Pending");
+                    }
+                    else if (response.data.attend_status == -1) {
+                        $("#info_attend_status").html("Cancelled");
+                    }
+                    else if (response.data.attend_status == 10) {
+                        $("#info_attend_status").html("On waiting list");
+                    }
+                    else if (response.data.attend_status == 2) {
+                        $("#info_attend_status").html("Walk in");
+                    }
+                    $("#info_attend_datetime").html(attend_datetime);
+                    $("#myForm").removeClass("hidden");
+                    GetWorkshopDetail(response.data.workshop_id, response.data.workshop_detail_id);
+
+                },
+                failure: function (response) {
+                    console.log(response)
+                },
+                error: function (response) {
+                    console.log(response)
+                }
+            });
+        }
+
+    </script>
+    <style>
+        .form-popup {
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 3% auto;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 10px;
+        }
+
+            .form-container h2 {
+                text-align: center;
+            }
+
+            .form-container label,
+            .form-container input,
+            .form-container button {
+                width: 100%;
+                padding: 10px;
+                margin: 5px 0;
+            }
+
+            .form-container .btn {
+                background-color: #4CAF50;
+                color: #ffffff;
+                cursor: pointer;
+                margin: 5px 20px;
+            }
+
+        .btn-container {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-around;
+        }
+
+        .form-container .cancel {
+            background-color: #ff0000;
+        }
+    </style>
+@section Scripts {
+    @Scripts.Render("~/AdminLTE/plugins/datatables/js")
+    @Scripts.Render("~/Scripts/Tables/Data")
+}

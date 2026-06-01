@@ -1,0 +1,267 @@
+﻿@model WebApplication.Models.EmailTaskViewModel
+
+
+@Styles.Render("~/AdminLTE/plugins/datatables/css")
+
+@{
+    ViewBag.Title = "Email Task";
+}
+
+
+    <!-- Main content -->
+<section class="content-header">
+    <h1>
+        Email Task
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="@Url.Action("UploadEmailList", "EmailTask",new {nav=1 })"><i class="fa fa-folder"></i>Email Task</a></li>
+    </ol>
+</section>
+<section class="content">
+    @if (ViewBag.Error == false)
+    {
+        <div class="alert alert-success alert-dismissible">
+            <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+            <h4><i class="icon fa fa-check"></i> Success!</h4>
+            @Html.Raw(ViewBag.Message)
+        </div>
+    }
+    else if (ViewBag.Error == true)
+    {
+        <div class="alert alert-danger alert-dismissible">
+            <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+            <h4><i class="icon fa fa-ban"></i> Fail!</h4>
+            @Html.Raw(ViewBag.Message)
+        </div>
+    }
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="box">
+                <div class="box-body">
+                    @using (Html.BeginForm("UploadEmailList", "EmailTask", FormMethod.Post, new
+                    {
+                        enctype = "multipart/form-data",
+                        id = "myForm"
+                    }))
+                    {
+
+                        <div class="form-group">
+                            <label class="required">
+                                Subject (TC)
+                            </label>
+                            @Html.TextBoxFor(m => m.subject_tc, new { @class = "create_inputbox form-control" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">
+                                Subject (EN)
+                            </label>
+                            @Html.TextBoxFor(m => m.subject_en, new { @class = "create_inputbox form-control" })
+                        </div>
+
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-lg-4">
+                                    <label for="exampleInputFile" class="required">
+                                        HTML (TC)
+                                    </label>
+                                    <input type="file" id="html_tc" name="html_tc" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-lg-4">
+                                    <label for="exampleInputFile" class="required">
+                                        HTML (EN)
+                                    </label>
+                                    <input type="file" id="html_en" name="html_en" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-lg-4">
+                                    <label for="exampleInputFile" class="required">
+                                        Email List (in excel format)
+                                    </label>
+                                    <input type="file" id="email_list" name="email_list" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="box-body" style="margin-left:22px;">
+                                <button type="submit" class="btn btn-info create_btn">Create Task</button>
+                            </div>
+                        </div>
+                    }
+
+                    <!-- /.box-header -->
+                    <table id="datatable1" class="table table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Subject (TC)</th>
+                                        <th>Subject (EN)</th>
+                                        <th>Insert Record</th>
+                                        <th>Send Success</th>
+                                        <th>View</th>
+                                        <th>Blast Email</th>
+                                        <th>Delete</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{
+                                        if (Model.email_task_list != null)
+                                        {
+                                            if (Model.email_task_list.Count > 0)
+                                            {
+                                                foreach (var item in Model.email_task_list)
+                                                {
+                                                    <tr>
+                                                        <td>@item.Title</td>
+                                                        <td>@item.Title_eng</td>
+                                                        <td>@item.TelCount</td>
+                                                        <td>@item.SendIsSuccessCount</td>
+                                                        <td>
+                                                            <button id="openWindowButton" class="btn btn-success" onclick="LoadSampleHTM('TC','@item.id')">TC</button>
+                                                            <button id="openWindowButton" class="btn btn-success" onclick="LoadSampleHTM('EN','@item.id')">EN</button>
+                                                        </td>
+                                                        <td>
+                                                            @*<button type="button" class="btn btn-success" onclick="BlastEmail('@item.id','uat')">Send Testing</button>&nbsp;&nbsp;&nbsp;*@
+                                                            @if (item.TelCount > item.SendIsSuccessCount)
+                                                            {
+                                                                <button type="button" class="btn btn-primary" onclick="BlastEmail('@item.id','prod')">Send</button>
+                                                            }
+                                                        </td>
+
+                                                        <td>
+                                                            <button type="button" class="btn btn-danger delete_btn" onclick="DeleteRecord('@item.id')">Delete</button>&nbsp;&nbsp;&nbsp;
+                                                        </td>
+                                                    </tr>
+                                                }
+                                            }
+                                        }
+
+                                    }
+                                </tbody>
+                            </table>
+                        
+                    <!-- /.box-body -->
+                </div>
+            </div>
+            <!-- /.col -->
+        </div>
+    </div>
+    <!-- /.row -->
+</section>
+    <!-- /.content -->
+
+<script type="text/javascript">
+     var alias = '@(System.Configuration.ConfigurationManager.AppSettings["alias"].ToString())'
+
+    $(document).ready(function () {
+        $('#datatable1').DataTable({
+            'paging': true,
+            'lengthChange': false,
+            'searching': false,
+            'ordering': false,
+            'info': true,
+            'autoWidth': false,
+            "stateSave": true,
+            "stateDuration": 60 * 10,
+        })
+    })
+
+    function LoadSampleHTM(lang,id) {
+        // Open a new window and load the content
+        var newWindow = window.open('', '_blank');
+
+        // Make an AJAX call to get the initial content
+        fetch('@Url.Action("ViewEmailContent", "EmailTask")?lang='  + lang + '&tid=' + id)
+            .then(response => response.text())
+            .then(html => {
+                newWindow.document.write(html);
+                newWindow.document.close(); // Close the document for rendering
+            });
+    };
+
+
+    // Add an event listener to the popstate event
+    window.addEventListener('popstate', function (event) {
+        // Refresh your datatable here
+        refreshDataTable();
+    });
+
+    // Function to refresh the datatable
+    function refreshDataTable() {
+        // Code to refresh your datatable goes here
+        // For example:
+        var dataTable = $('#datatable1');
+        dataTable.clear();
+        dataTable.draw();
+    }
+
+
+
+    function BlastEmail(tid, env) {
+        var isSend = false;
+        if (env == "uat") {
+            isSend = true
+        }
+        else {
+            if (confirm("Are you sure want to blast email ?")) {
+                isSend = true
+            }
+        }
+
+        if (isSend) {
+            $.ajax({
+                type: "POST",
+                url: alias + "/EmailTask/BlastEmail",
+                data: JSON.stringify({ tid: tid, env: env }),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    alert("send email success!!")
+                    location.href = "../EmailTask/Index";
+                },
+                failure: function (response) {
+                    alert(response);
+                },
+                error: function (response) {
+                    alert(response);
+                }
+            });
+        }
+     }
+
+    function DeleteRecord(Id) {
+            if (confirm("Are you sure want to delete this record ?")) {
+                $.ajax({
+                    type: "POST",
+                    url: alias + "/EmailTask/DeleteRecord",
+                    data: JSON.stringify({ Tid: Id }),
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "json",
+                    success: function (response) {
+                        location.href = "../EmailTask/Index";
+                    },
+                    failure: function (response) {
+                        alert(response.responseText);
+                    },
+                    error: function (response) {
+                        alert(response.responseText);
+                    }
+                });
+            }
+        }
+
+</script>
+
+@section Scripts {
+    @Scripts.Render("~/AdminLTE/plugins/datatables/js")
+    @Scripts.Render("~/Scripts/Tables/Data")
+}

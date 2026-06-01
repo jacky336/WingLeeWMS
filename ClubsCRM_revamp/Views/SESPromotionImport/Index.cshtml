@@ -1,0 +1,101 @@
+﻿@model WebApplication.Models.SESPromotionImportViewModel
+
+
+@Styles.Render("~/AdminLTE/plugins/datatables/css")
+
+@{
+    ViewBag.Title = "Work Shop";
+}
+
+
+    <!-- Main content -->
+<section class="content-header">
+    <h1>
+        SES Promotion
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="@Url.Action("Index", "CRMWorkshop",new {nav=1 })"><i class="fa fa-folder"></i>SES Promotion Import Data</a></li>
+    </ol>
+</section>
+<section class="content">
+    @if (ViewBag.Error == false)
+    {
+        <div class="alert alert-success alert-dismissible">
+            <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+            <h4><i class="icon fa fa-check"></i> Success!</h4>
+            @Html.Raw(ViewBag.Message)
+        </div>
+    }
+    else if (ViewBag.Error == true)
+    {
+        <div class="alert alert-danger alert-dismissible">
+            <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+            <h4><i class="icon fa fa-ban"></i> Fail!</h4>
+            @Html.Raw(ViewBag.Message)
+        </div>
+    }
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="box">
+                @using (Html.BeginForm("Index", "CRMWorkshopImport", FormMethod.Post, new { enctype = "multipart/form-data" ,id="import_data_form"}))
+                {
+                    <div class="box">
+                                  <div class="box-body">
+                                      <div class="form-group">
+                                          <label class="control-label">Campaign</label>
+                                          <select class="form-control" id="campaign_id" name="campaign_id">
+                                              @foreach (var _campaign in Model.lst_offer_campaign)
+                                              {
+                                                  <option value="@_campaign.id">@_campaign.campaignName</option>
+                                              }
+                                          </select>
+                                      </div>
+                                      <div class="form-group">
+                                          <label>Upload Device Model</label>
+                                          <input type="file" id="device_model_file" name="device_model_file">
+                                          <button type="button" onclick="SubmitForm('ImportDeviceModel')" class="btn btn-primary">Submit</button>
+                                      </div>
+                                      <br />
+                                      <div class="form-group">
+                                          <label>Upload Promo Code</label>
+                                          <input type="file" id="promo_code_file" name="promo_code_file">
+                                          <button type="button" onclick="SubmitForm('ImportPromoCode')" class="btn btn-primary">Submit</button>
+                                      </div>
+                                  </div>
+
+                    </div>
+                }
+                <!-- /.box-body -->
+            </div>
+        </div>
+        <!-- /.col -->
+    </div>
+    <!-- /.row -->
+</section>
+    <!-- /.content -->
+
+    <script type="text/javascript">
+     var alias = '@(System.Configuration.ConfigurationManager.AppSettings["alias"].ToString())'
+
+
+
+        function SubmitForm(action) {
+
+            if(confirm("imported code will append to the selected campaign, are you sure ?"))
+            {
+                objForm = document.getElementById("import_data_form");
+                objForm.action = action
+                objForm.submit();
+            }
+
+        }
+
+
+
+
+    </script>
+
+@section Scripts {
+    @Scripts.Render("~/AdminLTE/plugins/datatables/js")
+    @Scripts.Render("~/Scripts/Tables/Data")
+}

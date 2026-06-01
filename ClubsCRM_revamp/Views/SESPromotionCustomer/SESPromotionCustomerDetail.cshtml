@@ -1,0 +1,231 @@
+﻿@model WebApplication.Models.SESCustomerDetailViewModel
+
+
+@Styles.Render("~/AdminLTE/plugins/datatables/css")
+@Styles.Render("~/AdminLTE/plugins/datepicker/css")
+@Styles.Render("~/AdminLTE/plugins/icheck/css")
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        Promotion Customer Detail
+    </h1>
+    <ol class="breadcrumb">
+        <li>Promotion Customer Detail</li>
+    </ol>
+</section>
+<!-- Main content -->
+@using (Html.BeginForm("SESPromotionCustomerDetail", "SESPromotionCustomer", FormMethod.Post, new
+{
+    enctype = "multipart/form-data",
+    id = "myForm"
+}))
+{
+    <section class="content">
+        @if (ViewBag.Error == false)
+        {
+            <div class="alert alert-success alert-dismissible">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="icon fa fa-check"></i> Success!</h4>
+                @Html.Raw(ViewBag.Message)
+            </div>
+        }
+        else if (ViewBag.Error == true)
+        {
+            <div class="alert alert-danger alert-dismissible">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="icon fa fa-ban"></i> Fail!</h4>
+                @Html.Raw(ViewBag.Message)
+            </div>
+        }
+
+
+
+    <div class="row">
+        <div class="col-xs-7">
+            <div class="box">
+                <div class="box-body">
+                    <div class="form-group">
+                        <label class="required">Name</label>
+                        @Html.TextBoxFor(m => m.ses_customer.name, new { @class = "create_inputbox form-control", @readonly = "readonly" })
+                    </div>
+
+
+                    <div class="form-group">
+                        <label class="required">Email</label>
+                        @Html.TextBoxFor(m => m.ses_customer.email, new { @class = "create_inputbox form-control", @readonly = "readonly" })
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">Phone</label>
+                        @Html.TextBoxFor(m => m.ses_customer.phoneNumber, new { @class = "create_inputbox form-control", @readonly = "readonly" })
+                    </div>
+
+
+
+                    @if (Model.lst_imei != null)
+                    {
+                        var iCounter = 1;
+                        foreach (var _imei in Model.lst_imei)
+                        {
+                            <div class="box-body">
+                                <label>Device @iCounter</label>
+                                <div class="form-group">
+                                    <label class="required">S/N</label>
+                                    <input class="create_inputbox form-control" readonly value="@_imei.imei" />
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="required">Model Name</label>
+                                    <input class="create_inputbox form-control" readonly value="@_imei.modelName" />
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="required">Device Model</label>
+                                    <input class="create_inputbox form-control" readonly value="@_imei.deviceModel" />
+                                </div>
+                            </div>
+                            iCounter++;
+                        }
+                    }
+
+                                <div class="form-group">
+                                    <label class="required">Invoice No</label>
+                                    @Html.TextBoxFor(m => m.ses_customer.invoiceNo, new { @class = "create_inputbox form-control", @readonly = "readonly" })
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="required">Campaign Name</label>
+                                    @Html.TextBoxFor(m => m.ses_customer.campaignName, new { @class = "create_inputbox form-control", @readonly = "readonly" })
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="required">Purchase Date</label>
+                                    @Html.TextBoxFor(m => m.ses_customer.purchaseDate, new { @class = "create_inputbox form-control", @readonly = "readonly" })
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="required">Purchase Price</label>
+                                    @if (Model.ses_customer.price.HasValue)
+                                    {
+                                        @Html.TextBoxFor(m => m.ses_customer.price.Value, new { @class = "create_inputbox form-control", @readonly = "readonly" })
+                                    }
+                                    else
+                                    {
+                                        <input class="create_inputbox form-control" readonly="readonly" />
+                                    }
+                                </div>
+
+                                @if (Model.ses_customer.image1 != null)
+                                {
+                                    <div class="form-group"><button type="button" id="image_1_btn" name="image_1_btn" onclick="zoomeImage('@Model.ses_customer.image1')">Image 1</button></div>
+                                }
+
+                                @if (Model.ses_customer.image2 != null)
+                                {
+                                    <div class="form-group"><button type="button" id="image_2_btn" name="image_2_btn" onclick="zoomeImage('@Model.ses_customer.image2')">Image 2</button></div>
+                                }
+
+                                @if (Model.ses_customer.image3 != null)
+                                {
+                                    <div class="form-group"><button type="button" id="image_3_btn" name="image_3_btn" onclick="zoomeImage('@Model.ses_customer.image3')">Image 3</button></div>
+                                }
+
+
+                                <div class="row">
+                                    <div class="box-body" style="margin-left:22px;">
+                                        <button type="button" class="btn btn-primary" onclick="location.href = '@Url.Action("Index", "SESPromotionCustomer",new { isBack = 1 })'">Back</button>
+                                    </div>
+                                </div>
+                                <!-- /.box-body -->
+                            </div>
+                        </div>
+            <!-- /.col -->
+        </div>
+        <div class="col-xs-5">
+            <div class="box">
+                <div class="box-body">
+                    <iframe id="iframeImg" name="iframeImg" src="" width="100%" height="760px" style="border: none;"></iframe>
+                </div>
+            </div>
+        </div>
+                <!-- /.row -->
+            </div>
+
+</section>
+}
+
+<!-- /.box-header -->
+<div class="box">
+    <div class="box">
+        <div class="box-body">
+            <div class="box-body">
+                <table id="datatable1" class="table table-bordered table-hover">
+                    <thead>
+                        <tr>
+                            <th>Gift Name</th>
+                            <th>Status</th>
+                            <th>PickUp Date</th>
+                            <th>Remarks</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                                if (Model.lst_gift != null)
+                                {
+                                    if (Model.lst_gift.Count > 0)
+                                    {
+                                        foreach (var gift in Model.lst_gift)
+                                        {
+                                                <tr>
+                                                    <td>@gift.giftName</td>
+                                                    @if (gift.pickupStatus == 1)
+                                                    {
+                                                        <td><b style="color:blue">Pick Up</b></td>
+                                                    }
+                                                    else
+                                                    {
+                                                        <td><b style="color:green">Not Pick Up</b></td>
+                                                    }
+                                                    <td>@gift.pickupDate</td>
+                                                    <td>@gift.remarks</td>
+                                                </tr>
+                                        }
+                                    }
+                                }
+                            }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+
+    var alias = '@(System.Configuration.ConfigurationManager.AppSettings["alias"].ToString())'
+
+
+
+    function zoomeImage(imageUrl) {
+        $('#iframeImg').attr('src', alias + '/iframe/zoomImage.html?image=' + imageUrl)
+    }
+
+</script>
+<!-- /.content -->
+@section Scripts {
+    @Scripts.Render("~/AdminLTE/plugins/datatables/js")
+    @Scripts.Render("~/AdminLTE/plugins/datetimepicker/js")
+    @Scripts.Render("~/Scripts/Tables/Data")
+    @Scripts.Render("~/AdminLTE/plugins/select2/js")
+    @Scripts.Render("~/AdminLTE/plugins/input-mask/js")
+    @Scripts.Render("~/AdminLTE/plugins/momentjs/js")
+    @Scripts.Render("~/AdminLTE/plugins/daterangepicker/js")
+    @Scripts.Render("~/AdminLTE/plugins/colorpicker/js")
+    @Scripts.Render("~/AdminLTE/plugins/timepicker/js")
+    @Scripts.Render("~/AdminLTE/plugins/icheck/js")
+    @Scripts.Render("~/Scripts/Forms/Advanced")
+}

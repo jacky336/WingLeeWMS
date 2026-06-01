@@ -1,0 +1,218 @@
+﻿@model WebApplication.Models.DigitalFormCustomerDetailViewModel
+
+
+@Styles.Render("~/AdminLTE/plugins/datatables/css")
+@Styles.Render("~/AdminLTE/plugins/datetimepicker/css")
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        Update Digital Form
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="@Url.Action("Index", "DigitalFormCustomer",new {nav=1 })"><i class="fa fa-folder"></i>Digital Form</a></li>
+        <li>Update Digital Form</li>
+    </ol>
+</section>
+<!-- Main content -->
+@using (Html.BeginForm("Index", "DigitalFormCustomer", FormMethod.Post, new
+{
+    enctype = "multipart/form-data",
+    id = "myForm"
+}))
+{
+<section class="content">
+    @if (ViewBag.Error == false)
+    {
+        <div class="alert alert-success alert-dismissible">
+            <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+            <h4><i class="icon fa fa-check"></i> Success!</h4>
+            @Html.Raw(ViewBag.Message)
+        </div>
+    }
+    else if (ViewBag.Error == true)
+    {
+        <div class="alert alert-danger alert-dismissible">
+            <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+            <h4><i class="icon fa fa-ban"></i> Fail!</h4>
+            @Html.Raw(ViewBag.Message)
+        </div>
+    }
+
+
+
+
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="box">
+                <div class="box-body">
+                    <div class="form-group">
+                        <label class="required">
+                            Campaign Code :
+                        </label>
+                        <input type="text" class="create_inputbox form-control" readonly value="@Model.customer.campaign_code" />
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">
+                            Campaign Name:
+                        </label>
+                        <input type="text" class="create_inputbox form-control" readonly value="@Model.customer.campaign_name_tc" />
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">
+                            First Name:
+                        </label>
+                        <input type="text" class="create_inputbox form-control" readonly value="@Model.customer.first_name" />
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">
+                            Last Name:
+                        </label>
+                        <input type="text" class="create_inputbox form-control" readonly value="@Model.customer.last_name" />
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">
+                            Email:
+                        </label>
+                        <input type="text" class="create_inputbox form-control" readonly value="@Model.customer.email" />
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">
+                            Phone:
+                        </label>
+                        <input type="text" class="create_inputbox form-control" readonly value="@Model.customer.phone" />
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">
+                            Imei:
+                        </label>
+                        <input type="text" class="create_inputbox form-control" readonly value="@Model.customer.imei" />
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">
+                            Image:
+                        </label>
+                        @if (!String.IsNullOrEmpty(Model.customer.images))
+                        {
+                            <div class="form-group"><button type="button" id="image_1_btn" name="image_1_btn" onclick="DownloadImage('@Url.Encode(Model.customer.images)')">Download File</button></div>
+                        }
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">
+                            Interest Product:
+                        </label>
+                        <input type="text" class="create_inputbox form-control" readonly value="@Model.customer.interest_product" />
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">
+                            Teleceom:
+                        </label>
+                        <input type="text" class="create_inputbox form-control" readonly value="@Model.customer.telecom" />
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">
+                            Opt-In:
+                        </label>
+                        @if (Model.customer.newsletter == 1)
+                        {
+                            <input type="text" class="create_inputbox form-control" readonly value="Yes" />
+                        }
+                        else
+                        {
+                            <input type="text" class="create_inputbox form-control" readonly value="No" />
+                        }
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">
+                            Lang:
+                        </label>
+                        <input type="text" class="create_inputbox form-control" readonly value="@Model.customer.lang" />
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">
+                            Registration Date:
+                        </label>
+                        <input type="text" class="create_inputbox form-control" readonly value="@Model.customer.record_datetime.ToString("yyyy-MM-dd HH:mm:ss")" />
+                    </div>
+                </div>
+            </div>
+      
+        <div class="row">
+            <div class="box-body" style="margin-left:22px;">
+                <button type="button" class="btn btn-primary" onclick="location.href = '@Url.Action("Index", "DigitalFormCustomer",new { isBack = 1 })'">Back</button>
+            </div>
+        </div>
+        <!-- /.box-body -->
+    </div>
+
+</section>
+}
+
+    <div class="box">
+        <div style="font-size:18px;font-weight:bold;margin: 10px;">Answer List</div>
+        <div class="box-body">
+            <table id="datatable1" class="table table-bordered table-hover">
+                <thead>
+                    <tr>
+                        <th>Question</th>
+                        <th>Answer</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        if (Model.lst_answer != null)
+                        {
+                            if (Model.lst_answer.Count > 0)
+                            {
+                                foreach (var _question in Model.lst_answer)
+                                {
+                                        <tr>
+                                            <td>@_question.label_tc</td>
+                                            <td>@_question.answer</td>
+                                        </tr>
+                                }
+                            }
+                        }
+
+                    }
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- /.col -->
+    <!-- /.row -->
+<!-- /.content -->
+
+
+@section Scripts {
+    @Scripts.Render("~/AdminLTE/plugins/datatables/js")
+    @Scripts.Render("~/AdminLTE/plugins/datetimepicker/js")
+    @Scripts.Render("~/Scripts/Tables/Data")
+}
+<script type="text/javascript">
+
+    var alias = '@(System.Configuration.ConfigurationManager.AppSettings["alias"].ToString())'
+
+    function DownloadImage(imageFile) {
+        location.href = alias + "/DigitalFormCustomer/GetPdf?fileName=" + imageFile;
+    }
+
+</script>

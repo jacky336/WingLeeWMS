@@ -1,0 +1,399 @@
+﻿@model WebApplication.Models.ProductMonitorListViewModel
+
+@Styles.Render("~/AdminLTE/plugins/datatables/css")
+@Styles.Render("~/AdminLTE/plugins/datetimepicker/css")
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        Monitoring Report
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="@Url.Action("ProductMonitorList", "EShop", new { nav = 1 })"><i class="fa fa-folder"></i>Access Control</a></li>
+        <li>Create Module</li>
+    </ol>
+</section>
+
+<!-- Main content -->
+@{
+    int selectedValue = Convert.ToInt32(Request["prodcut_id"]);
+    string _productCode = Request["productCode"];
+}
+@using (Html.BeginForm("ProductMonitorList", "EShop", FormMethod.Post, new
+{
+    enctype = "multipart/form-data",
+    id = "myForm"
+}))
+{
+    <section class="content">
+        @if (ViewBag.Error == false)
+        {
+            <div class="alert alert-success alert-dismissible">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="icon fa fa-check"></i> Success!</h4>
+                @Html.Raw(ViewBag.Message)
+            </div>
+        }
+        else if (ViewBag.Error == true)
+        {
+            <div class="alert alert-danger alert-dismissible">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="icon fa fa-ban"></i> Fail!</h4>
+                @Html.Raw(ViewBag.Message)
+            </div>
+        }
+
+        <div class="row">
+            <div class="box">
+                <div class="box-body">
+
+
+                    <div class="col-xs-2">
+                        <label class="control-label">Select Type</label>
+                        <select class="form-control" id="prodcut_id" name="prodcut_id">
+                            @if (Model.list_web_type != null)
+                            {
+                                foreach (var _web_type in Model.list_web_type)
+                                {
+                                    <option value="@_web_type.id" @(selectedValue == _web_type.id ? "selected" : "")>@_web_type.WebType</option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-xs-2">
+                        <label class="control-label">Search </label>
+                        <input type="text" id="searchInput" class="form-control" placeholder="" />
+
+                    </div>
+                </div>
+
+
+                <div class="row">
+                    <div class="box-body" style="margin-left:22px;">
+                        <button type="submit" class="btn btn-info">Search</button>
+                        <button type="button" class="btn btn-primary" onclick="location.href = '@Url.Action("ProductCreate", "Eshop")'">Add Product</button>
+
+                    </div>
+                </div>
+
+
+
+                <div class="box-body">
+                    <div class="col-xs-8">
+                        <div class="form-group">
+                            <label class="control-label">Offer Registration</label>
+                        </div>
+                        <div class="form-group">
+                            Export Report:
+                            &nbsp;&nbsp;&nbsp;<button type="button" class="btn btn-primary" onclick="ExportProductData()">Export</button>
+                        </div>
+                    </div>
+                    <div class="col-xs-4" style="display:flex; justify-content:end">
+                        <div class="form-group">
+                            <label class="control-label">Last updated at:&nbsp; <span id="last_job_date"></span> &nbsp;&nbsp;&nbsp;</label>
+                            <button type="button" id="refresh_button" class="btn btn-primary" onclick="GetBatchJobStatus(3)">Refresh</button>
+                            
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="box-body">
+                    <table id="datatable1" class="table table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <th>Product code</th>
+                                <th>Product type</th>
+                                <th>Product category</th>
+                                <th>Stock status</th>
+                                <th>Stock status display</th>
+                                <th>Sales status</th>
+                                <th>Price</th>
+                                <th>Promotion Price</th>
+                                <th>Reserve Now Button</th>
+                                <th>Pre-order flag</th>
+                                <th>Stock level</th>
+                                <th>Shipping ETA</th>
+                                <th>Shipping ETA en</th>
+                                <th>IS Key Product</th>
+                                <th>Update</th>
+                                <th>Delete</th>
+                                <th>Web Type</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.list_product != null)
+                            {
+                                foreach (var _product_list in Model.list_product)
+                                {
+                                    <tr>
+                                        <td>@_product_list.ProductCode</td>
+                                        <td>@_product_list.ProductType</td>
+                                        <td>@_product_list.ProductCategory</td>
+                                        <td>@_product_list.StockStatus</td>
+                                        <td>@_product_list.StockStatusDisplay</td>
+                                        <td>@_product_list.SalesStatus</td>
+                                        <td>@_product_list.Price</td>
+                                        <td>@_product_list.PromotionPrice</td>
+                                        <td>@_product_list.ReserveNowButton</td>
+                                        <td>@_product_list.PreOrderFlag</td>
+                                        <td>@_product_list.StockLevel</td>
+                                        <td>@_product_list.ShippingETA</td>
+                                        <td>@_product_list.ShippingETA_en</td>
+                                        <td>@_product_list.IsKeyProduct</td>
+                                        <td>
+                                            <button type="button" class="btn btn-success" onclick="location.href ='@Url.Action("ProductUpdate", "EShop", new { id = _product_list.id })'">Update</button>&nbsp;&nbsp;&nbsp;
+                                        </td>
+                                        <td>
+                                            <button type="button" class="btn btn-danger" onclick="DeleteRecord(@_product_list.id)">Delete</button>&nbsp;&nbsp;&nbsp;
+                                        </td>
+                                        <td>@_product_list.WebType</td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+}
+
+<!-- /.content -->
+<!--Reference the SignalR library. -->
+<script src="https://hkclubs.local.opentide.com.cn/library/websocket/jquery.signalR-2.2.2.js"></script>
+<script type="text/javascript">
+
+
+    $(document).ready(function () {
+
+        var dataTable = $('#datatable1').DataTable({
+            'paging': true,
+            'lengthChange': true,
+            'searching': true, // Enable default search
+            'ordering': false,
+            'info': true,
+            'autoWidth': false,
+            "stateSave": true,
+            "stateDuration": 60 * 10,
+        });
+
+        $('#datatable1_filter').hide();
+        $('#searchInput').val(dataTable.column(0).search())
+
+        $('#searchInput').on('keyup', function () {
+           dataTable.column(0).search(this.value).draw(); // Search in the first column (Product Code)
+        });
+
+         CheckBatchJobLastJobDate();
+        ConnectWebsocket();
+    });
+
+    var countdownActive = false;
+    var countdownInterval; // Store the interval ID
+
+    function ConnectWebsocket() {
+        // Connect to the SignalR hub
+      var connection = $.hubConnection("https://hkclubs.local.opentide.com.cn/websocket_dotcom/signalr", { useDefaultPath: false });
+       //var connection = $.hubConnection("https://localhost:44316/signalr", { useDefaultPath: false });
+        console.log(connection);
+        var chatHub = connection.createHubProxy("QuizGameHub");
+
+        chatHub.on("broadcastMessage", function (message) {
+            console.log(message);
+            if (message == "start estore batch job") {
+                document.getElementById("refresh_button").disabled = true;
+            }
+            if (message == "estore batch job finished") {
+                document.getElementById("refresh_button").disabled = false;
+                console.log(message);
+                alert("estore batch job finished")
+                window.location.reload();
+            }
+
+        });
+
+        connection
+            .start()
+            .done(function (res) {
+                console.log("Connected to SignalR hub");
+                console.log(res);
+            })
+            .fail(function (error) {
+                console.error("Error connecting to SignalR hub: " + error);
+            });
+    }
+
+    function GetBatchJobStatus() {
+        $.ajax({
+            type: "GET",
+            url: '@Url.Action("GetBatchJobStatus", "EShop")',
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                const data = response.data; // Assuming this contains the date string
+                console.log("GetBatchJobStatus", data);
+                document.getElementById("refresh_button").disabled = true;
+
+                if (data.job_status == 0) {
+                    RunBatchJob();
+                    console.log("now is run batch job.exe.");
+                    document.getElementById('last_job_date').innerText = "Fetching data now.";
+                }
+
+                 if (data.job_status == 1) {
+                    console.log("batch job.exe is running.");
+                }
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                console.error("AJAX Error GetBatchJobStatus: " + textStatus + ": " + errorThrown);
+                alert("Error: " + jqXHR.responseText);
+            }
+        });
+    }
+
+    function RunBatchJob() {
+     
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("RunBatchJob", "EShop")',
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                alert("AJAX Error RunBatchJob: " + jqXHR.responseText);
+            }
+        });
+        }
+
+
+    function CheckBatchJobLastJobDate() {
+
+    $.ajax({
+        type: "GET",
+        url: '@Url.Action("GetBatchJobStatus", "EShop")',
+        contentType: "application/json; charset=utf-8",
+        dataType: "json",
+        success: function (response) {
+            const data = response.data;
+            const lastJobDate = formatDate(data.last_job_date);
+            document.getElementById('last_job_date').innerText = lastJobDate;
+            document.getElementById("refresh_button").disabled = true;
+
+            if (data.job_status == 1) {
+                document.getElementById('last_job_date').innerText = "Fetching data now.";
+            }
+
+            if (data.job_status == 0) {
+                document.getElementById("refresh_button").disabled = false;
+
+            }
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+            console.error("AJAX Error: " + textStatus + ": " + errorThrown);
+            alert("Error: " + jqXHR.responseText);
+        }
+    });
+    }
+
+    function startCountdown(seconds, callback) {
+        countdownActive = true; // Set countdown as active
+        countdownInterval = setInterval(function () {
+            seconds--;
+            if (seconds < 0) {
+                clearInterval(countdownInterval);
+                countdownActive = false;
+                console.log("Countdown finished!");
+                if (callback) {
+                    callback(); // Call the callback function if provided
+                }
+            }
+        }, 1000);
+    }
+
+
+    function ClearExistingCountdown() {
+        // Clear the existing countdown if it's active
+        if (countdownActive) {
+            clearInterval(countdownInterval);
+            countdownActive = false;
+            console.log("Existing countdown stopped.");
+        }
+
+    }
+
+
+    function startCountdown(seconds, callback) {
+        let interval = setInterval(function () {
+            seconds--;
+            if (seconds < 0) {
+                clearInterval(interval);
+                countdownActive = false
+                console.log("Countdown finished!");
+                if (callback) {
+                    callback(); // Call the callback function if provided
+                }
+            }
+        }, 1000);
+    }
+
+    function formatDate(dateString) {
+        // Extract the timestamp from the date string
+        const timestamp = parseInt(dateString.replace(/\/Date\((\d+)\)\//, '$1'));
+        // Create a Date object
+        const date = new Date(timestamp);
+        // Format the date to "YYYY-MM-DD HH:MM:SS.mmm"
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
+        const day = String(date.getDate()).padStart(2, '0');
+        const hours = String(date.getHours()).padStart(2, '0');
+        const minutes = String(date.getMinutes()).padStart(2, '0');
+        const seconds = String(date.getSeconds()).padStart(2, '0');
+        //const milliseconds = String(date.getMilliseconds()).padStart(3, '0');
+        // Construct the formatted date string
+        return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+    }
+
+
+    function DeleteRecord(Id) {
+        if (confirm("Are you sure you want to delete this record?")) {
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("ProductDelete", "Eshop")',
+                data: JSON.stringify({ id: Id }),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    location.reload();
+                },
+                failure: function (response) {
+                    alert(response.responseText);
+                },
+                error: function (response) {
+                    alert(response.responseText);
+                }
+            });
+        }
+    }
+       var alias = '@(System.Configuration.ConfigurationManager.AppSettings["alias"].ToString())'
+
+    function ExportProductData() {
+        var url = alias + "/Eshop/ExportProductData/";
+        DownloadExcelWithFetch(url, "product_list_data" + @DateTime.Now.ToString("yyyyMMddHHmmss") + ".xlsx");
+    }
+
+
+</script>
+
+@section Scripts {
+    @Scripts.Render("~/AdminLTE/plugins/datatables/js")
+    @Scripts.Render("~/AdminLTE/plugins/datetimepicker/js")
+    @Scripts.Render("~/Scripts/Tables/Data")
+}

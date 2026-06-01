@@ -1,0 +1,138 @@
+﻿@model ClubsCRM.Model.Model.Table.Channel
+
+
+@Styles.Render("~/AdminLTE/plugins/datatables/css")
+@Styles.Render("~/AdminLTE/plugins/datetimepicker/css")
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        Create Channel
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="@Url.Action("Index", "Channel",new {nav=1 })"><i class="fa fa-folder"></i>Channel</a></li>
+        <li>Create Channel</li>
+    </ol>
+</section>
+<!-- Main content -->
+@using (Html.BeginForm("ChannelCreate", "Channel", FormMethod.Post, new
+{
+    enctype = "multipart/form-data",
+    id = "myForm"
+}))
+{
+    <section class="content">
+        @if (ViewBag.Error == false)
+        {
+            <div class="alert alert-success alert-dismissible">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="icon fa fa-check"></i> Success!</h4>
+                @Html.Raw(ViewBag.Message)
+            </div>
+        }
+        else if (ViewBag.Error == true)
+        {
+            <div class="alert alert-danger alert-dismissible">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="icon fa fa-ban"></i> Fail!</h4>
+                @Html.Raw(ViewBag.Message)
+            </div>
+        }
+
+
+
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="box">
+                    <div class="box-body">
+
+                        <div class="form-group">
+                            <label class="required">
+                                Title TC
+                            </label>
+                            @Html.TextBoxFor(m => m.title_tc, new { @class = "create_inputbox form-control" })
+                            @Html.ValidationMessageFor(model => model.title_tc, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">
+                                Title EN
+                            </label>
+                            @Html.TextBoxFor(m => m.title_eng, new { @class = "create_inputbox form-control" })
+                            @Html.ValidationMessageFor(model => model.title_eng, "", new { @class = "text-danger" })
+                        </div>
+
+
+                        <div class="form-group">
+                            <label class="required">
+                                Description TC
+                            </label>
+                            @Html.TextBoxFor(m => m.description_tc, new { @class = "create_inputbox form-control" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">
+                                Description EN
+                            </label>
+                            @Html.TextBoxFor(m => m.description_eng, new { @class = "create_inputbox form-control" })
+                        </div>
+
+
+                        <div class="form-group">
+                            <label class="required">District</label>
+                            <select id="district" name="district" class="create_inputbox form-control">
+                                <option value="hk">HK</option>
+                                <option value="mc">Macau</option>
+                                <option value="china">China</option>
+                                <option value="online">Online</option>
+                            </select>
+                        </div>
+
+                        @*<div class="form-group">
+                            <label class="required">Type</label>
+                            <select id="channel_type" name="channel_type" class="create_inputbox form-control">
+                                <option value="type_a">type_a</option>
+                                <option value="type_b">type_b</option>
+                            </select>
+                        </div>*@
+
+                        <div class="form-group">
+                            <label class="required">Status</label>
+                            <select id="status" name="status" class="create_inputbox form-control">
+                                <option value="1">Yes</option>
+                                <option value="0">No</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="box-body" style="margin-left:22px;">
+                    <button type="submit" class="btn btn-primary create_btn">Create</button>
+                    <button type="button" class="btn btn-primary" onclick="location.href = '@Url.Action("Index", "Channel",new { isBack = 1 })'">Back</button>
+                </div>
+            </div>
+            <!-- /.box-body -->
+        </div>
+        <!-- /.col -->
+        <!-- /.row -->
+    </section>
+}
+<!-- /.content -->
+
+@section Scripts {
+    @Scripts.Render("~/AdminLTE/plugins/datatables/js")
+    @Scripts.Render("~/AdminLTE/plugins/datetimepicker/js")
+    @Scripts.Render("~/Scripts/Tables/Data")
+}
+<script type="text/javascript">
+
+
+
+</script>

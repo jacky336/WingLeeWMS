@@ -1,0 +1,215 @@
+﻿@model WebApplication.Models.RedeemRecordListViewModel
+
+@Styles.Render("~/AdminLTE/plugins/datatables/css")
+
+@{
+    ViewBag.Title = "Redeem Item List";
+}
+
+
+<!-- Main content -->
+<section class="content-header">
+    <h1>
+        Redeem Record
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="@Url.Action("Index", "RedeemRecord",new {nav=1 })"><i class="fa fa-folder"></i>Redeem Record</a></li>
+    </ol>
+</section>
+<section class="content">
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="box">
+                @using (Html.BeginForm("Index", "RedeemRecord", FormMethod.Post))
+                {
+                <div class="box-body">
+                    <div class="col-xs-3">
+                        <label class="control-label">Email</label>
+                        @Html.TextBoxFor(m => m.email, new { @class = "form-control" })
+                    </div>
+
+                    <div class="col-xs-3">
+                        <label class="control-label">Phone</label>
+                        @Html.TextBoxFor(m => m.phone, new { @class = "form-control" })
+                    </div>
+
+                    <div class="col-xs-3">
+                        <label class="control-label">Redeem Item</label>
+                        @Html.TextBoxFor(m => m.redeem_item, new { @class = "form-control" })
+                    </div>
+
+                    <div class="col-xs-3">
+                        <label class="control-label">Status</label>
+                        @Html.DropDownListFor(model => model.status, new SelectList(Model.lstStatus, "Value", "Text"), new { @class = "form-control" })
+                    </div>
+
+                </div>
+
+                    <div class="row">
+                        <div class="box-body" style="margin-left:22px;">
+                            <button type="submit" class="btn btn-info">Search</button>
+                            <button type="button" class="btn btn-primary read_btn" onclick="ExportToRedeemRecord()">Export</button>
+                        </div>
+                    </div>
+                }
+
+
+                <!-- /.box-header -->
+                <div class="box-body">
+                    <table id="datatable1" class="table table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <th>Record ID</th>
+                                <th>Redeem Item</th>
+                                <th>Redeem Type</th>
+                                <th>Quantity</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Status</th>
+                                <th>Record Date</th>
+                                <th>Detail</th>
+                                <th>Resend</th>
+                                @*<th>Export Coupon</th>*@
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                if (Model.lstRedeemRecord != null)
+                                {
+                                    if (Model.lstRedeemRecord.Count > 0)
+                                    {
+                                        foreach (var _record in Model.lstRedeemRecord)
+                                        {
+                                                        <tr>
+                                                            <td>@_record.id</td>
+                                                            <td>@_record.title_tc</td>
+                                                            <td>@_record.RedeemType</td>
+                                                            <td>@_record.quantity</td>
+                                                            <td>@_record.email</td>
+                                                            <td>@_record.phoneNumber</td>
+                                                            @if (_record.status == 1)
+                                                            {
+                                                                <td><b style="color:green">In Progress</b></td>
+                                                            }
+                                                            else if (_record.status == 2)
+                                                            {
+                                                                <td><b style="color:blue">Approved</b></td>
+                                                            }
+                                                            else if (_record.status == -1)
+                                                            {
+                                                                <td><b style="color:red">Rejected</b></td>
+                                                            }
+                                                            else
+                                                            {
+                                                                <td><b style="color:red">@_record.status</b></td>
+                                                            }
+                                                            <td>@_record.record_datetime.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                                                            <td>
+                                                                <button type="button" class="btn btn-success read_btn" onclick="location.href = '@Url.Action("RedeemRecordDetail", "RedeemRecord", new { id = _record.id })'">Detail</button>&nbsp;&nbsp;&nbsp;
+
+                                                            </td>
+                                                            <td>
+                                                                <button type="button" class="btn btn-danger read_btn" onclick="ResendCoupon(@_record.id,'@_record.sua_id',@_record.redeem_item_id)">Resend</button>
+                                                            </td>
+                                                            @*<td><button type="button" class="btn btn-primary read_btn" onclick="ExportToCoupon('@_record.sua_id')">Export</button></td>*@
+                                                        </tr>
+                                        }
+                                    }
+                                }
+
+                            }
+
+                        </tbody>
+                    </table>
+                </div>
+                <!-- /.box-body -->
+            </div>
+        </div>
+        <!-- /.col -->
+    </div>
+    <!-- /.row -->
+</section>
+<!-- /.content -->
+
+<script type="text/javascript">
+     var alias = '@(System.Configuration.ConfigurationManager.AppSettings["alias"].ToString())'
+
+    $(document).ready(function () {
+        $('#datatable1').DataTable({
+            'paging': true,
+            'lengthChange': false,
+            'searching': false,
+            'ordering': false,
+            'info': true,
+            'autoWidth': false,
+            "stateSave": true,
+            "stateDuration": 60 * 10,
+        })
+    })
+
+
+    // Add an event listener to the popstate event
+    window.addEventListener('popstate', function (event) {
+        // Refresh your datatable here
+        refreshDataTable();
+    });
+
+    // Function to refresh the datatable
+    function refreshDataTable() {
+        // Code to refresh your datatable goes here
+        // For example:
+        var dataTable = $('#datatable1');
+        dataTable.clear();
+        dataTable.draw();
+    }
+
+    function ResendCoupon(Id,SuaId,RedeemItemId) {
+        if (confirm("Are you sure want to resend coupon ?")) {
+            $.ajax({
+                type: "POST",
+                url: alias + "/RedeemRecord/ResendCoupon",
+                data: JSON.stringify({ record_id: Id, sua_id: SuaId, redeem_item_id: RedeemItemId}),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    //location.reload();
+                    alert(response.responseText);
+                },
+                failure: function (response) {
+                    //alert(response.responseText);
+                },
+                error: function (response) {
+                    //alert(response.responseText);
+                }
+            });
+        }
+    }
+
+
+    function ExportToRedeemRecord() {
+
+        if ($("#email").val() == "" && $("#phone").val() == "") {
+            alert("Please filter record by person to export data")
+        }
+        else {
+            location.href = alias + "/RedeemRecord/ExportToRedeemRecord?email=" + $("#email").val() + "&phone=" + $("#phone").val();
+        }
+    }
+
+    function ExportToCoupon(sua_id) {
+
+        if (sua_id == null || sua_id == "") {
+            alert("Please select record to export data")
+        }
+        else {
+            location.href = alias + "/RedeemRecord/ExportToCoupon?sua_id=" + sua_id;
+        }
+    }
+
+
+</script>
+
+@section Scripts {
+    @Scripts.Render("~/AdminLTE/plugins/datatables/js")
+    @Scripts.Render("~/Scripts/Tables/Data")
+}

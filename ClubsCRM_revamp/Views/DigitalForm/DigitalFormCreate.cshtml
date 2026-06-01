@@ -1,0 +1,782 @@
+﻿@model WebApplication.Models.DigitalFormModel
+
+
+@Styles.Render("~/AdminLTE/plugins/datatables/css")
+@Styles.Render("~/AdminLTE/plugins/datetimepicker/css")
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        Create Campaign
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="@Url.Action("Index", "DigitalForm",new {nav=1 })"><i class="fa fa-folder"></i>Digital Form</a></li>
+        <li>Create Campaign</li>
+    </ol>
+</section>
+<!-- Main content -->
+@using (Html.BeginForm("DigitalFormCreate", "DigitalForm", FormMethod.Post, new
+{
+    enctype = "multipart/form-data",
+    id = "myForm"
+}))
+{
+    <section class="content">
+        @if (ViewBag.Error == false)
+        {
+            <div class="alert alert-success alert-dismissible">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="icon fa fa-check"></i> Success!</h4>
+                @Html.Raw(ViewBag.Message)
+            </div>
+        }
+        else if (ViewBag.Error == true)
+        {
+            <div class="alert alert-danger alert-dismissible">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="icon fa fa-ban"></i> Fail!</h4>
+                @Html.Raw(ViewBag.Message)
+            </div>
+        }
+
+
+
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="box">
+                    <div class="box-body">
+                        <div class="form-group">
+                            <label class="required">
+                                Campaign Code
+                            </label>
+                            @Html.TextBoxFor(m => m.campaign_code, new { @class = "create_inputbox form-control" })
+                            @Html.ValidationMessageFor(model => model.campaign_code, "", new { @class = "text-danger" })
+                        </div>
+
+                    </div>
+                </div>
+
+                <label>Referral</label>
+                <div class="box">
+                    <div class="box-body">
+
+                        <div class="form-group">
+                            <label class="required">
+                                URL referrer
+                            </label>
+                            @Html.TextBoxFor(m => m.url_referral, new { @class = "create_inputbox form-control" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">
+                                Non referrer redirect (TC)
+                            </label>
+                            @Html.TextBoxFor(m => m.non_referral_redirect_tc, new { @class = "create_inputbox form-control" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">
+                                Non referrer redirect (EN)
+                            </label>
+                            @Html.TextBoxFor(m => m.non_referral_redirect_en, new { @class = "create_inputbox form-control" })
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <label>Lead In and KV</label>
+                <div class="box">
+                    <div class="nav-tabs-custom">
+                        <ul class="nav nav-tabs">
+                            <li class="active"><a href="#tab_1_kv" data-toggle="tab">TC</a></li>
+                            <li><a href="#tab_2_kv" data-toggle="tab">EN</a></li>
+                        </ul>
+                        <div class="tab-content">
+                            <div class="tab-pane active" id="tab_1_kv">
+                                <div class="form-group">
+                                    <label class="required">
+                                        Campaign Name
+                                    </label>
+                                    @Html.TextBoxFor(m => m.campaign_name_tc, new { @class = "create_inputbox form-control" })
+                                    @Html.ValidationMessageFor(model => model.campaign_name_tc, "", new { @class = "text-danger" })
+                                </div>
+
+
+                                <div class="form-group">
+                                    <div class="row">
+                                        <div class="col-lg-4">
+                                            <label for="exampleInputFile" class="required">
+                                                KV Desktop  <font color="blue">Suggest size : 1920 x 640</font>
+                                            </label>
+                                            <input type="file" id="kv_desktop_tc" name="kv_desktop_tc" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <div class="row">
+                                        <div class="col-lg-4">
+                                            <label for="exampleInputFile" class="required">
+                                                KV Mobile <font color="blue">Suggest size : 720 x 800</font>
+                                            </label>
+                                            <input type="file" id="kv_mobile_tc" name="kv_mobile_tc" />
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class="form-group">
+                                    <div class="row">
+                                        <div class="col-lg-4">
+                                            <input type="button" value="Remove KV" onclick="removeKVImages()" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="required">
+                                        Lead In
+                                    </label>
+                                    <textarea id="html_tc" name="html_tc"></textarea>
+                                </div>
+                            </div>
+                            <div class="tab-pane" id="tab_2_kv">
+                                <div class="form-group">
+                                    <label class="required">
+                                        Campaign Name
+                                    </label>
+                                    @Html.TextBoxFor(m => m.campaign_name_en, new { @class = "create_inputbox form-control" })
+                                    @Html.ValidationMessageFor(model => model.campaign_name_en, "", new { @class = "text-danger" })
+                                </div>
+
+
+                                <div class="form-group">
+                                    <div class="row">
+                                        <div class="col-lg-4">
+                                            <label for="exampleInputFile" class="required">
+                                                KV Desktop  <font color="blue">Suggest size : 1920 x 640</font>
+                                            </label>
+                                            <input type="file" id="kv_desktop_en" name="kv_desktop_en" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <div class="row">
+                                        <div class="col-lg-4">
+                                            <label for="exampleInputFile" class="required">
+                                                KV Mobile     <font color="blue">Suggest size : 720 x 800</font>
+                                            </label>
+                                            <input type="file" id="kv_mobile_en" name="kv_mobile_en" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <div class="row">
+                                        <div class="col-lg-4">
+                                            <input type="button" value="Remove KV" onclick="removeKVImages()" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="required">
+                                        Lead In
+                                    </label>
+                                    <textarea id="html_en" name="html_en"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <label>Personal Data</label>
+                <div class="box">
+                    <div class="box-body">
+                        <div class="form-group">
+                            <label class="required">Display Fisrt Name</label>
+                            <select id="display_firstname" name="display_firstname" class="create_inputbox form-control">
+                                <option value="1">Yes</option>
+                                <option value="0" selected>No</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Fisrt Name mandatory</label>
+                            <select id="firstname_mandatory" name="firstname_mandatory" class="create_inputbox form-control">
+                                <option value="1">Yes</option>
+                                <option value="0" selected>No</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Display Last Name</label>
+                            <select id="display_lastname" name="display_lastname" class="create_inputbox form-control">
+                                <option value="1">Yes</option>
+                                <option value="0" selected>No</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Last Name mandatory</label>
+                            <select id="lastname_mandatory" name="lastname_mandatory" class="create_inputbox form-control">
+                                <option value="1">Yes</option>
+                                <option value="0" selected>No</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Display Email</label>
+                            <select id="display_email" name="display_email" class="create_inputbox form-control">
+                                <option value="1">Yes</option>
+                                <option value="0" selected>No</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Email mandatory</label>
+                            <select id="email_mandatory" name="email_mandatory" class="create_inputbox form-control">
+                                <option value="1">Yes</option>
+                                <option value="0" selected>No</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Display Phone</label>
+                            <select id="display_phone" name="display_phone" class="create_inputbox form-control">
+                                <option value="1">Yes</option>
+                                <option value="0" selected>No</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Phone mandatory</label>
+                            <select id="phone_mandatory" name="phone_mandatory" class="create_inputbox form-control">
+                                <option value="1">Yes</option>
+                                <option value="0" selected>No</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <label>Duplicate Submission</label>
+                <div class="box">
+                    <div class="box-body">
+                        <div class="form-group">
+                            <label class="required">Duplicate Submission</label>
+                            <select id="check_type" name="check_type" class="create_inputbox form-control">
+                                <option value="1">Email</option>
+                                <option value="4">Phone</option>
+                                <option value="2" selected>Email Or Phone</option>
+                                <option value="3" selected>Email And Phone</option>
+                                <option value="0" selected>None</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <label>Display interest</label>
+                <div class="box">
+                    <div class="box-body">
+                        <div class="form-group">
+                            <label class="required">Display interest</label>
+                            <select id="display_interest" name="display_interest" class="create_inputbox form-control">
+                                <option value="1">Yes</option>
+                                <option value="0" selected>No</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Interest mandatory</label>
+                            <select id="interest_mandatory" name="interest_mandatory" class="create_inputbox form-control">
+                                <option value="1">Yes</option>
+                                <option value="0" selected>No</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+
+                <label>Display telecom</label>
+                <div class="box">
+                    <div class="box-body">
+                        <div class="form-group">
+                            <label class="required">Display telecom</label>
+                            <select id="display_telecom" name="display_telecom" class="create_inputbox form-control">
+                                <option value="1">Yes</option>
+                                <option value="0" selected>No</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Telecom mandatory</label>
+                            <select id="telecom_mandatory" name="telecom_mandatory" class="create_inputbox form-control">
+                                <option value="1">Yes</option>
+                                <option value="0" selected>No</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <label>IMEI</label>
+                <div class="box">
+                    <div class="box-body">
+                        <div class="form-group">
+                            <label class="required">Display IMEI Field</label>
+                            <select id="display_imei" name="display_imei" class="create_inputbox form-control">
+                                <option value="1">Yes</option>
+                                <option value="0" selected>No</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">IMEI duplicate submission</label>
+                            <select id="check_imei" name="check_imei" class="create_inputbox form-control">
+                                <option value="1">Valid</option>
+                                <option value="2" selected>Valid and on list</option>
+                                <option value="0" selected>No</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">IMEI mandatory</label>
+                            <select id="imei_mandatory" name="imei_mandatory" class="create_inputbox form-control">
+                                <option value="1">Yes</option>
+                                <option value="0" selected>No</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-lg-4">
+                                    <label>
+                                        Model List
+                                    </label>
+                                    <input type="file" id="model_list" name="model_list" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <label>FILE</label>
+                <div class="box">
+                    <div class="box-body">
+                        <div class="form-group">
+                            <label class="required">Display File Upload</label>
+                            <select id="display_file" name="display_file" class="create_inputbox form-control">
+                                <option value="1">Yes</option>
+                                <option value="0" selected>No</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="required">File Label Name (TC)</label>
+                            @Html.TextBoxFor(m => m.file_label_tc, new { @class = "create_inputbox form-control" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">File Label Name (EN)</label>
+                            @Html.TextBoxFor(m => m.file_label_en, new { @class = "create_inputbox form-control" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">File mandatory</label>
+                            <select id="file_mandatory" name="file_mandatory" class="create_inputbox form-control">
+                                <option value="1">Yes</option>
+                                <option value="0" selected>No</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+
+                <label>Display Join Clubs</label>
+                <div class="box">
+                    <div class="box-body">
+                        <div class="form-group">
+                            <label class="required">Display Join Clubs</label>
+                            <select id="display_join_clubs" name="display_join_clubs" class="create_inputbox form-control">
+                                <option value="1">Yes</option>
+                                <option value="0" selected>No</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <label>Display Marketing Consent And Opt In</label>
+                <div class="box">
+                    <div class="box-body">
+                        <div class="form-group">
+                            <label class="required">Display Marketing Consent</label>
+                            <select id="display_consent" name="display_consent" class="create_inputbox form-control">
+                                <option value="1">Yes</option>
+                                <option value="0" selected>No</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label class="required">Display Newsletter Opt In</label>
+                            <select id="display_newsletter" name="display_newsletter" class="create_inputbox form-control">
+                                <option value="1">Yes</option>
+                                <option value="2" selected>Show for Clubs Member</option>
+                                <option value="0" selected>No</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+                <label>Marketing Consent And Opt In</label>
+                <div class="box">
+                    <div class="nav-tabs-custom">
+                        <ul class="nav nav-tabs">
+                            <li class="active"><a href="#tab_1_optin" data-toggle="tab">TC</a></li>
+                            <li><a href="#tab_2_optin" data-toggle="tab">EN</a></li>
+                        </ul>
+                        <div class="tab-content">
+                            <div class="tab-pane active" id="tab_1_optin">
+                                <div class="form-group">
+                                    <label class="required">
+                                        Marketing Consent
+                                    </label>
+                                    <textarea id="consent_tc" name="consent_tc"><div>我了解並同意上述所提供的個人資料將由三星電子香港有限公司 (「Samsung」)所收集、使用及保留用作與此活動直接相關的目的（包括但不限於確認我的登記及接收有關本活動的通知及有關本活動的Samsung最新產品的宣傳推廣及直銷訊息）。我明白Samsung需要得到我的同意方可如此使用我的個人資料作直銷用途。我明白我所提供的個人資料在需要時可能會轉交Samsung的關聯公司及/或其第三方服務供應商 ( 無論在香港或海外） ( 統稱 「使用方」 )以作上述用途。我明白我所提供的個人資料在需要時可能會轉交Samsung的關聯公司及/或其第三方服務供應商 ( 無論在香港或海外） ( 統稱 「使用方」 )以作上述用途。我知悉Samsung將根據《個人資料（私隱）條例》及Samsung的私隱政策處理我的個人資料，且本人有權查閱及改正使用方所持關於本人的個人資料，並能透過<a href="mailto:privacy.sehk@samsung.com">privacy.sehk@samsung.com</a>聯絡Samsung 的資料私隱主任以提出該等要求。&nbsp;*</div></textarea>
+                                    @Html.ValidationMessageFor(model => model.consent_tc, "", new { @class = "text-danger" })
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="required">
+                                        Newsletter Opt In
+                                    </label>
+                                    <textarea id="newsletter_tc" name="newsletter_tc">本人願意透過推送通知、電子報、短信、WhatsApp 訊息等，收取三星電子香港有限公司發出有關Samsung產品、服務及/或活動的特別優惠及市場推廣訊息。</textarea>
+                                    @Html.ValidationMessageFor(model => model.newsletter_tc, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+
+                            <div class="tab-pane" id="tab_2_optin">
+                                <div class="form-group">
+                                    <label class="required">
+                                        Marketing Consent
+                                    </label>
+                                    <textarea id="consent_en" name="consent_en"><div>I understand and agree that the personal data provided herein will be collected and used by Samsung Electronics H.K. Company Limited (&ldquo;Samsung&rdquo;) for the purposes directly related to this event (including but not limited to confirming registration, receiving notifications pertaining to this event and receiving promotional and direct marketing information about Samsung&rsquo;s newly launched product(s) in this event). I understand that Samsung may not so use my personal data for direct marketing purposes unless with my consent. I further understand that such personal data may be transferred to Samsung&rsquo;s affiliates and/or its third party service providers (whether in Hong Kong or abroad) (collectively &quot;Data Users&quot;) where necessary for the above purposes. I acknowledge that Samsung will process my personal data in compliance with the requirements of Personal Data (Privacy) Ordinance and Samsung Privacy Policy, and that I have the right to request access to and correction of my personal data held by Data Users, and such request can be made to Samsung&rsquo;s Data Privacy Officer at&nbsp;<a href="mailto:privacy.sehk@samsung.com">privacy.sehk@samsung.com</a>.&nbsp;*</div></textarea>
+                                    @Html.ValidationMessageFor(model => model.consent_en, "", new { @class = "text-danger" })
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="required">
+                                        Newsletter Opt In
+                                    </label>
+                                    <textarea id="newsletter_en" name="newsletter_en">
+I would like to receive special offers, promotional and marketing information about Samsung products, services and/or events of Samsung Electronics H.K. Company, Limited, through push notifications, e-newsletters, SMS/MMS and WhatsApp messages etc.</textarea>
+                                    @Html.ValidationMessageFor(model => model.newsletter_en, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <label>Thank you message</label>
+                <div class="box">
+                    <div class="nav-tabs-custom">
+                        <ul class="nav nav-tabs">
+                            <li class="active"><a href="#tab_1_thankyou" data-toggle="tab">TC</a></li>
+                            <li><a href="#tab_2_thankyou" data-toggle="tab">EN</a></li>
+                        </ul>
+                        <div class="tab-content">
+                            <div class="tab-pane active" id="tab_1_thankyou">
+                                <div class="form-group">
+                                    <label class="required">
+                                        Thank you message
+                                    </label>
+                                    <textarea id="thankyou_tc" name="thankyou_tc"></textarea>
+                                    @Html.ValidationMessageFor(model => model.thankyou_tc, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+
+                            <div class="tab-pane" id="tab_2_thankyou">
+                                <div class="form-group">
+                                    <label class="required">
+                                        Thank you message
+                                    </label>
+                                    <textarea id="thankyou_en" name="thankyou_en"></textarea>
+                                    @Html.ValidationMessageFor(model => model.thankyou_en, "", new { @class = "text-danger" })
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <label>CTA Button</label>
+                <div class="box">
+                    <div class="box-body">
+                        <div class="form-group">
+                            <label class="required">Display Button</label>
+                            <select id="display_cta" name="display_cta" class="create_inputbox form-control">
+                                <option value="1">Yes</option>
+                                <option value="0" selected>No</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Type</label>
+                            <select id="cta_type" name="cta_type" class="create_inputbox form-control">
+                                <option value="1" selected>Others</option>
+                                <option value="2">Check Linked Member</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">CTA Label (TC)</label>
+                            @Html.TextBoxFor(m => m.cta_label_tc, new { @class = "create_inputbox form-control" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">CTA Label (EN)</label>
+                            @Html.TextBoxFor(m => m.cta_label_en, new { @class = "create_inputbox form-control" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">CTA Link (TC)</label>
+                            @Html.TextBoxFor(m => m.cta_url_tc, new { @class = "create_inputbox form-control" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">CTA Link (EN)</label>
+                            @Html.TextBoxFor(m => m.cta_url_en, new { @class = "create_inputbox form-control" })
+                        </div>
+                    </div>
+                </div>
+
+                <label>Close Date And Status</label>
+                <div class="box">
+                    <div class="box-body">
+                        <div class="form-group">
+                            <label class="required">Close Date</label>
+                            <input id="close_date" name="close_date" type="text" class="form-control">
+                        </div>
+
+
+                        <div class="form-group">
+                            <label class="required">Status</label>
+                            <select id="status" name="status" class="create_inputbox form-control">
+                                <option value="1">Enable</option>
+                                <option value="0">Disable</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+
+
+            </div>
+
+                <div class="row">
+                    <div class="box-body" style="margin-left:22px;">
+                        <button type="submit" class="btn btn-primary create_btn">Create</button>
+                        <button type="button" class="btn btn-primary" onclick="location.href = '@Url.Action("Index", "DigitalForm",new { isBack = 1 })'">Back</button>
+                    </div>
+                </div>
+                <!-- /.box-body -->
+            </div>
+        <!-- /.col -->
+        <!-- /.row -->
+    </section>
+}
+<!-- /.content -->
+
+@section Scripts {
+    @Scripts.Render("~/AdminLTE/plugins/datatables/js")
+    @Scripts.Render("~/AdminLTE/plugins/datetimepicker/js")
+    @Scripts.Render("~/Scripts/Tables/Data")
+}
+<script type="text/javascript">
+    $("#close_date").datetimepicker({ format: 'Y-m-d H:i:s', timepicker: true });
+
+
+    function removeKVImages() {
+        document.getElementById('kv_desktop_en').value = '';
+        document.getElementById('kv_desktop_tc').value = '';
+        document.getElementById('kv_mobile_en').value = '';
+        document.getElementById('kv_mobile_tc').value = '';
+    }
+
+    var objJoinClubs = $("#display_join_clubs")
+    var objDisplayEmail = $("#display_email")
+    var objEmailMandatory = $("#email_mandatory")
+    var objDisplayPhone = $("#display_phone")
+    var objPhoneMandatory = $("#phone_mandatory")
+    var objCheckType = $("#check_type")
+
+    var objDisplayFirstName = $("#display_firstname")
+    var objFirstNameMandatory = $("#firstname_mandatory")
+    var objDisplayLastName = $("#display_lastname")
+    var objLastNameMandatory = $("#lastname_mandatory")
+
+
+    objJoinClubs.on('change', function () {
+        if (objJoinClubs.val() == 1) {
+            objDisplayEmail.val(1)
+            objEmailMandatory.val(1)
+            objDisplayPhone.val(1)
+            objPhoneMandatory.val(1)
+            alert("Email And Phone set to mandatory!")
+        }
+    });
+
+
+    objFirstNameMandatory.on('change', function () {
+        if (objFirstNameMandatory.val() == 1) {
+            objDisplayFirstName.val(1);
+            objDisplayLastName.val(1);
+        }
+        objLastNameMandatory.val(objFirstNameMandatory.val());
+    });
+
+    objLastNameMandatory.on('change', function () {
+        if (objLastNameMandatory.val() == 1) {
+            objDisplayFirstName.val(1);
+            objDisplayLastName.val(1);
+        }
+        objFirstNameMandatory.val(objLastNameMandatory.val());
+    });
+
+    objDisplayFirstName.on('change', function () {
+        objDisplayLastName.val(objDisplayFirstName.val())
+    });
+
+    objDisplayLastName.on('change', function () {
+        objDisplayFirstName.val(objDisplayLastName.val())
+    });
+
+
+    objDisplayEmail.on('change', function () {
+        if ((objEmailMandatory.val() == 1 && objDisplayEmail.val() == 0) || objJoinClubs.val() == 1) {
+            objDisplayEmail.val(1);
+            alert("unable to change value unless set email to optional")
+        }
+        if (objDisplayEmail.val() == 0 && (objCheckType.val() == 1 || objCheckType.val() == 2 || objCheckType.val() == 3)) {
+            alert("unable to change value unless change duplicate submission");
+        }
+    });
+
+
+
+    //objDisplayEmail.on('change', function () {
+    //    if (objEmailMandatory.val() == 1 && objDisplayEmail.val() == 0) {
+    //        objDisplayEmail.val(1);
+    //        alert("unable to change value unless set email to optional")
+    //    }
+    //    if (objDisplayEmail.val() == 0 && (objCheckType.val() == 1 || objCheckType.val() == 2 || objCheckType.val() == 3)) {
+    //        alert("unable to change value unless change duplicate submission");
+    //    }
+    //});
+
+    objDisplayPhone.on('change', function () {
+        if ((objPhoneMandatory.val() == 1 && objDisplayPhone.val() == 0) || objJoinClubs.val() == 1) {
+            objDisplayPhone.val(1);
+            alert("unable to change value unless set phone to optional")
+        }
+
+        if (objDisplayPhone.val() == 0 && (objCheckType.val() == 2 || objCheckType.val() == 3 || objCheckType.val() == 4)) {
+            alert("unable to change value unless change duplicate submission");
+        }
+    });
+
+    objEmailMandatory.on('change', function () {
+        if (objEmailMandatory.val() == 1 || objJoinClubs.val() == 1) {
+            objDisplayEmail.val(1);
+        }
+        if (objEmailMandatory.val() == 0 && (objCheckType.val() == 1 || objCheckType.val() == 2 || objCheckType.val() == 3)) {
+            alert("unable to change value unless change duplicate submission");
+        }
+
+        if (objJoinClubs.val() == 1) {
+            objEmailMandatory.val(1);
+            alert("unable to change value unless disable join clubs");
+        }
+    });
+
+    objPhoneMandatory.on('change', function () {
+        if (objPhoneMandatory.val() == 1 || objJoinClubs.val() == 1) {
+            objDisplayPhone.val(1);
+        }
+
+        if (objPhoneMandatory.val() == 0 && (objCheckType.val() == 2 || objCheckType.val() == 3 || objCheckType.val() == 4)) {
+            alert("unable to change value unless change duplicate submission");
+        }
+
+        if (objJoinClubs.val() == 1) {
+            objPhoneMandatory.val(1);
+            alert("unable to change value unless disable join clubs");
+        }
+    });
+
+    objCheckType.on('change', function () {
+        if (objCheckType.val() == 1) {
+            objDisplayEmail.val(1)
+            objEmailMandatory.val(1)
+            alert("Email set to mandatory!")
+        }
+
+        if (objCheckType.val() == 4) {
+            objDisplayPhone.val(1)
+            objPhoneMandatory.val(1)
+            alert("Phone set to mandatory!")
+        }
+
+        if (objCheckType.val() == 2 || objCheckType.val() == 3) {
+            objDisplayEmail.val(1)
+            objEmailMandatory.val(1)
+            objDisplayPhone.val(1)
+            objPhoneMandatory.val(1)
+            alert("Email And Phone set to mandatory!")
+        }
+    });
+
+
+    function configureCKEditor(editorId) {
+        CKEDITOR.replace(editorId, {
+            removeButtons: 'Image',
+            //filebrowserUploadUrl: '/BlogLanding/UploadImage', // Use a constant URL here
+            //filebrowserUploadMethod: 'form',
+            extraPlugins: 'font',
+            enterMode: CKEDITOR.ENTER_DIV,
+            fontSize_sizes: '9/9px;10/10px;11/11px;12/12px;12/12px;13/13px;14/14px;15/15px;16/16px;17/17px;18/18px;19/19px;20/20px;21/21px;22/22px;23/23px;24/24px;25/25px;26/26px;27/27px;28/28px;29/29px;30/30px;31/31px;31/31px;32/32px;33/33px;34/34px;35/35px;36/36px;37/37px;38/38px;39/39px;40/40px;',
+        });
+
+        // Bind the file upload function to the CKEditor instance
+        //CKEDITOR.instances[editorId].on('filebrowserUpload', function (evt) {
+        //    evt.cancel(); // Prevent the default upload
+        //    // Now we can use the correct CKEditorFuncNum from the event
+        //    var CKEditorFuncNum = evt.data.funcNum;
+
+        //    // Example: to manually trigger upload (as needed)
+        //    // Implement your file handling logic
+        //});
+    }
+
+    configureCKEditor('html_tc');
+    configureCKEditor('html_en');
+    configureCKEditor('thankyou_tc');
+    configureCKEditor('thankyou_en');
+    configureCKEditor('consent_tc');
+    configureCKEditor('consent_en');
+    configureCKEditor('newsletter_tc');
+    configureCKEditor('newsletter_en');
+</script>

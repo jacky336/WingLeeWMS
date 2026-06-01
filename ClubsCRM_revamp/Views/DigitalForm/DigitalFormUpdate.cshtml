@@ -1,0 +1,1310 @@
+﻿@model WebApplication.Models.DigitalFormModel
+
+
+@Styles.Render("~/AdminLTE/plugins/datatables/css")
+@Styles.Render("~/AdminLTE/plugins/datetimepicker/css")
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        Update Digital Form
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="@Url.Action("Index", "DigitalForm",new {nav=1 })"><i class="fa fa-folder"></i>Digital Form</a></li>
+        <li>Update Digital Form</li>
+    </ol>
+</section>
+<!-- Main content -->
+@using (Html.BeginForm("DigitalFormUpdate", "DigitalForm", FormMethod.Post, new
+{
+    enctype = "multipart/form-data",
+    id = "myForm"
+}))
+{
+<section class="content">
+    @if (ViewBag.Error == false)
+    {
+        <div class="alert alert-success alert-dismissible">
+            <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+            <h4><i class="icon fa fa-check"></i> Success!</h4>
+            @Html.Raw(ViewBag.Message)
+        </div>
+    }
+    else if (ViewBag.Error == true)
+    {
+        <div class="alert alert-danger alert-dismissible">
+            <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+            <h4><i class="icon fa fa-ban"></i> Fail!</h4>
+            @Html.Raw(ViewBag.Message)
+        </div>
+    }
+
+
+
+
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="box">
+                <div class="box-body">
+                    <div class="form-group">
+                        <label class="required">
+                            Campaign Code
+                        </label>
+                        @Html.TextBoxFor(m => m.campaign_code, new { @class = "create_inputbox form-control", @readonly = "readonly" })
+                        @Html.ValidationMessageFor(model => model.campaign_code, "", new { @class = "text-danger" })
+                    </div>
+
+                </div>
+            </div>
+
+
+            <label>Referral</label>
+            <div class="box">
+                <div class="box-body">
+
+                    <div class="form-group">
+                        <label class="required">
+                            URL referrer
+                        </label>
+                        @Html.TextBoxFor(m => m.url_referral, new { @class = "create_inputbox form-control" })
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">
+                            Non referrer redirect (TC)
+                        </label>
+                        @Html.TextBoxFor(m => m.non_referral_redirect_tc, new { @class = "create_inputbox form-control" })
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">
+                            Non referrer redirect (EN)
+                        </label>
+                        @Html.TextBoxFor(m => m.non_referral_redirect_en, new { @class = "create_inputbox form-control" })
+                    </div>
+                </div>
+            </div>
+
+            <input type="hidden" id="campaign_id" name="campaign_id" value="@Model.id" />
+
+            <label>Lead In and KV</label>
+            <div class="box">
+                <div class="nav-tabs-custom">
+                    <ul class="nav nav-tabs">
+                        <li class="active"><a href="#tab_1_kv" data-toggle="tab">TC</a></li>
+                        <li><a href="#tab_2_kv" data-toggle="tab">EN</a></li>
+                    </ul>
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="tab_1_kv">
+                            <div class="form-group">
+                                <label class="required">
+                                    Campaign Name
+                                </label>
+                                @Html.TextBoxFor(m => m.campaign_name_tc, new { @class = "create_inputbox form-control" })
+                                @Html.ValidationMessageFor(model => model.campaign_name_tc, "", new { @class = "text-danger" })
+                            </div>
+
+
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-lg-4">
+                                        <label for="exampleInputFile" class="required">
+                                            KV Desktop  <font color="blue">Suggest size : 1920 x 640</font>
+                                        </label>
+                                        @if (!String.IsNullOrEmpty(Model.kv_desktop_tc_src))
+                                        {
+                                            <a href="@Model.kv_desktop_tc_src" id="kv_desktop_tc_url" target="_blank">Current Image</a>
+                                        }
+                                        <input type="hidden" id="kv_desktop_tc_src" name="kv_desktop_tc_src" value="@Model.kv_desktop_tc_src" />
+                                        <input type="file" id="kv_desktop_tc" name="kv_desktop_tc" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-lg-4">
+                                        <label for="exampleInputFile" class="required">
+                                            KV Mobile <font color="blue">Suggest size : 720 x 800</font>
+                                        </label>
+                                        @if (!String.IsNullOrEmpty(Model.kv_mobile_tc_src))
+                                        {
+                                            <a href="@Model.kv_mobile_tc_src" id="kv_mobile_tc_url" target="_blank">Current Image</a>
+                                        }
+                                        <input type="hidden" id="kv_mobile_tc_src" name="kv_mobile_tc_src" value="@Model.kv_mobile_tc_src" />
+                                        <input type="file" id="kv_mobile_tc" name="kv_mobile_tc" />
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-lg-4">
+                                        <input type="button" value="Remove KV" onclick="removeKVImages()" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="required">
+                                    Lead In
+                                </label>
+                                <textarea id="html_tc" name="html_tc"></textarea>
+                            </div>
+                        </div>
+                        <div class="tab-pane" id="tab_2_kv">
+                            <div class="form-group">
+                                <label class="required">
+                                    Campaign Name
+                                </label>
+                                @Html.TextBoxFor(m => m.campaign_name_en, new { @class = "create_inputbox form-control" })
+                                @Html.ValidationMessageFor(model => model.campaign_name_en, "", new { @class = "text-danger" })
+                            </div>
+
+
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-lg-4">
+                                        <label for="exampleInputFile" class="required">
+                                            KV Desktop  <font color="blue">Suggest size : 1920 x 640</font>
+                                        </label>
+                                        @if (!String.IsNullOrEmpty(Model.kv_desktop_en_src))
+                                        {
+                                            <a href="@Model.kv_desktop_en_src" id="kv_desktop_en_url" target="_blank">Current Image</a>
+                                        }
+                                        <input type="hidden" id="kv_desktop_en_src" name="kv_desktop_en_src" value="@Model.kv_desktop_en_src" />
+                                        <input type="file" id="kv_desktop_en" name="kv_desktop_en" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-lg-4">
+                                        <label for="exampleInputFile" class="required">
+                                            KV Mobile     <font color="blue">Suggest size : 720 x 800</font>
+                                        </label>
+                                        @if (!String.IsNullOrEmpty(Model.kv_mobile_en_src))
+                                        {
+                                            <a href="@Model.kv_mobile_en_src" id="kv_mobile_en_url" target="_blank">Current Image</a>
+                                        }
+                                        <input type="hidden" id="kv_mobile_en_src" name="kv_mobile_en_src" value="@Model.kv_mobile_en_src" />
+                                        <input type="file" id="kv_mobile_en" name="kv_mobile_en" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-lg-4">
+                                        <input type="button" value="Remove KV" onclick="removeKVImages()" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="required">
+                                    Lead In
+                                </label>
+                                <textarea id="html_en" name="html_en"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <label>Personal Data</label>
+            <div class="box">
+                <div class="box-body">
+                    <div class="form-group">
+                        <label class="required">Display Fisrt Name</label>
+                        <select id="display_firstname" name="display_firstname" class="create_inputbox form-control">
+                            <option value="1">Yes</option>
+                            <option value="0" selected>No</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">Fisrt Name mandatory</label>
+                        <select id="firstname_mandatory" name="firstname_mandatory" class="create_inputbox form-control">
+                            <option value="1">Yes</option>
+                            <option value="0" selected>No</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">Display Last Name</label>
+                        <select id="display_lastname" name="display_lastname" class="create_inputbox form-control">
+                            <option value="1">Yes</option>
+                            <option value="0" selected>No</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">Last Name mandatory</label>
+                        <select id="lastname_mandatory" name="lastname_mandatory" class="create_inputbox form-control">
+                            <option value="1">Yes</option>
+                            <option value="0" selected>No</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">Display Email</label>
+                        <select id="display_email" name="display_email" class="create_inputbox form-control">
+                            <option value="1">Yes</option>
+                            <option value="0" selected>No</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">Email mandatory</label>
+                        <select id="email_mandatory" name="email_mandatory" class="create_inputbox form-control">
+                            <option value="1">Yes</option>
+                            <option value="0" selected>No</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">Display Phone</label>
+                        <select id="display_phone" name="display_phone" class="create_inputbox form-control">
+                            <option value="1">Yes</option>
+                            <option value="0" selected>No</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">Phone mandatory</label>
+                        <select id="phone_mandatory" name="phone_mandatory" class="create_inputbox form-control">
+                            <option value="1">Yes</option>
+                            <option value="0" selected>No</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <label>Duplicate Submission</label>
+            <div class="box">
+                <div class="box-body">
+                    <div class="form-group">
+                        <label class="required">Duplicate Submission</label>
+                        <select id="check_type" name="check_type" class="create_inputbox form-control">
+                            <option value="1">Email</option>
+                            <option value="4">Phone</option>
+                            <option value="2" selected>Email Or Phone</option>
+                            <option value="3" selected>Email And Phone</option>
+                            <option value="0" selected>None</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+
+            <label>Display interest</label>
+            <div class="box">
+                <div class="box-body">
+                    <div class="form-group">
+                        <label class="required">Display interest</label>
+                        <select id="display_interest" name="display_interest" class="create_inputbox form-control">
+                            <option value="1">Yes</option>
+                            <option value="0" selected>No</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">Interest mandatory</label>
+                        <select id="interest_mandatory" name="interest_mandatory" class="create_inputbox form-control">
+                            <option value="1">Yes</option>
+                            <option value="0" selected>No</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+
+            <label>Display telecom</label>
+            <div class="box">
+                <div class="box-body">
+                    <div class="form-group">
+                        <label class="required">Display telecom</label>
+                        <select id="display_telecom" name="display_telecom" class="create_inputbox form-control">
+                            <option value="1">Yes</option>
+                            <option value="0" selected>No</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">Telecom mandatory</label>
+                        <select id="telecom_mandatory" name="telecom_mandatory" class="create_inputbox form-control">
+                            <option value="1">Yes</option>
+                            <option value="0" selected>No</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+
+            <label>IMEI</label>
+            <div class="box">
+                <div class="box-body">
+                    <div class="form-group">
+                        <label class="required">Display IMEI Field</label>
+                        <select id="display_imei" name="display_imei" class="create_inputbox form-control">
+                            <option value="1">Yes</option>
+                            <option value="0" selected>No</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">IMEI duplicate submission</label>
+                        <select id="check_imei" name="check_imei" class="create_inputbox form-control">
+                            <option value="1">Valid</option>
+                            <option value="2" selected>Valid and on list</option>
+                            <option value="0" selected>No</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">IMEI mandatory</label>
+                        <select id="imei_mandatory" name="imei_mandatory" class="create_inputbox form-control">
+                            <option value="1">Yes</option>
+                            <option value="0" selected>No</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-lg-4">
+                                @if (Model.check_imei == 2)
+                                {
+                                    <a href="#" onclick="DownloadModelList('@Model.id')">Model List</a>
+                                }
+                                <br />
+                                <input type="file" id="model_list" name="model_list" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <label>FILE</label>
+            <div class="box">
+                <div class="box-body">
+                    <div class="form-group">
+                        <label class="required">Display File Upload</label>
+                        <select id="display_file" name="display_file" class="create_inputbox form-control">
+                            <option value="1">Yes</option>
+                            <option value="0" selected>No</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="required">File Label Name (TC)</label>
+                        @Html.TextBoxFor(m => m.file_label_tc, new { @class = "create_inputbox form-control" })
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">File Label Name (EN)</label>
+                        @Html.TextBoxFor(m => m.file_label_en, new { @class = "create_inputbox form-control" })
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">File mandatory</label>
+                        <select id="file_mandatory" name="file_mandatory" class="create_inputbox form-control">
+                            <option value="1">Yes</option>
+                            <option value="0" selected>No</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <label>Display Join Clubs</label>
+            <div class="box">
+                <div class="box-body">
+                    <div class="form-group">
+                        <label class="required">Display Join Clubs</label>
+                        <select id="display_join_clubs" name="display_join_clubs" class="create_inputbox form-control">
+                            <option value="1">Yes</option>
+                            <option value="0" selected>No</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <label>Display Marketing Consent And Opt In</label>
+            <div class="box">
+                <div class="box-body">
+                    <div class="form-group">
+                        <label class="required">Display Marketing Consent</label>
+                        <select id="display_consent" name="display_consent" class="create_inputbox form-control">
+                            <option value="1">Yes</option>
+                            <option value="0" selected>No</option>
+                        </select>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label class="required">Display Newsletter Opt In</label>
+                        <select id="display_newsletter" name="display_newsletter" class="create_inputbox form-control">
+                            <option value="1">Yes</option>
+                            <option value="2">Show for Clubs Member</option>
+                            <option value="0" selected>No</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <label>Marketing Consent And Opt In</label>
+            <div class="box">
+                <div class="nav-tabs-custom">
+                    <ul class="nav nav-tabs">
+                        <li class="active"><a href="#tab_1_optin" data-toggle="tab">TC</a></li>
+                        <li><a href="#tab_2_optin" data-toggle="tab">EN</a></li>
+                    </ul>
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="tab_1_optin">
+                            <div class="form-group">
+                                <label class="required">
+                                    Marketing Consent
+                                </label>
+                                <textarea id="consent_tc" name="consent_tc"></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="required">
+                                    Newsletter Opt In
+                                </label>
+                                <textarea id="newsletter_tc" name="newsletter_tc"></textarea>
+                            </div>
+                        </div>
+                        <div class="tab-pane" id="tab_2_optin">
+                            <div class="form-group">
+                                <label class="required">
+                                    Marketing Consent
+                                </label>
+                                <textarea id="consent_en" name="consent_en"></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="required">
+                                    Newsletter Opt In
+                                </label>
+                                <textarea id="newsletter_en" name="newsletter_en"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <label>Thank you message</label>
+            <div class="box">
+                <div class="nav-tabs-custom">
+                    <ul class="nav nav-tabs">
+                        <li class="active"><a href="#tab_1_thankyou" data-toggle="tab">TC</a></li>
+                        <li><a href="#tab_2_thankyou" data-toggle="tab">EN</a></li>
+                    </ul>
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="tab_1_thankyou">
+                            <div class="form-group">
+                                <label class="required">
+                                    Thank you message
+                                </label>
+                                <textarea id="thankyou_tc" name="thankyou_tc"></textarea>
+                            </div>
+                        </div>
+                        <div class="tab-pane" id="tab_2_thankyou">
+                            <div class="form-group">
+                                <label class="required">
+                                    Thank you message
+                                </label>
+                                <textarea id="thankyou_en" name="thankyou_en"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <label>CTA Button</label>
+            <div class="box">
+                <div class="box-body">
+                    <div class="form-group">
+                        <label class="required">Display Button</label>
+                        <select id="display_cta" name="display_cta" class="create_inputbox form-control">
+                            <option value="1">Yes</option>
+                            <option value="0" selected>No</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">Type</label>
+                        <select id="cta_type" name="cta_type" class="create_inputbox form-control">
+                            <option value="1" selected>Others</option>
+                            <option value="2">Check Linked Member</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">CTA Label (TC)</label>
+                        @Html.TextBoxFor(m => m.cta_label_tc, new { @class = "create_inputbox form-control" })
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">CTA Label (EN)</label>
+                        @Html.TextBoxFor(m => m.cta_label_en, new { @class = "create_inputbox form-control" })
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">CTA Link (TC)</label>
+                        @Html.TextBoxFor(m => m.cta_url_tc, new { @class = "create_inputbox form-control" })
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">CTA Link (EN)</label>
+                        @Html.TextBoxFor(m => m.cta_url_en, new { @class = "create_inputbox form-control" })
+                    </div>
+                </div>
+            </div>
+
+            <label>Close Date And Status</label>
+            <div class="box">
+                <div class="box-body">
+
+                    <div class="form-group">
+                        <label class="required">Close Date</label>
+                        <input id="close_date" name="close_date" type="text" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label class="required">Status</label>
+                        <select id="status" name="status" class="create_inputbox form-control">
+                            <option value="1">Enable</option>
+                            <option value="0">Disable</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+            <div class="row">
+                <div class="box-body" style="margin-left:22px;">
+                    <button type="submit" class="btn btn-primary update_btn">Update</button>
+                    <button type="button" class="btn btn-primary" onclick="location.href = '@Url.Action("Index", "DigitalForm",new { isBack = 1 })'">Back</button>
+                </div>
+            </div>
+            <!-- /.box-body -->
+        </div>
+
+</section>
+}
+
+    <div class="box">
+        <div style="font-size:18px;font-weight:bold;margin: 10px;">Question List (Max. 20 questions)</div>
+        <div id="popupForm" class="form-popup hidden">
+            <div>
+                <form class="form-container">
+                    <div id="div_error_msg" class="alert alert-danger alert-dismissible hidden">
+                        @*<button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>*@
+                        <h4><i class="icon fa fa-ban"></i> Fail!</h4>
+                        <span id="error_msg"></span>
+                    </div>
+
+                    <input type="hidden" id="question_id" name="question_id" value="" />
+
+                    <div>
+                        <label>Question Type</label>
+                        <select class="form-control" id="input_type" name="input_type">
+                            <option value="textbox">Text Box</option>
+                            <option value="textarea">Text Area</option>
+                            <option value="select">Drop Down</option>
+                            <option value="checkbox">Checkbox</option>
+                            <option value="radio">Radio Button</option>
+                            <option value="datepicker">Date Picker</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Label (TC)</label>
+                        <input type="text" id="label_tc" name="label_tc" quota class="form-control">
+                    </div>
+
+                    <div>
+                        <label>Label (EN)</label>
+                        <input type="text" id="label_en" name="label_en" quota class="form-control">
+                    </div>
+
+                    <div>
+                        <label>Mandatory</label>
+                        <select class="form-control" id="mandatory" name="mandatory">
+                            <option value="0">No</option>
+                            <option value="1">Yes</option>
+                        </select>
+                    </div>
+
+                    <div class="question_field" id="divStartDate" name="divStartDate">
+                        <label>Start Date</label>
+                        <input type="text" id="start_date" name="start_date" class="form-control datepicker" data-inputmask="'alias': 'yyyy-mm-dd'" data-mask>
+                    </div>
+
+                    <div class="question_field" id="divEndDate" name="divEndDate">
+                        <label>End Date</label>
+                        <input type="text" id="end_date" name="end_date" class="form-control datepicker" data-inputmask="'alias': 'yyyy-mm-dd'" data-mask>
+                    </div>
+
+                    <div class="question_field" id="divMaxLength" name="divMaxLength">
+                        <label>Max Length</label>
+                        <input type="number" id="maxlength" name="maxlength" class="form-control">
+                    </div>
+
+                    <div class="question_field" id="divMinOPtion" name="divMinOPtion">
+                        <label>Max Option</label>
+                        <input type="number" id="max_option" name="max_option" class="form-control" min=1 max= 20>
+                    </div>
+
+                    <div class="question_field" id="divOptionTC" name="divOptionTC">
+                        <label>Option (TC) (Max. 12 options)</label>
+                        <input type="text" id="option_tc" name="option_tc" class="form-control" placeholder="選擇1, 選擇2, 選擇3, 選擇4">
+                    </div>
+
+                    <div class="question_field" id="divOptionEN" name="divOptionEN">
+                        <label>Option (EN) (Max. 12 options)</label>
+                        <input type="text" id="option_en" name="option_en" class="form-control" placeholder="Option1, Option2, Option3, Option4">
+                    </div>
+
+                    <div>
+                        <label id="lbl_status" >Status</label>
+                        <select class="form-control" id="q_status" name="q_status" >
+                            <option value="1">Enable</option>
+                            <option value="0">Disable</option>
+                        </select>
+                    </div>
+
+                    <br />
+                    <div class="btn-container">
+                        <button id="btn_question_form_submit" type="button" class="btn create_btn">Create</button>
+                        <button id="btn_close_question_form" type="button" class="btn cancel">Close</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="box-body">
+            @if (Model.lst_question.Count < 20)
+            {
+                <button type="button" class="btn btn-primary create_btn" id="btn_open_gift_form">Create Question</button>
+            }
+            <table id="datatable1" class="table table-bordered table-hover">
+                <thead>
+                    <tr>
+                        <th>Input Type</th>
+                        <th>Label (TC)</th>
+                        <th>Label (EN)</th>
+                        <th>Mandatory</th>
+                        <th>Status</th>
+                        <th>Display Order</th>
+                        <th>Detail</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        if (Model.lst_question != null)
+                        {
+                            if (Model.lst_question.Count > 0)
+                            {
+                                foreach (var _question in Model.lst_question)
+                                {
+                                        <tr>
+                                            <td>@_question.input_type</td>
+                                            <td>@_question.label_tc</td>
+                                            <td>@_question.label_en</td>
+                                            <td>
+                                                @if (_question.mandatory == 1)
+                                                {
+                                                    <b style="color:blue">Required</b>
+                                                }
+                                                else
+                                                {
+                                                    <b style="color:green">Optional</b>
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (_question.status == 1)
+                                                {
+                                                    <b style="color:blue">Enable</b>
+                                                }
+                                                else
+                                                {
+                                                    <b style="color:red">Disable</b>
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (_question.status == 1)
+                                                {
+                                                    if (_question.pre_id != 0)
+                                                    {
+                                                        <i class="fa fa-fw fa-arrow-circle-o-up update_btn" onclick="changeDisplayOrder('@_question.pre_id', '@_question.id')"></i>
+                                                    }
+
+                                                    if (_question.next_id != 0)
+                                                    {
+                                                        <i class="fa fa-fw fa-arrow-circle-o-down update_btn" onclick="changeDisplayOrder('@_question.next_id', '@_question.id')"></i>
+                                                    }
+                                                }
+
+                                            </td>
+                                            <td>
+                                                <button type="button" class="btn btn-success update_btn" onclick="UpdateDigitalFormQuestion(@_question.id)">Detail</button>&nbsp;&nbsp;&nbsp;
+
+                                            </td>
+                                            <td>
+                                                <button type="button" class="btn btn-danger delete_btn" onclick="DeleteRecord(@_question.id)">Delete</button>&nbsp;&nbsp;&nbsp;
+                                            </td>
+                                        </tr>
+                                }
+                            }
+                        }
+
+                    }
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- /.col -->
+    <!-- /.row -->
+<!-- /.content -->
+
+
+@section Scripts {
+    @Scripts.Render("~/AdminLTE/plugins/datatables/js")
+    @Scripts.Render("~/AdminLTE/plugins/datetimepicker/js")
+    @Scripts.Render("~/Scripts/Tables/Data")
+}
+<style>
+
+    .question_field
+    {
+        display:none;
+    }
+
+    .form-popup {
+        position: fixed;
+        z-index: 1;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    .form-container {
+        max-width: 600px;
+        margin: 10% auto;
+        padding: 20px;
+        background-color: #ffffff;
+        border-radius: 10px;
+    }
+
+        .form-container h2 {
+            text-align: center;
+        }
+
+        .form-container label,
+        .form-container input,
+        .form-container button {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+        }
+
+        .form-container .btn {
+            background-color: #4CAF50;
+            color: #ffffff;
+            cursor: pointer;
+            margin: 5px 20px;
+        }
+
+    .btn-container {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-around;
+    }
+
+    .form-container .cancel {
+        background-color: #ff0000;
+    }
+</style>
+<script type="text/javascript">
+
+    var alias = '@(System.Configuration.ConfigurationManager.AppSettings["alias"].ToString())'
+
+
+    function DisplayQuestionField(input_type) {
+        $("#divStartDate").addClass("question_field");
+        $("#divEndDate").addClass("question_field");
+        $("#divMaxLength").addClass("question_field");
+        $("#divMinOPtion").addClass("question_field");
+        $("#divOptionTC").addClass("question_field");
+        $("#divOptionEN").addClass("question_field");
+
+        if (input_type == "datepicker") {
+            $("#divStartDate").removeClass("question_field");
+            $("#divEndDate").removeClass("question_field");
+        }
+        else if (input_type == "textarea") {
+            $("#divMaxLength").removeClass("question_field");
+        }
+        else if (input_type == "checkbox") {
+            $("#divMinOPtion").removeClass("question_field");
+            $("#divOptionTC").removeClass("question_field");
+            $("#divOptionEN").removeClass("question_field");
+        }
+        else if (input_type == "select") {
+            $("#divOptionTC").removeClass("question_field");
+            $("#divOptionEN").removeClass("question_field");
+        }
+        else if (input_type == "radio") {
+            $("#divOptionTC").removeClass("question_field");
+            $("#divOptionEN").removeClass("question_field");
+        }
+    }
+
+
+    $('#input_type').on('change', function () {
+        DisplayQuestionField(this.value);
+    });
+
+
+    function ClearForm() {
+        $("#input_type").val("textbox");
+        $("#label_tc").val("");
+        $("#label_en").val("");
+        $("#option_tc").val("");
+        $("#option_en").val("");
+        $("#max_option").val("");
+        $("#maxlength").val("");
+        $("#q_status").val(1);
+        $("#start_date").val("");
+        $("#end_date").val("");
+        $("#mandatory").val(0);
+    }
+
+    $('#btn_open_gift_form').click(function () {
+        org_quota = 0
+        ClearForm()
+        $("#popupForm").removeClass("hidden");
+        var button = document.getElementById('btn_question_form_submit');
+        button.innerHTML = "Create";
+        button.onclick = DigitalFormQuestionCreate;
+    });
+
+
+    $('#btn_close_question_form').click(function () {
+        $("#popupForm").addClass("hidden");
+    });
+
+
+
+    $("#close_date").datetimepicker({ format: 'Y-m-d H:i:s', timepicker: true });
+    $("#display_firstname").val("@Model.display_firstname");
+    $("#firstname_mandatory").val("@Model.firstname_mandatory");
+    $("#display_lastname").val("@Model.display_lastname");
+    $("#lastname_mandatory").val("@Model.lastname_mandatory");
+    $("#display_email").val("@Model.display_email");
+    $("#email_mandatory").val("@Model.email_mandatory");
+    $("#display_phone").val("@Model.display_phone");
+    $("#phone_mandatory").val("@Model.phone_mandatory");
+    $("#html_tc").html("@Model.html_tc");
+    $("#html_en").html("@Model.html_en");
+    $("#display_consent").val("@Model.display_consent");
+    $("#consent_tc").html("@Model.consent_tc");
+    $("#consent_en").html("@Model.consent_en");
+    $("#thankyou_tc").html("@Model.thankyou_tc");
+    $("#thankyou_en").html("@Model.thankyou_en");
+    $("#display_newsletter").val("@Model.display_newsletter");
+    $("#newsletter_tc").html("@Model.newsletter_tc");
+    $("#newsletter_en").html("@Model.newsletter_en");
+    $("#display_cta").val("@Model.display_cta");
+    $("#cta_type").val("@Model.cta_type");
+    $("#check_type").val("@Model.check_type");
+    $("#close_date").val("@Model.close_date");
+    $("#display_interest").val("@Model.display_interest");
+    $("#interest_mandatory").val("@Model.interest_mandatory");
+    $("#display_telecom").val("@Model.display_telecom");
+    $("#telecom_mandatory").val("@Model.telecom_mandatory");
+    $("#display_imei").val("@Model.display_imei");
+    $("#imei_mandatory").val("@Model.imei_mandatory");
+    $("#display_join_clubs").val("@Model.display_join_clubs");
+    $("#check_imei").val("@Model.check_imei");
+    $("#display_file").val("@Model.display_file");
+    $("#file_mandatory").val("@Model.file_mandatory");
+    $("#status").val("@Model.status");
+
+    function removeKVImages() {
+
+        $('#kv_mobile_en_url').removeAttr('href');
+        $('#kv_mobile_en_url').hide();
+        $('#kv_mobile_en_src').val("");
+
+        $('#kv_mobile_tc_url').removeAttr('href');
+        $('#kv_mobile_tc_url').hide();
+        $('#kv_mobile_tc_src').val("");
+
+        $('#kv_desktop_en_url').removeAttr('href');
+        $('#kv_desktop_en_url').hide();
+        $('#kv_desktop_en_src').val("");
+
+        $('#kv_desktop_tc_url').removeAttr('href');
+        $('#kv_desktop_tc_url').hide();
+        $('#kv_desktop_tc_src').val("");
+
+        document.getElementById('kv_desktop_en').value = '';
+        document.getElementById('kv_desktop_tc').value = '';
+        document.getElementById('kv_mobile_en').value = '';
+        document.getElementById('kv_mobile_tc').value = '';
+    }
+
+
+    function DownloadModelList(id) {
+        location.href = alias + "/DigitalForm/ExportDeviceList?campaign_id=" + id;
+        return false;
+    }
+
+
+
+
+    function DigitalFormQuestionCreate() {
+        var formData = new FormData();
+        formData.append('campaign_id', $('#campaign_id').val());
+        formData.append('input_type', $('#input_type').val());
+        formData.append('label_tc', $('#label_tc').val());
+        formData.append('label_en', $('#label_en').val());
+        formData.append('option_tc', $('#option_tc').val());
+        formData.append('option_en', $('#option_en').val());
+        formData.append('max_option', $('#max_option').val());
+        formData.append('maxlength', $('#maxlength').val());
+        formData.append('status', $('#q_status').val());
+        formData.append('start_date', $('#start_date').val());
+        formData.append('end_date', $('#end_date').val());
+        formData.append('mandatory', $('#mandatory').val());
+
+        $.ajax({
+            type: "POST",
+            url: alias + "/DigitalForm/DigitalFormQuestionCreate",
+            //data: JSON.stringify({ campaign_id: campaign_id, giftName: gift_name, startDate: gift_start_date, endDate: gift_end_date, status: gift_status, gift_img: gift_img}),
+            data: formData,
+            contentType: false,
+            processData: false,
+            success: function (response) {
+                if (response.success == false) {
+                    $("#div_error_msg").removeClass("hidden");
+                    $("#error_msg").html(response.responseText);
+                }
+                else {
+                    alert("record created");
+                    location.reload();
+                }
+            },
+            failure: function (response) {
+                console.log(response)
+            },
+            error: function (response) {
+                console.log(response)
+            }
+        });
+    }
+
+    function formartDate(datetime) {
+        if (datetime == null || datetime == "") {
+            return "";
+        }
+        else {
+            var timestamp = parseInt(datetime.replace("/Date(", "").replace(")/", ""));
+            var date = new Date(timestamp);
+            var year = date.getFullYear();
+            var month = String(date.getMonth() + 1).padStart(2, '0');
+            var day = String(date.getDate()).padStart(2, '0');
+            var formattedDate = year + '-' + month + '-' + day;
+            return formattedDate;
+        }
+    }
+
+
+    function UpdateDigitalFormQuestion(id) {
+        ClearForm();
+        var button = document.getElementById('btn_question_form_submit');
+        button.innerHTML = "Update";
+        button.onclick = UpdateDigitalFormQuestionById;
+        $("#id").val(id);
+        $.ajax({
+            type: "GET",
+            url: alias + "/DigitalForm/GetDigitalFormQuestionById",
+            data: { id: id },
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                $("#input_type").val(response.data.input_type);
+                $("#label_tc").val(response.data.label_tc);
+                $("#label_en").val(response.data.label_en);
+                $("#mandatory").val(response.data.mandatory);
+                $("#option_tc").val(response.data.option_tc);
+                $("#option_en").val(response.data.option_en);
+                $("#max_option").val(response.data.max_option);
+                $("#maxlength").val(response.data.maxlength);
+                $("#start_date").val(formartDate(response.data.start_date));
+                $("#end_date").val(formartDate(response.data.end_date));
+                $("#q_status").val(response.data.status);
+                $("#question_id").val(response.data.id);
+                DisplayQuestionField(response.data.input_type);
+                $("#popupForm").removeClass("hidden");
+            },
+            failure: function (response) {
+                console.log(response)
+            },
+            error: function (response) {
+                console.log(response)
+            }
+        });
+    }
+
+
+    function UpdateDigitalFormQuestionById() {
+        var formData = new FormData();
+        formData.append('campaign_id', $('#campaign_id').val());
+        formData.append('input_type', $('#input_type').val());
+        formData.append('label_tc', $('#label_tc').val());
+        formData.append('label_en', $('#label_en').val());
+        formData.append('option_tc', $('#option_tc').val());
+        formData.append('option_en', $('#option_en').val());
+        formData.append('max_option', $('#max_option').val());
+        formData.append('maxlength', $('#maxlength').val());
+        formData.append('status', $('#q_status').val());
+        formData.append('start_date', $('#start_date').val());
+        formData.append('end_date', $('#end_date').val());
+        formData.append('mandatory', $('#mandatory').val());
+        formData.append('question_id', $('#question_id').val());
+
+        $.ajax({
+            type: "POST",
+            url: alias + "/DigitalForm/UpdateDigitalFormQuestionById",
+            //data: JSON.stringify({ campaign_id: campaign_id, giftName: gift_name, startDate: gift_start_date, endDate: gift_end_date, status: gift_status, gift_img: gift_img}),
+            data: formData,
+            contentType: false,
+            processData: false,
+            success: function (response) {
+                if (response.success == false) {
+                    $("#div_error_msg").removeClass("hidden");
+                    $("#error_msg").html(response.responseText);
+                }
+                else {
+                    alert("record updated");
+                    location.reload();
+                }
+            },
+            failure: function (response) {
+                console.log(response)
+            },
+            error: function (response) {
+                console.log(response)
+            }
+        });
+    }
+
+    function DeleteRecord(Id) {
+        if (confirm("Are you sure want to delete this record ?")) {
+            $.ajax({
+                type: "POST",
+                url: alias + "/DigitalForm/DigitalFormQuestionDelete",
+                data: JSON.stringify({ question_id: Id }),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    alert("record deleted !");
+                    location.reload();
+                },
+                failure: function (response) {
+                    //alert(response.responseText);
+                },
+                error: function (response) {
+                    //alert(response.responseText);
+                }
+            });
+        }
+    }
+
+
+    function changeDisplayOrder(swapId, OriginId) {
+        $.ajax({
+            type: "POST",
+            url: alias + "/DigitalForm/UpdateDisplayOrder",
+            data: JSON.stringify({ swap_id: swapId, org_id: OriginId }),
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                location.reload();
+            },
+            failure: function (response) {
+            },
+            error: function (response) {
+            }
+        });
+    }
+
+
+    var objJoinClubs = $("#display_join_clubs")
+    var objDisplayEmail = $("#display_email")
+    var objEmailMandatory = $("#email_mandatory")
+    var objDisplayPhone = $("#display_phone")
+    var objPhoneMandatory = $("#phone_mandatory")
+    var objCheckType = $("#check_type")
+
+    var objDisplayFirstName = $("#display_firstname")
+    var objFirstNameMandatory = $("#firstname_mandatory")
+    var objDisplayLastName = $("#display_lastname")
+    var objLastNameMandatory = $("#lastname_mandatory")
+
+
+    objJoinClubs.on('change', function () {
+        if (objJoinClubs.val() == 1) {
+            objDisplayEmail.val(1)
+            objEmailMandatory.val(1)
+            objDisplayPhone.val(1)
+            objPhoneMandatory.val(1)
+            alert("Email And Phone set to mandatory!")
+        }
+    });
+
+
+    objFirstNameMandatory.on('change', function () {
+        if (objFirstNameMandatory.val() == 1) {
+            objDisplayFirstName.val(1);
+            objDisplayLastName.val(1);
+        }
+        objLastNameMandatory.val(objFirstNameMandatory.val());
+    });
+
+    objLastNameMandatory.on('change', function () {
+        if (objLastNameMandatory.val() == 1) {
+            objDisplayFirstName.val(1);
+            objDisplayLastName.val(1);
+        }
+        objFirstNameMandatory.val(objLastNameMandatory.val());
+    });
+
+    objDisplayFirstName.on('change', function () {
+        objDisplayLastName.val(objDisplayFirstName.val())
+    });
+
+    objDisplayLastName.on('change', function () {
+        objDisplayFirstName.val(objDisplayLastName.val())
+    });
+
+
+    objDisplayEmail.on('change', function () {
+        if ((objEmailMandatory.val() == 1 && objDisplayEmail.val() == 0) || objJoinClubs.val() == 1) {
+            objDisplayEmail.val(1);
+            alert("unable to change value unless set email to optional")
+        }
+        if (objDisplayEmail.val() == 0 && (objCheckType.val() == 1 || objCheckType.val() == 2 || objCheckType.val() == 3)) {
+            alert("unable to change value unless change duplicate submission");
+        }
+    });
+
+
+
+    //objDisplayEmail.on('change', function () {
+    //    if (objEmailMandatory.val() == 1 && objDisplayEmail.val() == 0) {
+    //        objDisplayEmail.val(1);
+    //        alert("unable to change value unless set email to optional")
+    //    }
+    //    if (objDisplayEmail.val() == 0 && (objCheckType.val() == 1 || objCheckType.val() == 2 || objCheckType.val() == 3)) {
+    //        alert("unable to change value unless change duplicate submission");
+    //    }
+    //});
+
+    objDisplayPhone.on('change', function () {
+        if ((objPhoneMandatory.val() == 1 && objDisplayPhone.val() == 0) || objJoinClubs.val() == 1) {
+            objDisplayPhone.val(1);
+            alert("unable to change value unless set phone to optional")
+        }
+
+        if (objDisplayPhone.val() == 0 && (objCheckType.val() == 2 || objCheckType.val() == 3 || objCheckType.val() == 4)) {
+            alert("unable to change value unless change duplicate submission");
+        }
+    });
+
+    objEmailMandatory.on('change', function () {
+        if (objEmailMandatory.val() == 1 || objJoinClubs.val() == 1) {
+            objDisplayEmail.val(1);
+        }
+        if (objEmailMandatory.val() == 0 && (objCheckType.val() == 1 || objCheckType.val() == 2 || objCheckType.val() == 3)) {
+            alert("unable to change value unless change duplicate submission");
+        }
+
+        if (objJoinClubs.val() == 1) {
+            objEmailMandatory.val(1);
+            alert("unable to change value unless disable join clubs");
+        }
+    });
+
+    objCheckType.on('change', function () {
+        if (objCheckType.val() == 1) {
+            objDisplayEmail.val(1)
+            objEmailMandatory.val(1)
+            alert("Email set to mandatory!")
+        }
+
+        if (objCheckType.val() == 4) {
+            objDisplayPhone.val(1)
+            objPhoneMandatory.val(1)
+            alert("Phone set to mandatory!")
+        }
+
+        if (objCheckType.val() == 2 || objCheckType.val() == 3) {
+            objDisplayEmail.val(1)
+            objEmailMandatory.val(1)
+            objDisplayPhone.val(1)
+            objPhoneMandatory.val(1)
+            alert("Email And Phone set to mandatory!")
+        }
+    });
+
+
+    function configureCKEditor(editorId) {
+        CKEDITOR.replace(editorId, {
+            removeButtons: 'Image',
+            //filebrowserUploadUrl: '/BlogLanding/UploadImage', // Use a constant URL here
+            //filebrowserUploadMethod: 'form',
+            extraPlugins: 'font',
+            enterMode: CKEDITOR.ENTER_DIV,
+            fontSize_sizes: '9/9px;10/10px;11/11px;12/12px;12/12px;13/13px;14/14px;15/15px;16/16px;17/17px;18/18px;19/19px;20/20px;21/21px;22/22px;23/23px;24/24px;25/25px;26/26px;27/27px;28/28px;29/29px;30/30px;31/31px;31/31px;32/32px;33/33px;34/34px;35/35px;36/36px;37/37px;38/38px;39/39px;40/40px;',
+        });
+
+        // Bind the file upload function to the CKEditor instance
+        //CKEDITOR.instances[editorId].on('filebrowserUpload', function (evt) {
+        //    evt.cancel(); // Prevent the default upload
+        //    // Now we can use the correct CKEditorFuncNum from the event
+        //    var CKEditorFuncNum = evt.data.funcNum;
+
+        //    // Example: to manually trigger upload (as needed)
+        //    // Implement your file handling logic
+        //});
+    }
+
+    configureCKEditor('html_tc');
+    configureCKEditor('html_en');
+    configureCKEditor('consent_tc');
+    configureCKEditor('consent_en');
+    configureCKEditor('thankyou_tc');
+    configureCKEditor('thankyou_en');
+    configureCKEditor('newsletter_tc');
+    configureCKEditor('newsletter_en');
+
+</script>

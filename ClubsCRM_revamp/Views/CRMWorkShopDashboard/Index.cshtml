@@ -1,0 +1,337 @@
+﻿@model WebApplication.Models.CRMWorkshopDashboardViewModel
+
+@Styles.Render("~/AdminLTE/plugins/datatables/css")
+
+@{
+    ViewBag.Title = "Work Shop";
+}
+
+
+    <!-- Main content -->
+<section class="content-header">
+    <h1>
+        CRM Workshop
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="@Url.Action("Index", "CRMWorkshop",new {nav=1 })"><i class="fa fa-folder"></i>CRM Workshop</a></li>
+    </ol>
+</section>
+<section class="content">
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="box">
+                @using (Html.BeginForm("Index", "CRMWorkshop", FormMethod.Post))
+                {
+                <div class="box-body">
+                    <div class="col-xs-3">
+                        <label class="control-label">Workshop</label>
+                        @Html.DropDownListFor(model => model.workshop_id, new SelectList(Model.ddlWorkshop, "Value", "Text"), new { @class = "form-control" })
+                    </div>
+                    <div class="col-xs-3">
+                        <label class="control-label">Date</label>
+                        <select class="form-control" id="workshop_date" name="workshop_date">
+                        </select>
+                    </div>
+                    <div class="col-xs-3">
+                        <label class="control-label">Location</label>
+                        <select class="form-control" id="workshop_location" name="workshop_location">
+                        </select>
+                    </div>
+                    <div class="col-xs-3">
+                        <label class="control-label">Status (Only for export)</label>
+                        <select class="form-control" id="reg_status" name="reg_status">
+                            <option value="*">All</option>
+                            <option value="0">Pending</option>
+                            <option value="1">Attended</option>
+                            <option value="2">Walk In</option>
+                            <option value="10">Waiting List</option>
+                            <option value="-1">Canacelled</option>
+                        </select>
+                    </div>
+                </div>
+
+                    <div class="row">
+                        <div class="box-body" style="margin-left:22px;">
+                            <button type="button" class="btn btn-primary" id="btn_dashboard" name="btn_dashboard">Search</button>
+                            <button type="button" class="btn btn-primary" id="btn_dashboard" name="btn_dashboard" onclick="ExportExcel()">Export</button>
+                        </div>
+                    </div>
+                }
+
+            </div>
+        </div>
+        <!-- /.col -->
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="box box-primary">
+                <div class="box-header with-border">
+                    <h3 class="box-title">Workshop Fulfilment</h3>
+                    <div class="box-tools pull-right">
+                        <img src="~/Images/up_arrow.png" width="30px" class="sort_img" onclick="SortDashBoardData(1);" />
+                        <img src="~/Images/down_arrow.png" width="30px" class="sort_img" onclick="SortDashBoardData(2);" />
+                        <button type="button" class="btn btn-box-tool" data-widget="collapse">
+                            <i class="fa fa-minus"></i>
+                        </button>
+                        <button type="button" class="btn btn-box-tool" data-widget="remove"><i class="fa fa-times"></i></button>
+                    </div>
+                </div>
+                <div class="box-body chart-responsive">
+                    <div id="container1"></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="box box-info">
+                <div class="box-header with-border">
+                    <h3 class="box-title">
+                        Event Participation
+                    </h3>
+                    <div class="box-tools pull-right">
+                        <img src="~/Images/up_arrow.png" width="30px" class="sort_img" onclick="SortDashBoardData(3);" />
+                        <img src="~/Images/down_arrow.png" width="30px" class="sort_img" onclick="SortDashBoardData(4);" />
+                        <button type="button" class="btn btn-box-tool" data-widget="collapse">
+                            <i class="fa fa-minus"></i>
+                        </button>
+                        <button type="button" class="btn btn-box-tool" data-widget="remove"><i class="fa fa-times"></i></button>
+                    </div>
+                </div>
+                <div class="box-body chart-responsive">
+                    <div id="container2" height="800px">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="container3"></div>
+    <!-- /.row -->
+</section>
+<style>
+    .sort_img {
+        opacity: 0.5;
+        filter: alpha(opacity=40);
+        cursor:pointer;
+    }
+
+        .sort_img:hover {
+            opacity: 1.0;
+            filter: alpha(opacity=100);
+            cursor: pointer;
+        }
+</style>
+    <!-- /.content -->
+<script type="text/javascript">
+     var alias = '@(System.Configuration.ConfigurationManager.AppSettings["alias"].ToString())'
+
+
+     function ChartGeneration(div,data,order,title) {
+         chart1 =  Highcharts.chart(div, {
+             chart: {
+                 type: 'bar',
+                 style: {
+                     fontSize: '14px',
+                     height: "1600px",
+                 }
+             },
+
+             xAxis: {
+                 type: 'category',
+                 reversed: order
+             },
+
+             yAxis: {
+                 min: 0,
+                 max:200,
+                 title: {
+                     text: title
+                 },
+             },
+
+             plotOptions: {
+                 series: {
+                     stacking: 'normal',
+                 }
+             },
+
+             series: data,
+             plotOptions: {
+                 series: {
+                     groupPadding: 0.3,
+                     dataLabels: {
+                         enabled: true,
+                         color: '#FFF',
+                         //y: 0,
+                         //crop: false,
+                         //overflow: false,
+                         inside: true,
+                         style: {
+                             fontWeight: 'bold',
+                             fontSize: '12px'
+                         },
+                         //formatter: function () {
+                         //    return this.y !== 0 ? this.y : '';
+                         //}
+                     }
+                 }
+             },
+         });
+    }
+
+
+        $(function () {
+            $("#workshop_id").on('change', function () {
+                GetWorkshopLocationAndDateOption(this.value)
+            })
+
+        });
+
+    function ExportExcel() {
+        //alert($("#workshop_id").val());
+        if ($("#workshop_id").val() == -1) {
+            alert("Please select workshop !!")
+            return false;
+        }
+            //location.href = alias + "/CRMWorkshop/ExportDashBoardToExcel?id=" + $("#workshop_id").val() + "&workshop_date=" + $("#workshop_date").val() + "&workshop_location=" + $("#workshop_location").val();
+        var url = alias + "/CRMWorkshopDashboard/ExportDashBoardToExcel?id=" + $("#workshop_id").val() + "&workshop_date=" + $("#workshop_date").val() + "&workshop_location=" + $("#workshop_location").val() + "&reg_status=" + $("#reg_status").val();
+        document.getElementById("loading-screen").style.display = "inline";
+        fetch(url)
+            .then(response => response.blob())
+            .then(blob => {
+                // Create a temporary link element to trigger the file download
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = 'data.xlsx';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+            })
+            .finally(() => {
+                // Hide the loading mask
+                document.getElementById("loading-screen").style.display = "none";
+            });
+    }
+
+
+
+
+        function GetWorkshopLocationAndDateOption(workshop_id) {
+            var ddl_workshop_date = document.getElementById("workshop_date");
+            ddl_workshop_date.innerHTML = "";
+
+            var ddl_workshop_location = document.getElementById("workshop_location");
+            ddl_workshop_location.innerHTML = "";
+        $.ajax({
+            type: "GET",
+            url: alias + "/CRMWorkshop/GetCRMWorkshopById",
+            data: { id: workshop_id},
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                const lst_date = [...new Set(response.data.map(item => item.date))];
+                $('#workshop_date').append($("<option></option>").attr("value", "*").text(" --- All --- "));
+                $.each(lst_date.sort(), function (key, value) {
+                    $('#workshop_date')
+                        .append($("<option></option>")
+                            .attr("value", value)
+                            .text(value));
+                });
+
+                $('#workshop_location').append($("<option></option>").attr("value", "*").text(" --- All --- "));
+                let lst_location = response.data.reduce((acc, curr) => {
+                    if (!acc[curr.location]) {
+                        acc[curr.location] = [curr.location_id.toString()];
+                    }
+                    return acc;
+                }, {});
+
+                $.each(lst_location, function (key, value) {
+                    $('#workshop_location')
+                        .append($("<option></option>")
+                            .attr("value", value)
+                            .text(key));
+                });
+
+            },
+            failure: function (response) {
+            },
+            error: function (response) {
+            }
+        });
+        }
+        var fullfillment_sort_asc = true
+        var participation_sort_asc = true
+
+        $(function () {
+            $("#btn_dashboard").on('click', function () {
+                fullfillment_sort_asc = true
+                participation_sort_asc = true
+
+                if ($("#workshop_id").val() == -1) {
+                    alert("Please select workshop !!")
+                    return false;
+                }
+                else {
+                    LoadDashboardData(false);
+                }
+            })
+        });
+
+
+         function SortDashBoardData(sort)
+        {
+             switch (sort) {
+                 case 1:
+                     fullfillment_sort_asc = true;
+                     break;
+                 case 2:
+                     fullfillment_sort_asc = false;
+                     break;
+                 case 3:
+                     participation_sort_asc = true;
+                     break;
+                 case 4:
+                     participation_sort_asc = false;
+                     break;
+                 default:
+                     fullfillment_sort_asc = true;
+                     participation_sort_asc = true;
+                     break;
+             }
+
+             LoadDashboardData(true);
+        }
+
+
+
+        function LoadDashboardData(session) {
+            $.ajax({
+                type: "POST",
+                url: alias + "/CRMWorkshopDashboard/GetCRMWorkshopFullfillment",
+                data: JSON.stringify({ id: $("#workshop_id").val(), load_session: session, workshop_date: $("#workshop_date").val(), workshop_location: $("#workshop_location").val() }),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+
+                    ChartGeneration("container1", response.data[0], fullfillment_sort_asc,"Workshop Fulfilment");
+                    ChartGeneration("container2", response.data[1], participation_sort_asc,"Event Participation");
+
+                    $('svg').removeAttr('viewBox');
+                    $('svg').each(function () { $(this)[0].setAttribute('viewBox', '0 0 100% 100%') });
+
+                },
+                failure: function (response) {
+                    alert(response.responseText);
+                },
+                error: function (response) {
+                    alert(response.responseText);
+                }
+            });
+        }
+
+</script>
+
+@section Scripts {
+    @Scripts.Render("~/AdminLTE/plugins/datatables/js")
+    @Scripts.Render("~/Scripts/Tables/Data")
+}

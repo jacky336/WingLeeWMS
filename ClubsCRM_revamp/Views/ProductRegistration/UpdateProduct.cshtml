@@ -1,0 +1,465 @@
+﻿@model WebApplication.Models.UpdateProductRegistrationViewModel
+
+
+@Styles.Render("~/AdminLTE/plugins/datatables/css")
+@Styles.Render("~/AdminLTE/plugins/datepicker/css")
+@Styles.Render("~/AdminLTE/plugins/icheck/css")
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        Product Registration
+    </h1>
+    <ol class="breadcrumb">
+        <li>Update Product</li>
+    </ol>
+</section>
+<!-- Main content -->
+@using (Html.BeginForm("ApproveProduct", "ProductRegistration", FormMethod.Post, new
+{
+    enctype = "multipart/form-data",
+    id = "myForm"
+}))
+{
+<section class="content">
+    @if (ViewBag.Error == false)
+    {
+        <div class="alert alert-success alert-dismissible">
+            <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+            <h4><i class="icon fa fa-check"></i> Success!</h4>
+            @Html.Raw(ViewBag.Message)
+        </div>
+    }
+    else if (ViewBag.Error == true)
+    {
+        <div class="alert alert-danger alert-dismissible">
+            <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+            <h4><i class="icon fa fa-ban"></i> Fail!</h4>
+            @Html.Raw(ViewBag.Message)
+        </div>
+    }
+
+
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="box">
+                <div class="box-body">
+                    <div class="form-group">
+                        Registration ID :
+                        <input type="text" id="id" name="id" class="create_inputbox form-control" readonly value="@Model.id" />
+                    </div>
+
+                    <div class="form-group">
+                        <div class="update_product_div">
+                            <div class="update_label">
+                                IMEI :
+                            </div>
+                            <div>
+                                <input type="text" class="create_inputbox form-control" id="imei" name="imei" value="" />
+                            </div>
+                            <div>
+                                <button type="button" class="btn btn-primary bg-green" onclick="UpdateProduct('imei')">Update</button>
+                            </div>
+                            <div>
+                                <button type="button" class="btn btn-primary bg-aqua" onclick="CheckImei()">Check IMEI</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="update_product_div">
+                            <div class="update_label">
+                                Model Name :
+                            </div>
+                            <div>
+                                <input type="text" class="create_inputbox form-control" id="model_name" name="model_name" value="" />
+                            </div>
+                            <div>
+                                <button type="button" class="btn btn-primary bg-green" onclick="UpdateProduct('model_name')">Update</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="update_product_div">
+                            <div class="update_label">
+                                Model Code :
+                            </div>
+                            <div>
+                                <input type="text" class="create_inputbox form-control" id="model_code" name="model_code" value="" />
+                            </div>
+                            <div>
+                                <button type="button" class="btn btn-primary bg-green" onclick="UpdateProduct('model_code')">Update</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="update_product_div">
+                            <div class="update_label">
+                                Product Cat ID :
+                            </div>
+                            <div>
+                                <input type="text" class="create_inputbox form-control" id="product_id" name="product_id" value="" />
+                            </div>
+                            <div>
+                                <button type="button" class="btn btn-primary bg-green" onclick="UpdateProduct('product_id')">Update</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="update_product_div">
+                            <div class="update_label">
+                                Invoice No :
+                            </div>
+                            <div>
+                                <input type="text" class="create_inputbox form-control" id="invoice_no" name="invoice_no" value="" />
+                            </div>
+                            <div>
+                                <button type="button" class="btn btn-primary bg-green" onclick="UpdateProduct('invoice_no')">Update</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="update_product_div">
+                            <div class="update_label">
+                                Purchase Date :
+                            </div>
+                            <div>
+                                <input type="text" class="create_inputbox form-control datepicker" id="purchase_date" name="purchase_date" />
+                            </div>
+                            <div>
+                                <button type="button" class="btn btn-primary bg-green" onclick="UpdateProduct('purchase_date')">Update</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="update_product_div">
+                            <div class="update_label">
+                                Purchase Price :
+                            </div>
+                            <div>
+                                <input type="text" class="create_inputbox form-control" id="purchase_price" name="purchase_price" dvalue="" />
+                            </div>
+                            <div>
+                                <button type="button" class="btn btn-primary bg-green" onclick="UpdateProduct('purchase_price')">Update</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="update_product_div">
+                            <div class="update_label">
+                                Channel :
+                            </div>
+                            <div>
+                                <select class="create_inputbox form-control" id="channel" name="channel">
+                                    <option value="0" selected>Please select</option>
+                                    @foreach (var _channel in Model.lst_channel)
+                                    {
+                                        <option value="@_channel.id">@_channel.title_tc</option>
+                                    }
+
+                                </select>
+                            </div>
+                            <div>
+                                <button type="button" class="btn btn-primary bg-green" onclick="UpdateProduct('channel')">Update</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="update_product_div">
+                            <div class="update_label">
+                                Image 1 :
+                            </div>
+                            <div>
+                                <input type="file" class="create_inputbox form-control" id="image_1" name="image_1" value="" />
+                            </div>
+                            <div>
+                                <button type="button" class="btn btn-primary bg-green" onclick="UploadImage()">Upload</button>
+                            </div>
+                            <div>
+                                <button type="button" class="btn btn-primary bg-aqua" onclick="RemoveImage(1)">Remove</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="update_product_div">
+                            <div class="update_label">
+                                Image 2 :
+                            </div>
+                            <div>
+                                <input type="file" class="create_inputbox form-control" id="image_2" name="image_2" value="" />
+                            </div>
+                            <div>
+                                <button type="button" class="btn btn-primary bg-green" onclick="UploadImage()">Upload</button>
+                            </div>
+                            <div>
+                                <button type="button" class="btn btn-primary bg-aqua" onclick="RemoveImage(2)">Remove</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="box-body" style="margin-left:22px;">
+                            @*<button type="submit" class="btn btn-primary create_btn">Create</button>*@
+                            <button type="button" class="btn btn-primary" onclick="location.href = '@Url.Action("ApproveProductDetail", "ProductRegistration",new { id = Model.id })'">Back</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- /.col -->
+            </div>
+            <!-- /.row -->
+        </div>
+    </div>
+</section>
+}
+<style>
+
+    .update_product_div {
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .update_product_div div {
+        margin: 10px;
+    }
+
+    .update_product_div input,select {
+        width: 215px;
+    }
+
+    .update_product_div .update_label {
+        font-weight : bold;
+        width:100px;
+    }
+
+    .question_field {
+        display: none;
+    }
+
+    .form-popup {
+        position: fixed;
+        z-index: 1;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    .form-container {
+        max-width: 600px;
+        margin: 10% auto;
+        padding: 20px;
+        background-color: #ffffff;
+        border-radius: 10px;
+    }
+
+        .form-container h2 {
+            text-align: center;
+        }
+
+        .form-container label,
+        .form-container input,
+        .form-container button {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+        }
+
+        .form-container .btn {
+            background-color: #4CAF50;
+            color: #ffffff;
+            cursor: pointer;
+            margin: 5px 20px;
+        }
+
+    .btn-container {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-around;
+    }
+
+    .form-container .cancel {
+        background-color: #ff0000;
+    }
+</style>
+<script>
+    $("#purchase_date").datetimepicker({ format: 'Y-m-d', timepicker: true });
+
+    function UploadImage() {
+        var productId = $('#id').val();
+
+        var formData = new FormData();
+        formData.append('id', productId);
+        formData.append('image_1', $('#image_1').prop('files')[0]);
+        formData.append('image_2', $('#image_2').prop('files')[0]);
+
+        $.ajax({
+            type: "POST",
+            url: alias + "/ProductRegistration/UploadImage",
+            data: formData,
+            contentType: false,
+            processData: false,
+            success: function (response) {
+                if (response.success == false) {
+                    alert(response.responseText);
+                }
+                else {
+                    alert("Image uploaded");
+                }
+            },
+            failure: function (response) {
+                console.log(response)
+            },
+            error: function (response) {
+                console.log(response)
+            }
+        });
+    }
+
+
+
+    function RemoveImage(type) {
+        var productId = $('#id').val();
+        $.ajax({
+            type: "GET",
+            url: alias + "/ProductRegistration/RemoveImage",
+            data: { id: productId,type : type },
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                if (response.success == false) {
+                    alert(response.responseText);
+                }
+                else {
+                    alert("Image removed");
+                }
+            },
+            failure: function (response) {
+                console.log(response)
+            },
+            error: function (response) {
+                console.log(response)
+            }
+        });
+    }
+
+    function CheckImei() {
+        var serial_no = $("#imei").val();
+        $.ajax({
+            type: "GET",
+            url: alias + "/ProductRegistration/GetModelByImei",
+            data: { imei: serial_no },
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                if (response.data.status == 200) {
+                    $("#model_code").val(response.data.model_code);
+                    $("#model_name").val(response.data.model_name);
+                    $("#product_id").val(response.data.product_id);
+                }
+            },
+            failure: function (response) {
+                console.log(response)
+            },
+            error: function (response) {
+                console.log(response)
+            }
+        });
+    }
+
+    function UpdateProduct(type) {
+        var formData = new FormData();
+
+        formData.append('id', $('#id').val());
+
+        if (type == "imei") {
+            formData.append('imei', $('#imei').val());
+        }
+        else if (type == "model_name") {
+            formData.append('model_name', $('#model_name').val());
+        }
+        else if (type == "model_code") {
+            formData.append('model_code', $('#model_code').val());
+        }
+        else if (type == "product_id") {
+            formData.append('product_id', $('#product_id').val());
+        }
+        else if (type == "invoice_no") {
+            formData.append('invoice_no', $('#invoice_no').val());
+        }
+        else if (type == "purchase_date") {
+            formData.append('purchase_date', $('#purchase_date').val());
+        }
+        else if (type == "purchase_price") {
+            formData.append('purchase_price', $('#purchase_price').val());
+        }
+        else if (type == "channel") {
+            formData.append('channel', $('#channel').val());
+        }
+
+        $.ajax({
+            type: "POST",
+            url: alias + "/ProductRegistration/UpdateProduct",
+            data: formData,
+            contentType: false,
+            processData: false,
+            success: function (response) {
+                if (response.success == false) {
+                    alert(response.responseText);
+                }
+                else {
+                    alert("record updated");
+                    $('#imei').val()
+                    $('#model_name').val()
+                    $('#model_code').val()
+                    $('#product_id').val()
+                    $('#invoice_no').val()
+                    $('#purchase_date').val()
+                    $('#purchase_price').val()
+                    $('#channel').val(0)
+                }
+            },
+            failure: function (response) {
+                console.log(response)
+            },
+            error: function (response) {
+                console.log(response)
+            }
+        });
+    }
+
+
+
+    var alias = '@(System.Configuration.ConfigurationManager.AppSettings["alias"].ToString())'
+
+
+
+
+</script>
+<!-- /.content -->
+@section Scripts {
+    @Scripts.Render("~/AdminLTE/plugins/datatables/js")
+    @Scripts.Render("~/AdminLTE/plugins/datetimepicker/js")
+    @Scripts.Render("~/Scripts/Tables/Data")
+    @Scripts.Render("~/AdminLTE/plugins/select2/js")
+    @Scripts.Render("~/AdminLTE/plugins/input-mask/js")
+    @Scripts.Render("~/AdminLTE/plugins/momentjs/js")
+    @Scripts.Render("~/AdminLTE/plugins/daterangepicker/js")
+    @Scripts.Render("~/AdminLTE/plugins/colorpicker/js")
+    @Scripts.Render("~/AdminLTE/plugins/timepicker/js")
+    @Scripts.Render("~/AdminLTE/plugins/icheck/js")
+    @Scripts.Render("~/Scripts/Forms/Advanced")
+}

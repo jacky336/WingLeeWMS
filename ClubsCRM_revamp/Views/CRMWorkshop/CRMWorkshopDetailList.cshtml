@@ -1,0 +1,531 @@
+﻿@model ClubsCRM.Model.Model.Table.CRMWorkshopDetailListViewModel
+@using Newtonsoft.Json;
+
+@Styles.Render("~/AdminLTE/plugins/datatables/css")
+
+@{
+    ViewBag.Title = "Work Shop";
+}
+
+
+<!-- Main content -->
+<section class="content-header">
+    <h1>
+        CRM Workshop Detail
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="@Url.Action("Index", "CRMWorkshop",new {nav=1 })"><i class="fa fa-folder"></i>CRM Workshop</a></li>
+        <li>CRM Workshop Detail</li>
+    </ol>
+</section>
+<section class="content">
+    <div class="row">
+        <div class="col-xs-12">
+            <b>Workshop : @Model.title</b>
+            <br /><br />
+
+
+                  <div class="box">
+
+                      <div id="myForm" class="form-popup hidden">
+                          <div>
+                              <form class="form-container">
+                                  @*<div class="alert alert-success alert-dismissible">
+                        <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                        <h4><i class="icon fa fa-check"></i> Success!</h4>
+                        <span>asdsadasdasd</span>
+                    </div>*@
+                                  <div id="div_error_msg" class="alert alert-danger alert-dismissible hidden">
+                                      @*<button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>*@
+                                      <h4><i class="icon fa fa-ban"></i> Fail!</h4>
+                                      <span id="error_msg"></span>
+                                  </div>
+                                  <input type="hidden" id="id" name="id" value="0" />
+                                  <label for="name">Location</label>
+                                  <select id="location_id" name="location_id" class="form-control">
+                                      @if (Model.lstLocation != null)
+                                      {
+                                          foreach (var location in Model.lstLocation)
+                                          {
+                                              <option value=@location.id>@location.title_tc (@location.address_tc)</option>
+                                          }
+                                      }
+                                  </select>
+
+                                  <label for="name">Date</label>
+                                  <input type="text" id="date" name="date" class="form-control" data-inputmask="'alias': 'yyyy-mm-dd'" data-mask>
+
+                                  <label for="email">Time slot</label>
+                                  <input type="text" id="timeslot" name="timeslot" class="form-control" placeholder="17:30 - 19:00">
+
+                                  <label for="email">Quota</label>
+                                  <input type="number" id="quota" name="" quota class="form-control" value="0">
+
+                                  <label for="email">Seat Remain</label>
+                                  <span class="form-control" id="seat_remain" name="seat_remain">0</span>
+
+                                  <label for="email">Status</label>
+                                  <select class="form-control" id="status" name="status">
+                                      <option value="1">Enable</option>
+                                      <option value="0">Disable</option>
+                                  </select>
+                                  <br />
+                                  <div class="btn-container">
+                                      <button id="form_sbumit_btn" type="button" class="btn create_btn" onclick="CRMWorkshopDetailCreate()">Create</button>
+                                      <button id="form_sbumit_btn" type="button" class="btn cancel" onclick="closeForm()">Close</button>
+                                  </div>
+                              </form>
+                          </div>
+                      </div>
+                 
+
+                      @using (Html.BeginForm("CRMWorkshopDetailList", "CRMWorkshop", FormMethod.Post))
+                      {
+                  <div class="box-body">
+                      <div class="col-xs-3">
+                          <label class="control-label">Location</label>
+                          <select class="form-control" id="location_id" name="location_id">
+                              <option value="100">All</option>
+
+                              @if (Model.lstWorkshopDetail != null)
+                              {
+                                  foreach (var workshopDetail in Model.lstWorkshopDetail.Select(d => new { d.location_id, d.location }).Distinct())
+                                  {
+                                      <option value="@workshopDetail.location_id">@workshopDetail.location</option>
+                                  }
+                              }
+
+                          </select>
+                      </div>
+                      <div class="col-xs-3">
+                          <label class="control-label">Date</label>
+                          <select class="form-control" id="date" name="date">
+                              <option value="all">All</option>
+                              @if (Model.lstWorkshopDetail != null)
+                              {
+                                  foreach (var workshopDetail in Model.lstWorkshopDetail.Select(d => d.date).Distinct())
+                                  {
+                                      <option value="@workshopDetail">@workshopDetail</option>
+                                  }
+                              }
+
+                          </select>
+                      </div>
+
+                      @if(Model.lstWorkshopDetail.Count > 0)
+                       {
+                      <div>
+                          <input type="hidden" name="workshop_id" value="@Model.lstWorkshopDetail[0].workshop_id" />
+                      </div>
+                        }
+
+                  </div>
+
+
+
+                          <div class="row">
+                              <div class="box-body" style="margin-left:22px; display: inline-block;">
+                                  <button type="submit" class="btn btn-info">Search</button>
+                              </div>
+
+                          </div>
+                      }
+                      <div class="row">
+                          <div class="box-body" style="margin-left:22px; display: inline-block;">
+                              <button class="btn btn-info" onclick="CreateForm()">Create</button>
+                              @*<button class="btn btn-info" onclick="location.href = '@Url.Action("CRMWorkshopDetailCreate", "CRMWorkshop", new { workshop_id = Model.lstWorkshopDetail[0].workshop_id })'">Create</button>*@
+                              <!--<button type="button" class="btn btn-primary" onclick="location.href = '@Url.Action("Index", "CRMWorkshop")'">Back</button>
+                          </div>
+                      </div>
+
+
+
+                      <!-- /.box-header -->
+                      <div class="box-body">
+                          <table id="datatable1" class="table table-bordered table-hover">
+                              <thead>
+                                  <tr>
+                                      <th>Location</th>
+                                      <th>Date </th>
+                                      <th>Time slot </th>
+                                      <th>Quota </th>
+                                      <th>Seat Remain</th>
+                                      <th>Waiting List</th>
+                                      <th>Status</th>
+                                      <th>Display Order</th>
+                                      <th>Update</th>
+                                      <th>Delete</th>
+                                  </tr>
+                              </thead>
+                              <tbody>
+                                  @{
+                                      if (Model.selectedLstWorkshopDetail != null)
+                                      {
+                                          if (Model.selectedLstWorkshopDetail.Count > 0)
+                                          {
+                                              foreach (var workshop in Model.selectedLstWorkshopDetail)
+                                              {
+                                                  <tr>
+                                                      <td>@workshop.location</td>
+                                                      <td>@workshop.date</td>
+                                                      <td>@workshop.timeslot</td>
+                                                      <td>@workshop.quota</td>
+                                                      <td>@workshop.seat_remain</td>
+                                                      <td>@workshop.waiting_list</td>
+                                                      <td>
+                                                          @if (workshop.status == 1)
+                                                          {
+                                                              <b style="color:blue">Enable</b>
+                                                          }
+                                                          else
+                                                          {
+                                                              <b style="color:red">Disable</b>
+                                                          }
+                                                      </td>
+                                                      <td>
+                                                          @if (workshop.pre_id != 0)
+                                                          {
+                                                              <i class="fa fa-fw fa-arrow-circle-o-up update_btn" onclick="changeDisplayOrder('@workshop.pre_id', '@workshop.id')"></i>
+                                                          }
+
+                                                          @if (workshop.next_id != 0)
+                                                          {
+                                                              <i class="fa fa-fw fa-arrow-circle-o-down update_btn" onclick="changeDisplayOrder('@workshop.next_id', '@workshop.id')"></i>
+                                                          }
+                                                      </td>
+                                                      <td>
+                                                          <button type="button" class="btn btn-success update_btn" onclick="UpdateForm(@workshop.id)">Update</button>&nbsp;&nbsp;&nbsp;
+
+                                                      </td>
+                                                      <td>
+                                                          <button type="button" class="btn btn-danger delete_btn" onclick="DeleteRecord(@workshop.id)">Delete</button>&nbsp;&nbsp;&nbsp;
+
+                                                      </td>
+                                                  </tr>
+                                              }
+                                          }
+                                      }
+
+                                  }
+                              </tbody>
+                          </table>
+                      </div>
+                      <!-- /.box-body -->
+                  </div>
+                      </div>
+                      <!-- /.col -->
+                  </div>
+    <!-- /.row -->
+</section>
+<!-- /.content -->
+
+
+<style>
+    .form-popup {
+        position: fixed;
+        z-index: 1;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    .form-container {
+        max-width: 600px;
+        margin: 10% auto;
+        padding: 20px;
+        background-color: #ffffff;
+        border-radius: 10px;
+    }
+
+        .form-container h2 {
+            text-align: center;
+        }
+
+        .form-container label,
+        .form-container input,
+        .form-container button {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+        }
+
+        .form-container .btn {
+            background-color: #4CAF50;
+            color: #ffffff;
+            cursor: pointer;
+            margin: 5px 20px;
+        }
+
+    .btn-container {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-around;
+    }
+
+    .form-container .cancel {
+        background-color: #ff0000;
+    }
+</style>
+@section Scripts {
+    @Scripts.Render("~/AdminLTE/plugins/datatables/js")
+    @Scripts.Render("~/Scripts/Tables/Data")
+    @Scripts.Render("~/AdminLTE/plugins/select2/js")
+    @Scripts.Render("~/AdminLTE/plugins/input-mask/js")
+    @Scripts.Render("~/AdminLTE/plugins/momentjs/js")
+    @Scripts.Render("~/AdminLTE/plugins/daterangepicker/js")
+    @Scripts.Render("~/AdminLTE/plugins/colorpicker/js")
+    @Scripts.Render("~/AdminLTE/plugins/timepicker/js")
+    @Scripts.Render("~/AdminLTE/plugins/icheck/js")
+    @Scripts.Render("~/Scripts/Forms/Advanced")
+}
+}
+
+<script type="text/javascript">
+
+    var alias = '@(System.Configuration.ConfigurationManager.AppSettings["alias"].ToString())'
+
+    var org_quota = 0
+
+    var typingTimer;
+    var doneTypingInterval = 500; // Time in milliseconds (adjust as needed)
+
+    $("#quota").on('input', function () {
+        clearTimeout(typingTimer);
+        typingTimer = setTimeout(doneTyping, doneTypingInterval);
+    });
+
+    $("#quota").on('blur', function () {
+        clearTimeout(typingTimer);
+    });
+
+    function doneTyping() {
+        seat_reamin = $("#quota").val() - org_quota + parseInt($("#seat_remain").html());
+        $("#seat_remain").html(seat_reamin);
+        org_quota = $("#quota").val();
+    }
+
+    function ClearForm() {
+        $("#date").val("");
+        $("#timeslot").val("");
+        $("#quota").val("");
+        $("#seat_remain").html(0);
+        $("#location_id").prop("selectedIndex", 0);
+        $("#status").val(1);
+    }
+
+    function CreateForm() {
+        org_quota = 0
+        ClearForm()
+        $("#myForm").removeClass("hidden");
+        var button = document.getElementById('form_sbumit_btn');
+        button.innerHTML = "Create";
+        button.onclick = CRMWorkshopDetailCreate;
+    }
+
+    function UpdateForm(id) {
+        ClearForm();
+        var button = document.getElementById('form_sbumit_btn');
+        button.innerHTML = "Update";
+        button.onclick = CRMWorkshopDetailUpdateById;
+        $("#id").val(id);
+        $.ajax({
+            type: "GET",
+            url: alias + "/CRMWorkshop/GetCRMWorkshopDetailById",
+            data: { id: id },
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                var timestamp = parseInt(response.data.date.replace("/Date(", "").replace(")/", ""));
+                var date = new Date(timestamp);
+                var year = date.getFullYear();
+                var month = String(date.getMonth() + 1).padStart(2, '0');
+                var day = String(date.getDate()).padStart(2, '0');
+                var formattedDate = year + '-' + month + '-' + day;
+                $("#date").val(formattedDate);
+                $("#timeslot").val(response.data.timeslot);
+                $("#quota").val(response.data.quota);
+                $("#seat_remain").html(response.data.seat_remain);
+                $("#location_id").val(response.data.location_id);
+                $("#status").val(response.data.status);
+                $("#myForm").removeClass("hidden");
+                org_quota = response.data.quota
+            },
+            failure: function (response) {
+                console.log(response)
+            },
+            error: function (response) {
+                console.log(response)
+            }
+        });
+    }
+
+    function closeForm() {
+        $("#myForm").addClass("hidden");
+    }
+
+    $(document).ready(function () {
+        $('#datatable1').DataTable({
+            'paging': true,
+            'lengthChange': false,
+            'searching': false,
+            'ordering': false,
+            'info': true,
+            'autoWidth': false,
+            "stateSave": true,
+            "stateDuration": 60 * 10,
+        })
+    })
+
+
+    // Add an event listener to the popstate event
+    window.addEventListener('popstate', function (event) {
+        // Refresh your datatable here
+        refreshDataTable();
+    });
+
+    // Function to refresh the datatable
+    function refreshDataTable() {
+        // Code to refresh your datatable goes here
+        // For example:
+        var dataTable = $('#datatable1');
+        dataTable.clear();
+        dataTable.draw();
+    }
+
+    function DeleteRecord(Id) {
+        if (confirm("Are you sure want to delete this record ?")) {
+            $.ajax({
+                type: "POST",
+                url: alias + "/CRMWorkshop/CRMWorkshopDetailDelete",
+                data: JSON.stringify({ id: Id }),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    location.reload();
+                },
+                failure: function (response) {
+                    //alert(response.responseText);
+                },
+                error: function (response) {
+                    //alert(response.responseText);
+                }
+            });
+        }
+    }
+
+    function changeDisplayOrder(swapId, OriginId) {
+        $.ajax({
+            type: "POST",
+            url: alias + "/CRMWorkshop/CRMWorkShopDetailUpdateDisplayOrder",
+            data: JSON.stringify({ swap_id: swapId, org_id: OriginId }),
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                location.reload();
+            },
+            failure: function (response) {
+            },
+            error: function (response) {
+            }
+        });
+    }
+
+
+
+
+    function CRMWorkshopDetailCreate() {
+        var workahop_date = new Date($("#date").val());
+        var workshop_timeslot = $("#timeslot").val();
+        var workshop_quota = $("#quota").val();
+        var workshop_location = $("#location_id").val();
+        var workshop_status = $("#status").val();
+        var urlParams = new URLSearchParams(window.location.search);
+        var workshop_id = urlParams.get('workshop_id');
+        $.ajax({
+            type: "POST",
+            url: alias + "/CRMWorkshop/CRMWorkshopDetailCreate",
+            data: JSON.stringify({timeslot: workshop_timeslot, quota: workshop_quota, location_id: workshop_location, date: workahop_date, workshop_id: workshop_id, status: workshop_status}),
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                if (response.success == false) {
+                    $("#div_error_msg").removeClass("hidden");
+                    $("#error_msg").html(response.responseText);
+                }
+                else {
+                    location.reload();
+                }
+            },
+            failure: function (response) {
+                console.log(response)
+            },
+            error: function (response) {
+                console.log(response)
+            }
+        });
+    }
+
+    function CRMWorkshopDetailUpdateById() {
+        var workahop_date = new Date($("#date").val());
+        var workshop_timeslot = $("#timeslot").val();
+        var workshop_quota = $("#quota").val();
+        var workshop_location = $("#location_id").val();
+        var workshop_status = $("#status").val();
+        var urlParams = new URLSearchParams(window.location.search);
+        var workshop_id = urlParams.get('workshop_id');
+        var id = $("#id").val();
+        $.ajax({
+            type: "POST",
+            url: alias + "/CRMWorkshop/CRMWorkshopDetailUpdateById",
+            data: JSON.stringify({id,id, timeslot: workshop_timeslot, quota: workshop_quota, location_id: workshop_location, date: workahop_date, workshop_id: workshop_id, status: workshop_status }),
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                if (response.success == false) {
+                    $("#div_error_msg").removeClass("hidden");
+                    $("#error_msg").html(response.responseText);
+                }
+                else {
+                    location.reload();
+                }
+            },
+            failure: function (response) {
+                console.log(response)
+            },
+            error: function (response) {
+                console.log(response)
+            }
+        });
+    }
+
+    function GetCRMWorkshopDetailById() {
+        var id = new Date($("#date").val());
+        $.ajax({
+            type: "GET",
+            url: alias + "/CRMWorkshop/CRMWorkshopDetailCreate",
+            data: JSON.stringify({ timeslot: workshop_timeslot, quota: workshop_quota, location_id: workshop_location, date: workahop_date, workshop_id: workshop_id, status: workshop_status }),
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                if (response.success == "false") {
+                    $("#div_error_msg").removeClass("hidden");
+                    $("#error_msg").html(response.responseText);
+                }
+                else {
+                    location.reload();
+                }
+            },
+            failure: function (response) {
+                console.log(response)
+            },
+            error: function (response) {
+                console.log(response)
+            }
+        });
+    }
+
+
+</script>

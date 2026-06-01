@@ -1,0 +1,110 @@
+﻿@model ClubsCRM.Model.Model.Table.RedeemRecordViewModel
+
+
+@{
+    ViewBag.Title = "RedeemItemCreate";
+}
+@Styles.Render("~/AdminLTE/plugins/datatables/css")
+@Styles.Render("~/AdminLTE/plugins/datetimepicker/css")
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<section class="content-header">
+    <h1>
+        Redeem Item Detail
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="@Url.Action("Index", "RedeemItem",new {nav=1 })"><i class="fa fa-folder"></i>Redeem Item</a></li>
+        <li>Redeem Item Detail</li>
+    </ol>
+</section>
+
+@using (Html.BeginForm("RedeemItemUpdate", "RedeemItem", FormMethod.Post, new
+{
+    enctype = "multipart/form-data",
+    id = "myForm"
+}))
+{
+    <section class="content">
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="box">
+                    <div class="box-body">
+                        <div class="form-group">
+                            <label class="required">User Name</label>
+                            <input type="text" class="form-control" value="@Model.first_name&nbsp;@Model.last_name" readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">User Phone</label>
+                            <input type="text" class="form-control" value="@Model.phoneNumber" readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">User Email</label>
+                            <input type="text" class="form-control" value="@Model.email" readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Redeem Item</label>
+                            <input type="text" class="form-control" value="@Model.title_tc" readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Redeem Type</label>
+                            <input type="text" class="form-control" value="@Model.RedeemType" readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Quantity</label>
+                            <input type="text" class="form-control" value="@Model.quantity" readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Point Used</label>
+                            <input type="text" class="form-control" value="@Model.point_used" readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required"></label>
+                            <div class="form-group">
+                                <label class="required">
+                                    Status :
+                                </label>
+                                @if (Model.status == 1)
+                                {
+                                    <div><b style="color:green">In Progress</b></div>
+                                }
+                                else if (Model.status == 2)
+                                {
+                                    <div><b style="color:blue">Approved</b></div>
+                                }
+                                else if (Model.status == -1)
+                                {
+                                    <div><b style="color:red">Rejected</b></div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="box-body" style="margin-left:22px;">
+                    <button type="button" class="btn btn-primary" onclick="location.href = '@Url.Action("Index", "RedeemRecord",new { isBack = 1 })'">Back</button>
+                </div>
+            </div>
+            <!-- /.box-body -->
+        </div>
+
+        <!-- /.col -->
+        <!-- /.row -->
+    </section>
+}
+
+@section Scripts {
+    @Scripts.Render("~/AdminLTE/plugins/datatables/js")
+    @Scripts.Render("~/AdminLTE/plugins/datetimepicker/js")
+    @Scripts.Render("~/Scripts/Tables/Data")
+}

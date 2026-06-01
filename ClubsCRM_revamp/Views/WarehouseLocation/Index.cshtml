@@ -1,0 +1,155 @@
+﻿@model WebApplication.Models.ListWarehouseLocationViewModel
+
+@Styles.Render("~/AdminLTE/plugins/datatables/css")
+
+@{
+    ViewBag.Title = "Location List";
+}
+
+
+<!-- Main content -->
+<section class="content-header">
+    <h1>
+        Location
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="@Url.Action("Index", "WarehouseLocation",new {nav=1 })"><i class="fa fa-folder"></i>Location</a></li>
+    </ol>
+</section>
+<section class="content">
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="box">
+                @using (Html.BeginForm("Index", "WarehouseLocation", FormMethod.Post))
+                {
+                    <div class="box-body">
+                        <div class="col-xs-3">
+                            <label class="control-label">Location Code</label>
+                            @Html.TextBoxFor(m => m.location_code, new { @class = "form-control" })
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="box-body" style="margin-left:22px;">
+                            <button type="submit" class="btn btn-info">Search</button>
+                            <button type="button" class="btn btn-primary" onclick="location.href = '@Url.Action("WarehouseLocationCreate", "WarehouseLocation")'">Create Location</button>
+                        </div>
+                    </div>
+                }
+
+
+                <!-- /.box-header -->
+                <div class="box-body">
+                    <table id="datatable1" class="table table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <th>Location</th>
+                                <th>Remsrks</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                if (Model.lst_location != null)
+                                {
+                                    if (Model.lst_location.Count > 0)
+                                    {
+                                        foreach (var _location in Model.lst_location)
+                                        {
+                                                        <tr>
+                                                            <td>@_location.Location</td>
+                                                            <td>@_location.Remarks</td>
+                                                            <td>
+                                                                <button type="button" class="btn btn-success read_btn" onclick="location.href = '@Url.Action("WarehouseLocationUpdate", "WarehouseLocation", new { id = _location.id })'">Detail</button>&nbsp;&nbsp;&nbsp;
+                                                            </td>
+                                                             <td>
+                                                                <button type="button" class="btn btn-danger delete_btn" onclick="DeleteRecord(@_location.id)">Delete</button>&nbsp;&nbsp;&nbsp;
+                                                            </td>
+                                                        </tr>
+                                        }
+                                    }
+                                }
+
+                            }
+
+                        </tbody>
+                    </table>
+                </div>
+                <!-- /.box-body -->
+            </div>
+        </div>
+        <!-- /.col -->
+    </div>
+    <!-- /.row -->
+</section>
+<!-- /.content -->
+
+<script type="text/javascript">
+    var alias = '@(System.Configuration.ConfigurationManager.AppSettings["alias"].ToString())'
+
+    $(document).ready(function () {
+        $('#datatable1').DataTable({
+            'paging': true,
+            'lengthChange': false,
+            'searching': false,
+            'ordering': false,
+            'info': true,
+            'autoWidth': false,
+            "stateSave": true,
+            "stateDuration": 60 * 10,
+        })
+    })
+
+
+    // Add an event listener to the popstate event
+    window.addEventListener('popstate', function (event) {
+        // Refresh your datatable here
+        refreshDataTable();
+    });
+
+    // Function to refresh the datatable
+    function refreshDataTable() {
+        // Code to refresh your datatable goes here
+        // For example:
+        var dataTable = $('#datatable1');
+        dataTable.clear();
+        dataTable.draw();
+    }
+
+
+   
+
+    function DeleteRecord(Id) {
+        if (confirm("Are you sure want to delete this record ?")) {
+            $.ajax({
+                type: "POST",
+                url: "/WarehouseLocation/WarehouseLocationDelete",
+                data: JSON.stringify({ id: Id }),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    alert("record deleted")
+                    location.reload();
+                    //alert("123");
+                },
+                failure: function (response) {
+                    //alert(response.responseText);
+                },
+                error: function (response) {
+                    //alert(response.responseText);
+                }
+            });
+        }
+    }
+
+    function ExportToExcel() {
+
+        var url = alias + "/DeliveryAddress/ExportToExcel"
+         DownloadExcelWithFetch(url, "deliveryaddress_" + @DateTime.Now.ToString("yyyyMMddHHmmss") + ".xlsx");
+    }
+
+</script>
+
+@section Scripts {
+    @Scripts.Render("~/AdminLTE/plugins/datatables/js")
+    @Scripts.Render("~/Scripts/Tables/Data")
+}

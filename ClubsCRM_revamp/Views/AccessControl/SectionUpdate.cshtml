@@ -1,0 +1,79 @@
+﻿@model ClubsCRM.Model.Model.Table.systemMenuSection
+
+
+@Styles.Render("~/AdminLTE/plugins/datatables/css")
+@Styles.Render("~/AdminLTE/plugins/datetimepicker/css")
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        Update Section
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="@Url.Action("SectionList", "AccessContorl",new {nav=1 })"><i class="fa fa-folder"></i>Access Control</a></li>
+        <li>Update Section</li>
+    </ol>
+</section>
+<!-- Main content -->
+@using (Html.BeginForm("SectionUpdate", "AccessControl", FormMethod.Post, new
+{
+    enctype = "multipart/form-data",
+    id = "myForm"
+}))
+{
+    <section class="content">
+        @if (ViewBag.Error == false)
+        {
+            <div class="alert alert-success alert-dismissible">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="icon fa fa-check"></i> Success!</h4>
+                @Html.Raw(ViewBag.Message)
+            </div>
+        }
+        else if (ViewBag.Error == true)
+        {
+            <div class="alert alert-danger alert-dismissible">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="icon fa fa-ban"></i> Fail!</h4>
+                @Html.Raw(ViewBag.Message)
+            </div>
+        }
+
+
+
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="box">
+                    <div class="box-body">
+
+                        <div class="form-group">
+                            <label class="required">Section Name</label>
+                            @Html.TextBoxFor(m => m.section_name, new { @class = "create_inputbox form-control" })
+                        </div>
+
+
+                        <div class="row">
+                            <div class="box-body" style="margin-left:22px;">
+                                <button type="submit" class="btn btn-primary">Update</button>
+                                <button type="button" class="btn btn-primary" onclick="location.href = '@Url.Action("SectionList", "AccessControl")'">Back</button>
+                            </div>
+                        </div>
+                        <!-- /.box-body -->
+                    </div>
+            </div>
+            <!-- /.col -->
+        </div>
+        <!-- /.row -->
+    </section>
+}
+<!-- /.content -->
+@section Scripts {
+    @Scripts.Render("~/AdminLTE/plugins/datatables/js")
+    @Scripts.Render("~/AdminLTE/plugins/datetimepicker/js")
+    @Scripts.Render("~/Scripts/Tables/Data")
+}
+

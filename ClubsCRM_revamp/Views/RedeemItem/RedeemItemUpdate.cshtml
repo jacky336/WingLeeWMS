@@ -1,0 +1,232 @@
+﻿@model WebApplication.Models.RedeemItemModel
+
+
+@{
+    ViewBag.Title = "RedeemItemCreate";
+}
+@Styles.Render("~/AdminLTE/plugins/datatables/css")
+@Styles.Render("~/AdminLTE/plugins/datetimepicker/css")
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<section class="content-header">
+    <h1>
+        Redeem Item Detail
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="@Url.Action("Index", "RedeemItem",new {nav=1 })"><i class="fa fa-folder"></i>Redeem Item</a></li>
+        <li>Redeem Item Detail</li>
+    </ol>
+</section>
+
+@using (Html.BeginForm("RedeemItemUpdate", "RedeemItem", FormMethod.Post, new
+{
+    enctype = "multipart/form-data",
+    id = "myForm"
+}))
+{ 
+    <section class="content">
+        @if (ViewBag.Error == false)
+        {
+            <div class="alert alert-success alert-dismissible">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="icon fa fa-check"></i> Success!</h4>
+                @Html.Raw(ViewBag.Message)
+            </div>
+        }
+        else if (ViewBag.Error == true)
+        {
+            <div class="alert alert-danger alert-dismissible">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="icon fa fa-ban"></i> Fail!</h4>
+                @Html.Raw(ViewBag.Message)
+            </div>
+        }
+
+
+        <div class="row">
+            <div class="col-xs-12">
+
+                <div class="nav-tabs-custom">
+                    <ul class="nav nav-tabs">
+                        <li class="active"><a href="#tab_1" data-toggle="tab">TC</a></li>
+                        <li><a href="#tab_2" data-toggle="tab">EN</a></li>
+                    </ul>
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="tab_1">
+                            <div class="form-group">
+                                <label class="required">
+                                    Title
+                                </label>
+                                @Html.TextBoxFor(m => m.title_tc, new { @class = "create_inputbox form-control" })
+                            </div>
+
+                            <div class="form-group">
+                                <label class="required">
+                                    HTML Content
+                                </label>
+                                @Html.TextAreaFor(m => m.html_tc, new { @class = "create_inputbox form-control", rows = 10, columns = 40 })
+                            </div>
+                        </div>
+                        <div class="tab-pane" id="tab_2">
+
+
+                            <div class="form-group">
+                                <label class="required">
+                                    Title
+                                </label>
+                                @Html.TextBoxFor(m => m.title_eng, new { @class = "create_inputbox form-control" })
+                            </div>
+
+                            <div class="form-group">
+                                <label class="required">
+                                    HTML Content
+                                </label>
+                                @Html.TextAreaFor(m => m.html_eng, new { @class = "create_inputbox form-control", rows = 10, columns = 40 })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="box">
+                    <div class="box-body">
+                        <div class="form-group">
+                            <label class="required">Start Date</label>
+                            <input id="start_date" name="start_date" type="text" class="form-control">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">End Date</label>
+                            <input id="end_date" name="end_date" type="text" class="form-control">
+                        </div>
+
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-lg-4">
+                                    <label for="exampleInputFile" class="required">
+                                        Navigation Image <font color="blue"></font>
+                                    </label>
+                                    <br />
+                                    @if (!String.IsNullOrEmpty(Model.img_1_src))
+                                    {
+                                        <a href="@Model.img_1_src" target="_blank" id="kv_hk_en_src">Current Image</a>
+                                    }
+                                    <input type="file" id="img_1" name="img_1" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-lg-4">
+                                    <label for="exampleInputFile" class="required">
+                                        Detail Image <font color="blue"></font>
+                                    </label>
+                                    <br />
+                                    @if (!String.IsNullOrEmpty(Model.img_2_src))
+                                    {
+                                        <a href="@Model.img_2_src" target="_blank" id="kv_hk_en_src">Current Image</a>
+                                    }
+                                    <input type="file" id="img_2" name="img_2" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Point Required</label>
+                            @Html.TextBoxFor(m => m.point_required, new { @class = "create_inputbox form-control" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">In Hand Qty</label>
+                            @Html.TextBoxFor(m => m.inhand_qty, new { @class = "create_inputbox form-control" })
+                        </div>
+
+                        @*<div class="form-group">
+            <label class="required">Limited Qty</label>
+            <input id="limit_qty" name="limit_qty" type="text" class="form-control">
+        </div>*@
+
+                        <div class="form-group">
+                            <label class="required">Actual Cost</label>
+                            @Html.TextBoxFor(m => m.actual_cost, new { @class = "create_inputbox form-control" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="control-label">Item Type</label>
+                            @Html.DropDownListFor(model => model.redeem_item_type_id, new SelectList(Model.lstItemType, "Value", "Text"), new { @class = "form-control" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Code Type</label>
+                            @Html.TextBoxFor(m => m.coupon_code, new { @class = "create_inputbox form-control" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Email Template</label>
+                            @Html.TextBoxFor(m => m.email_template, new { @class = "create_inputbox form-control" })
+                        </div>
+
+
+                        <div class="form-group">
+                            <label class="required">
+                                Subject (TC)
+                            </label>
+                            @Html.TextBoxFor(m => m.subject_tc, new { @class = "create_inputbox form-control" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">
+                                Subject (EN)
+                            </label>
+                            @Html.TextBoxFor(m => m.subject_eng, new { @class = "create_inputbox form-control" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Status</label>
+                            <select id="status" name="status" class="create_inputbox form-control">
+                                <option value="1">Active</option>
+                                <option value="0">Disabled</option>
+                            </select>
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="box-body" style="margin-left:22px;">
+                    <button type="submit" class="btn btn-primary update_btn">Update</button>
+                    <button type="button" class="btn btn-primary" onclick="location.href = '@Url.Action("Index", "RedeemItem",new { isBack = 1 })'">Back</button>
+                </div>
+            </div>
+            <!-- /.box-body -->
+        </div>
+
+        <!-- /.col -->
+        <!-- /.row -->
+    </section>
+}
+
+@section Scripts {
+    @Scripts.Render("~/AdminLTE/plugins/datatables/js")
+    @Scripts.Render("~/AdminLTE/plugins/datetimepicker/js")
+    @Scripts.Render("~/Scripts/Tables/Data")
+}
+<script type="text/javascript">
+    $("#start_date").datetimepicker({ format: 'Y-m-d', timepicker: true });
+    $("#end_date").datetimepicker({ format: 'Y-m-d', timepicker: true });
+
+
+     @if (Model.start_date != null)
+    {
+        @:$("#start_date").val("@Model.start_date.Value.ToString("yyyy-MM-dd")");
+    }
+     @if (Model.end_date != null)
+    {
+        @:$("#end_date").val("@Model.end_date.Value.ToString("yyyy-MM-dd")");
+    }
+
+</script>

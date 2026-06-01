@@ -1,0 +1,177 @@
+﻿@model WebApplication.Models.ProductRegistrationViewModel
+
+
+@Styles.Render("~/AdminLTE/plugins/datatables/css")
+@Styles.Render("~/AdminLTE/plugins/datepicker/css")
+
+@{
+    ViewBag.Title = "Work Shop";
+}
+
+
+<!-- Main content -->
+<section class="content-header">
+    <h1>
+        Approve Product
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="@Url.Action("Index", "ProductRegistration",new {nav=1 })"><i class="fa fa-folder"></i>Approve Product</a></li>
+    </ol>
+</section>
+<section class="content">
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="box">
+                @using (Html.BeginForm("Index", "ProductRegistration", FormMethod.Post))
+                {
+
+                <div class="box-body">
+                    <div class="col-xs-3">
+                        <label class="control-label">Product ID</label>
+                        @Html.TextBoxFor(m => m.product_id, new { @class = "form-control" })
+                    </div>
+
+                    <div class="col-xs-3">
+                        <label class="control-label">Email</label>
+                        @Html.TextBoxFor(m => m.email, new { @class = "form-control" })
+                    </div>
+
+                    <div class="col-xs-3">
+                        <label class="control-label">S/N</label>
+                        @Html.TextBoxFor(m => m.imei, new { @class = "form-control" })
+                    </div>
+
+                    <div class="col-xs-3">
+                        <label class="control-label">Model Name</label>
+                        @Html.TextBoxFor(m => m.model_name, new { @class = "form-control" })
+                    </div>
+
+                    <div class="col-xs-3">
+                        <label class="control-label">Status</label>
+                        @Html.DropDownListFor(model => model.status, new SelectList(Model.lst_status, "Value", "Text"), new { @class = "form-control" })
+                    </div>
+                </div>
+
+                    <div class="row">
+                        <div class="box-body" style="margin-left:22px;">
+                            <button type="submit" class="btn btn-info read_btn">Search</button>
+                        </div>
+                    </div>
+                }
+
+                <!-- /.box-header -->
+                <div class="box-body">
+                    <table id="datatable1" class="table table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Email</th>
+                                <th>Name</th>
+                                <th>Channel</th>
+                                <th>Model</th>
+                                <th>IMEI or Serial No</th>
+                                <th>Purchase Price</th>
+                                <th>Point Gain</th>
+                                <th>Status</th>
+                                <th>Detail</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                if (Model.lst_product != null)
+                                {
+                                    if (Model.lst_product.Count > 0)
+                                    {
+                                        foreach (var _product in Model.lst_product)
+                                        {
+                                                        <tr>
+                                                            <td>@_product.id</td>
+                                                            <td>@_product.email</td>
+                                                            <td>@_product.first_name &nbsp; @_product.last_name</td>
+                                                            <td>@_product.title_tc<br />@_product.title_eng</td>
+                                                            <td>@_product.model_name</td>
+                                                            <td>@_product.serial_number</td>
+                                                            <td>@_product.purchase_price</td>
+                                                            <td>@_product.point_gain</td>
+                                                            @if (_product.status == 0)
+                                                            {
+                                                                <td><b style="color:green">In Progress</b></td>
+                                                            }
+                                                            else if (_product.status == 1)
+                                                            {
+                                                                <td><b style="color:blue">Approved</b></td>
+                                                            }
+                                                            else if (_product.status == -1)
+                                                            {
+                                                                <td><b style="color:red">Rejected</b></td>
+                                                            }
+                                                            <td>
+                                                                <button type="button" class="btn btn-success read_btn" onclick="location.href = '@Url.Action("ApproveProductDetail", "ProductRegistration", new { id = _product.id })'">Detail</button>&nbsp;&nbsp;&nbsp;
+
+                                                            </td>
+                                                        </tr>
+                                        }
+                                    }
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <!-- /.box-body -->
+            </div>
+        </div>
+        <!-- /.col -->
+    </div>
+    <!-- /.row -->
+</section>
+<!-- /.content -->
+
+<script type="text/javascript">
+    var alias = '@(System.Configuration.ConfigurationManager.AppSettings["alias"].ToString())'
+
+
+    function ExportExcel() {
+
+        if ($("#campaign_id").val() == 100 || $("#campaign_id").val() == null || $("#campaign_id").val() == null) {
+            alert("Please select campaign")
+        }
+        else {
+            location.href = alias + "/SESPromotionCustomer/ExportToExcel?campaign_id=" + $("#campaign_id").val();
+        }
+    }
+
+    $(document).ready(function () {
+        $('#datatable1').DataTable({
+            'paging': true,
+            'lengthChange': false,
+            'searching': false,
+            'ordering': false,
+            'info': true,
+            'autoWidth': false,
+            "stateSave": true,
+            "stateDuration": 60 * 10,
+        })
+    })
+
+
+    // Add an event listener to the popstate event
+    window.addEventListener('popstate', function (event) {
+        // Refresh your datatable here
+        refreshDataTable();
+    });
+
+    // Function to refresh the datatable
+    function refreshDataTable() {
+        // Code to refresh your datatable goes here
+        // For example:
+        var dataTable = $('#datatable1');
+        dataTable.clear();
+        dataTable.draw();
+    }
+
+</script>
+
+@section Scripts {
+    @Scripts.Render("~/AdminLTE/plugins/datatables/js")
+    @Scripts.Render("~/Scripts/Tables/Data")
+}

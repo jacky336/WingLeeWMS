@@ -1,0 +1,319 @@
+﻿@model WebApplication.Models.ProductRegistrationReportViewModel
+
+@Styles.Render("~/AdminLTE/plugins/datatables/css")
+@Styles.Render("~/AdminLTE/plugins/datepicker/css")
+
+@{
+    ViewBag.Title = "Work Shop";
+}
+
+
+<!-- Main content -->
+<section class="content-header">
+    <h1>
+        Product Registration Report
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="@Url.Action("Index", "CRMWorkshop",new {nav=1 })"><i class="fa fa-folder"></i>CRM Workshop</a></li>
+        <li>CRM Workshop Detail</li>
+    </ol>
+</section>
+<section class="content">
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="box">
+                <div class="box-body">
+                    <div class="form-group">
+                        <label class="control-label">Product Registration</label>
+                    </div>
+                    <div class="form-group">
+                        start date : <input type="text" class="form-control-sm datepicker" id="rp1_start_date" name="rp_1start_date" value=""> -
+                        end date : <input type="text" class="form-control-sm datepicker" id="rp1_end_date" name="rp_1end_date" value="">
+                        &nbsp;&nbsp;&nbsp;<button type="button" class="btn btn-primary" onclick="ExportProductRegistration()">Export</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="box">
+                <div class="box-body">
+                    <div class="form-group">
+                        <label class="control-label">Redeem Record</label>
+                    </div>
+                    <div class="form-group">
+                        start date : <input type="text" class="form-control-sm datepicker" id="rp2_start_date" name="rp2_start_date" value=""> -
+                        end date : <input type="text" class="form-control-sm datepicker" id="rp2_end_date" name="rp2_end_date" value="">
+                        &nbsp;&nbsp;&nbsp;<button type="button" class="btn btn-primary" onclick="ExportRedeemRecord()">Export</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="box">
+                <div class="box-body">
+                    <div class="form-group">
+                        <label class="control-label">Coupon Record</label>
+                    </div>
+                    <div class="form-group">
+                        Type :
+                        <select id="coupon_type" name="coupon_type">
+                            <option value="HKTV_Mall_50">HKTV Mall 50</option>
+                            <option value="coupon_pns_100">Park N Shop 100</option>
+                            <option value="pacific_tall">Pacific Tall</option>
+                        </select> &nbsp;&nbsp;&nbsp;
+                        start date : <input type="text" class="form-control-sm datepicker" id="rp5_start_date" name="rp5_start_date" value=""> -
+                        end date : <input type="text" class="form-control-sm datepicker" id="rp5_end_date" name="rp5_end_date" value="">
+                        &nbsp;&nbsp;&nbsp;<button type="button" class="btn btn-primary" onclick="ExportCouponRecord()">Export</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="box">
+                <div class="box-body">
+                    <div class="form-group">
+                        <label class="control-label">Point Expire</label>
+                    </div>
+                    <div class="form-group">
+                        start date : <input type="text" class="form-control-sm datepicker" id="rp3_start_date" name="rp3_start_date" value=""> -
+                        end date : <input type="text" class="form-control-sm datepicker" id="rp3_end_date" name="rp3_end_date" value="">
+                        &nbsp;&nbsp;&nbsp;<button type="button" class="btn btn-primary" onclick="ExportPointExpire()">Export</button>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="box">
+                <div class="box-body">
+                    <div class="form-group">
+                        <label class="control-label">Double Point Used</label>
+                    </div>
+                    <div class="form-group">
+                        start date : <input type="text" class="form-control-sm datepicker" id="rp4_start_date" name="rp4_start_date" value=""> -
+                        end date : <input type="text" class="form-control-sm datepicker" id="rp4_end_date" name="rp4_end_date" value="">
+                        &nbsp;&nbsp;&nbsp;<button type="button" class="btn btn-primary" onclick="ExportDoublePoint2025()">Export</button>
+                    </div>
+                </div>
+            </div>
+
+            @*<div class="box">
+            <div class="box-body">
+                <div class="form-group">
+                    <label class="control-label">Offer Registration</label>
+                </div>
+                <div class="form-group">
+                    Campaign : @Html.DropDownListFor(model => model.ddlEventList, new SelectList(Model.ddlEventList, "Value", "Text"), new { @class = "form-control-sm", id = "rp2_ddl_event" }) &nbsp;&nbsp;&nbsp;
+                    start date : <input type="text" class="form-control-sm datepicker" id="rp2_start_date" name="rp2_start_date" value="@DateTime.Now.AddYears(-1).ToString("yyyy-MM-dd")"> -
+                    end date : <input type="text" class="form-control-sm datepicker" id="rp2_end_date" name="rp2_end_date" value="@DateTime.Now.ToString("yyyy-MM-dd")">
+                    &nbsp;&nbsp;&nbsp;<button type="button" class="btn btn-primary" onclick="ExportOfferRegData()">Export</button>
+                </div>
+            </div>
+        </div>*@
+
+
+            @*<div class="box">
+            <div class="box-body">
+                <div class="form-group">
+                    <label class="control-label"> Reward Report</label>
+                </div>
+                <div class="form-group">
+                    Campaign : @Html.DropDownListFor(model => model.ddlEventList, new SelectList(Model.ddlEventList, "Value", "Text"), new { @class = "form-control-sm", id = "rp2_ddl_event" }) &nbsp;&nbsp;&nbsp;
+                    start date : <input type="text" class="form-control-sm datepicker" id="rp3_start_date" name="rp3_start_date" value="@DateTime.Now.AddYears(-1).ToString("yyyy-MM-dd")"> -
+                    end date : <input type="text" class="form-control-sm datepicker" id="rp3_end_date" name="rp3_end_date" value="@DateTime.Now.ToString("yyyy-MM-dd")">
+                    &nbsp;&nbsp;&nbsp;<button type="button" class="btn btn-primary" onclick="ExportOfferRegData()">Export</button>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="box">
+            <div class="box-body">
+                <div class="form-group">
+                    Month :
+                    <select class="form-control-sm">
+                        <option>1</option>
+                        <option>2</option>
+                        <option>3</option>
+                        <option>4</option>
+                        <option>5</option>
+                        <option>6</option>
+                        <option>7</option>
+                        <option>8</option>
+                        <option>9</option>
+                        <option>10</option>
+                        <option>11</option>
+                        <option>12</option>
+                    </select>
+                    &nbsp;&nbsp;&nbsp;
+                    start date : <input type="text" class="form-control-sm datepicker" id="rp3_start_date" name="rp3_start_date" value="@DateTime.Now.AddMonths(-1).ToString("yyyy-MM-dd")"> -
+                    end date : <input type="text" class="form-control-sm datepicker" id="rp3_end_date" name="rp3_end_date" value="@DateTime.Now.ToString("yyyy-MM-dd")">
+                    &nbsp;&nbsp;&nbsp;<button type="button" class="btn btn-primary" onclick="ExportOfferRegData()">Export</button>
+                </div>
+            </div>
+        </div>*@
+
+        </div>
+     </div>
+</section>
+<!-- /.content -->
+
+
+<style>
+    .form-popup {
+        position: fixed;
+        z-index: 1;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    .form-container {
+        max-width: 600px;
+        margin: 10% auto;
+        padding: 20px;
+        background-color: #ffffff;
+        border-radius: 10px;
+    }
+
+        .form-container h2 {
+            text-align: center;
+        }
+
+        .form-container label,
+        .form-container input,
+        .form-container button {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+        }
+
+        .form-container .btn {
+            background-color: #4CAF50;
+            color: #ffffff;
+            cursor: pointer;
+            margin: 5px 20px;
+        }
+
+    .btn-container {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-around;
+    }
+
+    .form-container .cancel {
+        background-color: #ff0000;
+    }
+</style>
+@section Scripts {
+    @Scripts.Render("~/AdminLTE/plugins/datatables/js")
+    @Scripts.Render("~/Scripts/Tables/Data")
+    @Scripts.Render("~/AdminLTE/plugins/select2/js")
+    @Scripts.Render("~/AdminLTE/plugins/input-mask/js")
+    @Scripts.Render("~/AdminLTE/plugins/momentjs/js")
+    @Scripts.Render("~/AdminLTE/plugins/daterangepicker/js")
+    @Scripts.Render("~/AdminLTE/plugins/colorpicker/js")
+    @Scripts.Render("~/AdminLTE/plugins/timepicker/js")
+    @Scripts.Render("~/AdminLTE/plugins/icheck/js")
+    @Scripts.Render("~/AdminLTE/plugins/datepicker/js")
+    @Scripts.Render("~/Scripts/Forms/Advanced")
+
+}
+
+<script type="text/javascript">
+
+
+    var alias = '@(System.Configuration.ConfigurationManager.AppSettings["alias"].ToString())'
+
+    function ExportProductRegistration() {
+        if ($("#rp1_start_date").val() == null || $("#rp1_start_date").val() == "") {
+            alert("Please select start date !")
+            return false;
+        }
+
+        if ($("#rp1_end_date").val() == null || $("#rp1_end_date").val() == "") {
+            alert("Please select end date !")
+            return false;
+        }
+
+         var url = alias + "/Report/ProductRegistration?start_date=" + $("#rp1_start_date").val() + "&end_date=" + $("#rp1_end_date").val();
+         DownloadExcelWithFetch(url, "product_registration_" + @DateTime.Now.ToString("yyyyMMddHHmmss") + ".xlsx");
+    }
+
+
+    function ExportRedeemRecord() {
+        if ($("#rp2_start_date").val() == null || $("#rp2_start_date").val() == "") {
+            alert("Please select start date !")
+            return false;
+        }
+
+        if ($("#rp2_end_date").val() == null || $("#rp2_end_date").val() == "") {
+            alert("Please select end date !")
+            return false;
+        }
+
+         var url = alias + "/Report/RedeemRecord?start_date=" + $("#rp2_start_date").val() + "&end_date=" + $("#rp2_end_date").val();
+         DownloadExcelWithFetch(url, "redeem_record_" + @DateTime.Now.ToString("yyyyMMddHHmmss") + ".xlsx");
+    }
+
+    function ExportPointExpire() {
+        if ($("#rp3_start_date").val() == null || $("#rp3_start_date").val() == "") {
+            alert("Please select start date !")
+            return false;
+        }
+
+        if ($("#rp3_end_date").val() == null || $("#rp3_end_date").val() == "") {
+            alert("Please select end date !")
+            return false;
+        }
+
+
+        var url = alias + "/Report/PointExpire?start_date=" + $("#rp3_start_date").val() + "&end_date=" + $("#rp3_end_date").val();
+         DownloadExcelWithFetch(url, "point_expire_" + @DateTime.Now.ToString("yyyyMMddHHmmss") + ".xlsx");
+    }
+
+    function ExportDoublePoint2025() {
+
+        if ($("#rp4_start_date").val() == null || $("#rp4_start_date").val() == "") {
+            alert("Please select start date !")
+            return false;
+        }
+
+        if ($("#rp4_end_date").val() == null || $("#rp4_end_date").val() == "") {
+            alert("Please select end date !")
+            return false;
+        }
+
+        var url = alias + "/Report/GetDOublePoint2025?start_date=" + $("#rp4_start_date").val() + "&end_date=" + $("#rp4_end_date").val();
+         DownloadExcelWithFetch(url, "double_point_used_" + @DateTime.Now.ToString("yyyyMMddHHmmss") + ".xlsx");
+    }
+
+
+        function ExportCouponRecord() {
+
+        if ($("#rp5_start_date").val() == null || $("#rp5_start_date").val() == "") {
+            alert("Please select start date !")
+            return false;
+        }
+
+        if ($("#rp5_end_date").val() == null || $("#rp5_end_date").val() == "") {
+            alert("Please select end date !")
+            return false;
+        }
+
+            var url = alias + "/Report/ExportCouponRecord?start_date=" + $("#rp5_start_date").val() + "&end_date=" + $("#rp5_end_date").val() + "&type=" + $("#coupon_type").val();
+         DownloadExcelWithFetch(url, "coupon_redeem_" + @DateTime.Now.ToString("yyyyMMddHHmmss") + ".xlsx");
+    }
+
+    @*function ExportOfferRegData() {
+        var url = alias + "/Report/ExportOfferRegData?event_id=" + $("#rp2_ddl_event").val() + "&start_date=" + $("#rp2_start_date").val() + "&end_date=" + $("#rp2_end_date").val();
+        DownloadExcelWithFetch(url, "offer_reg_" + @DateTime.Now.ToString("yyyyMMddHHmmss") + ".xlsx");
+    }
+
+
+    function ExportRewardReport() {
+         var url = alias + "/Report/ExportRewardReport?start_date=" + $("#rp3_start_date").val() + "&end_date=" + $("#rp3_end_date").val();
+         DownloadExcelWithFetch(url, "reward_report_" + @DateTime.Now.ToString("yyyyMMddHHmmss") + ".xlsx");
+    }*@
+
+
+</script>

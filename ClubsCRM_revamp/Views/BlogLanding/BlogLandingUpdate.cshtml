@@ -1,0 +1,383 @@
+﻿@model WebApplication.Models.BlogLandingModel
+
+
+@Styles.Render("~/AdminLTE/plugins/datatables/css")
+@Styles.Render("~/AdminLTE/plugins/datetimepicker/css")
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        Update Blog
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="@Url.Action("Index", "BlogLanding",new {nav=1 })"><i class="fa fa-folder"></i>Blog</a></li>
+        <li>Update Blog</li>
+    </ol>
+</section>
+<!-- Main content -->
+@using (Html.BeginForm("BlogLandingUpdate", "BlogLanding", FormMethod.Post, new
+{
+    enctype = "multipart/form-data",
+    id = "myForm"
+}))
+{
+    <section class="content">
+        @if (ViewBag.Error == false)
+        {
+            <div class="alert alert-success alert-dismissible">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="icon fa fa-check"></i> Success!</h4>
+                @Html.Raw(ViewBag.Message)
+            </div>
+        }
+        else if (ViewBag.Error == true)
+        {
+            <div class="alert alert-danger alert-dismissible">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="icon fa fa-ban"></i> Fail!</h4>
+                @Html.Raw(ViewBag.Message)
+            </div>
+        }
+
+
+
+        <div class="row">
+            <div class="col-xs-12">
+                @*<div class="box">
+                        <div class="box-body">
+
+                        </div>
+                    </div>*@
+
+                <div class="nav-tabs-custom">
+                    <ul class="nav nav-tabs">
+                        <li class="active"><a href="#tab_1" data-toggle="tab">TC</a></li>
+                        <li><a href="#tab_2" data-toggle="tab">EN</a></li>
+                    </ul>
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="tab_1">
+                            <div class="form-group">
+                                <label class="required">
+                                    Title
+                                </label>
+                                @Html.TextBoxFor(m => m.title_hk, new { @class = "create_inputbox form-control" })
+                                <span class="field-validation-error text-danger" id="err_title_hk" name="err_title_hk" style="display:none"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-lg-4">
+                                        <label for="exampleInputFile" class="required">
+                                            Thumbnail  <font color="blue">Suggest size : 600 x 400</font>
+                                        </label>
+                                        <br />
+                                        <a href="@Model.thumbnail_hk_src" target="_blank">Current Image</a>
+                                        <input type="file" id="thumbnail_hk" name="thumbnail_hk" />
+                                        <span class="field-validation-error text-danger" id="err_thumbnail_hk" name="err_thumbnail_hk" style="display:none"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-lg-4">
+                                        <label for="exampleInputFile" class="required">
+                                            KV  <font color="blue">Suggest size : 1050 x 450</font>
+                                        </label>
+                                        <br />
+                                        @if (!String.IsNullOrEmpty(Model.kv_hk_src))
+                                        {
+                                            <a href="@Model.kv_hk_src" target="_blank" id="kv_hk_url" name="kv_hk_url">Current Image</a>
+                                        }
+                                        @Html.HiddenFor(m => m.kv_hk_src, new { @class = "create_inputbox form-control" })
+                                        <input type="file" id="kv_hk" name="kv_hk" />
+                                        <input type="button" value="Remove Image" class="btn btn-danger" onclick="removeImage()" />
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="required">
+                                    Html
+                                </label>
+                                <textarea id="html_hk" name="html_hk"></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="required">
+                                    Description
+                                </label>
+                                @Html.TextAreaFor(m => m.desc_hk, new { @class = "create_inputbox form-control", rows = 10, columns = 40 })
+                            </div>
+
+                        </div>
+                        <div class="tab-pane" id="tab_2">
+
+
+                            <div class="form-group">
+                                <label class="required">
+                                    Title
+                                </label>
+                                @Html.TextBoxFor(m => m.title_hk_en, new { @class = "create_inputbox form-control" })
+                                <span class="field-validation-error text-danger" id="err_title_hk_en" name="err_title_hk_en" style="display:none"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-lg-4">
+                                        <label for="exampleInputFile" class="required">
+                                            Thumbnail  <font color="blue">Suggest size : 600 x 400</font>
+                                        </label>
+                                        <br />
+                                        <a href="@Model.thumbnail_hk_en_src" target="_blank">Current Image</a>
+                                        <input type="file" id="thumbnail_hk_en" name="thumbnail_hk_en" />
+                                        <span class="field-validation-error text-danger" id="err_thumbnail_hk_en" name="err_thumbnail_hk_en" style="display:none"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-lg-4">
+                                        <label for="exampleInputFile" class="required">
+                                            KV  <font color="blue">Suggest size : 1050 x 450</font>
+                                        </label>
+                                        <br />
+                                        @if (!String.IsNullOrEmpty(Model.kv_hk_en_src))
+                                        {
+                                            <a href="@Model.kv_hk_en_src" target="_blank" id="kv_hk_en_url" name="kv_hk_en_url">Current Image</a>
+                                        }
+                                        @Html.HiddenFor(m => m.kv_hk_en_src, new { @class = "create_inputbox form-control" })
+                                        <input type="file" id="kv_hk_en" name="kv_hk_en" />
+                                        <input type="button" value="Remove Image" class="btn btn-danger" onclick="removeImage()" />
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="required">
+                                    Html
+                                </label>
+                                <textarea id="html_hk_en" name="html_hk_en"></textarea>
+                            </div>
+
+
+
+                            <div class="form-group">
+                                <label class="required">
+                                    Description
+                                </label>
+                                @Html.TextAreaFor(m => m.desc_hk_en, new { @class = "create_inputbox form-control", rows = 10, columns = 40 })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="box">
+                    <div class="box-body">
+
+                        <!--<div class="form-group">
+    <label class="required">Publish Type</label>
+    <select id="type" name="type" class="create_inputbox form-control">
+        <option value="1">Public</option>-->
+                        @*<option value="2">Private</option>*@
+                        <!--<option value="3">Member</option>
+        </select>
+    </div>-->
+
+                        <div class="form-group">
+                            <label class="required">Trainer</label>
+                            <select id="selected_trainer_id" name="selected_trainer_id" class="create_inputbox form-control">
+                                @foreach (SelectListItem item in Model.blog_trainers)
+                                {
+                                    <option value="@item.Value" @(Model.selected_trainer_id == item.Value ? "selected" : "")>@item.Text</option>
+                                }
+
+                            </select>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label class="required">Status</label>
+                            <select id="status" name="status" class="create_inputbox form-control">
+                                <option value="1" @(Model.status == "1" ? "selected" : "")>Yes</option>
+                                <option value="0" @(Model.status == "0" ? "selected" : "")>No</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Theme</label>
+                            <br />
+                            @for (int i = 0; i < Model.blog_theme_items.Count; i++)
+                            {
+                                bool isChecked = false;
+                                if (Model.selected_blog_theme != null)
+                                {
+                                    isChecked = Model.selected_blog_theme.Contains(Model.blog_theme_items[i].Value);
+                                }
+
+                                <label><input type="checkbox" name="selected_blog_theme" value="@Model.blog_theme_items[i].Value" style="display: inline-block; vertical-align: middle;" @if (isChecked) { <text> checked="checked" </text> }>@Model.blog_theme_items[i].Text</label>
+                                @Html.Raw("&nbsp;")
+                            }
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Product</label>
+                            <br />
+                            @for (int i = 0; i < Model.blog_product_items.Count; i++)
+                            {
+                                bool isChecked = false;
+                                if (Model.selected_blog_product != null)
+                                {
+                                    isChecked = Model.selected_blog_product.Contains(Model.blog_product_items[i].Value);
+                                }
+
+                                <label><input type="checkbox" name="selected_blog_product" value="@Model.blog_product_items[i].Value" style="display: inline-block; vertical-align: middle;" @if (isChecked) { <text> checked="checked" </text> }>@Model.blog_product_items[i].Text</label>
+                                @Html.Raw("&nbsp;")
+                            }
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">
+                                Hashtag
+                            </label>
+                            @Html.TextBoxFor(m => m.hashtag, new { @class = "create_inputbox form-control" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">
+                                Keywords (TC)
+                            </label>
+                            @Html.TextBoxFor(m => m.keywords_tc, new { @class = "create_inputbox form-control" })
+                        </div>
+
+
+                        <div class="form-group">
+                            <label class="required">
+                                Keywords (EN)
+                            </label>
+                            @Html.TextBoxFor(m => m.keywords_en, new { @class = "create_inputbox form-control" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="box-body" style="margin-left:22px;">
+                    <button type="button" class="btn btn-primary update_btn" onclick="FormSubmit()">Update</button>
+                    <button type="button" class="btn btn-primary" onclick="location.href = '@Url.Action("Index", "BlogLanding",new { isBack = 1 })'">Back</button>
+                    <button type="button" class="btn btn-primary" onclick="window.open('@(System.Configuration.ConfigurationManager.AppSettings["alias"].ToString())/BlogLanding/BlogPreview/?lang=tc&id=@Model.id', '_blank');">Preview (TC)</button>
+                    <button type="button" class="btn btn-primary" onclick="window.open('@(System.Configuration.ConfigurationManager.AppSettings["alias"].ToString())/BlogLanding/BlogPreview/?lang=en&id=@Model.id', '_blank');">Preview (EN)</button>
+                </div>
+            </div>
+            <!-- /.box-body -->
+        </div>
+
+        <!-- /.col -->
+        <!-- /.row -->
+    </section>
+}
+<!-- /.content -->
+
+
+@section Scripts {
+    @Scripts.Render("~/AdminLTE/plugins/datatables/js")
+    @Scripts.Render("~/AdminLTE/plugins/datetimepicker/js")
+    @Scripts.Render("~/Scripts/Tables/Data")
+}
+<script type="text/javascript">
+    $("#close_datetime").datetimepicker({ format: 'Y-m-d H:i:s', timepicker: true });
+    $("#html_hk").html("@Model.html_hk");
+    $("#html_hk_en").html("@Model.html_hk_en");
+
+     var alias = '@(System.Configuration.ConfigurationManager.AppSettings["alias"].ToString())'
+
+    function FormSubmit() {
+        var objTitleEn = $("#title_hk_en");
+        var objTitleTc = $("#title_hk");
+        var objThumbnailEn = $("#thumbnail_hk_en");
+        var objThumbnailTc = $("#thumbnail_hk");
+        var isSubmit = true;
+
+        if (objTitleTc.val() == null || objTitleTc.val() == "") {
+            $("#err_title_hk").html("The title_hk field is required.")
+            $("#err_title_hk").css("display", "inline");
+            isSubmit = false;
+        }
+        else {
+            $("#err_title_hk").css("display", "none");
+        }
+
+        if (objTitleEn.val() == null || objTitleEn.val() == "") {
+            $("#err_title_hk_en").html("The title_hk_en field is required.")
+            $("#err_title_hk_en").css("display", "inline");
+            isSubmit = false;
+        }
+        else {
+            $("#err_title_hk_en").css("display", "none");
+        }
+
+        //if (objThumbnailEn.val() == "") {
+        //    $("#err_thumbnail_hk_en").html("The thumbnail_hk_en field is required.")
+        //    $("#err_thumbnail_hk_en").css("display", "inline");
+        //    isSubmit = false;
+        //}
+        //else {
+        //    $("#err_thumbnail_hk_en").css("display", "none");
+        //}
+
+        //if (objThumbnailTc.val() == "") {
+        //    $("#err_thumbnail_hk").html("The thumbnail_hk field is required.")
+        //    $("#err_thumbnail_hk").css("display", "inline");
+        //    isSubmit = false;
+        //}
+        //else {
+        //    $("#err_thumbnail_hk").css("display", "none");
+        //}
+
+        if (isSubmit) {
+            $("#myForm").submit();
+        }
+    }
+
+    function removeImage(Id) {
+        $('#kv_hk_en_url').removeAttr('href');
+        $('#kv_hk_url').removeAttr('href');
+        $('#kv_hk_en_url').hide();
+        $('#kv_hk_url').hide();
+        $('#kv_hk_en_src').val("");
+        $('#kv_hk_src').val("");
+        $('#kv_hk_en').val("");
+        $('#kv_hk').val("");
+    }
+
+    function configureCKEditor(editorId) {
+        CKEDITOR.replace(editorId, {
+            filebrowserUploadUrl: alias + '/BlogLanding/UploadImage', // Use a constant URL here
+            filebrowserUploadMethod: 'form',
+            extraPlugins: 'font,youtube',
+            enterMode: CKEDITOR.ENTER_DIV,
+            fontSize_sizes: '9/9px;10/10px;11/11px;12/12px;12/12px;13/13px;14/14px;15/15px;16/16px;17/17px;18/18px;19/19px;20/20px;21/21px;22/22px;23/23px;24/24px;25/25px;26/26px;27/27px;28/28px;29/29px;30/30px;31/31px;31/31px;32/32px;33/33px;34/34px;35/35px;36/36px;37/37px;38/38px;39/39px;40/40px;',
+        });
+
+        // Bind the file upload function to the CKEditor instance
+        CKEDITOR.instances[editorId].on('filebrowserUpload', function (evt) {
+            evt.cancel(); // Prevent the default upload
+            // Now we can use the correct CKEditorFuncNum from the event
+            var CKEditorFuncNum = evt.data.funcNum;
+
+            // Example: to manually trigger upload (as needed)
+            // Implement your file handling logic
+        });
+    }
+
+    configureCKEditor('html_hk');
+    configureCKEditor('html_hk_en');
+
+</script>

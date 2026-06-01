@@ -1,0 +1,363 @@
+﻿@model WebApplication.Models.DigitalFormDashboardViewModel
+
+@Styles.Render("~/AdminLTE/plugins/datatables/css")
+
+@{
+    ViewBag.Title = "Work Shop";
+}
+
+
+    <!-- Main content -->
+<section class="content-header">
+    <h1>
+        CRM Workshop
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="@Url.Action("Index", "CRMWorkshop",new {nav=1 })"><i class="fa fa-folder"></i>Digital Form</a></li>
+    </ol>
+</section>
+<section class="content">
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="box">
+                @using (Html.BeginForm("Index", "CRMWorkshop", FormMethod.Post))
+                {
+                    <div class="box-body">
+                        <div class="col-xs-3">
+                            <label class="control-label">Camapign</label>
+                            @Html.DropDownListFor(model => model.campaign_id, new SelectList(Model.ddlCampaign, "Value", "Text"), new { @class = "form-control" })
+                        </div>
+                        <div class="col-xs-3">
+                            <label class="control-label">Start Date</label>
+                            <input type="text" id="start_date" name="start_date" class="form-control datepicker" data-inputmask="'alias': 'yyyy-mm-dd'" data-mask>
+                        </div>
+                        <div class="col-xs-3">
+                            <label class="control-label">End Date</label>
+                            <input type="text" id="end_date" name="end_date" class="form-control datepicker" data-inputmask="'alias': 'yyyy-mm-dd'" data-mask>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="box-body" style="margin-left:22px;">
+                            <button type="button" class="btn btn-primary" id="btn_dashboard" name="btn_dashboard">Search</button>
+                            @*<button type="button" class="btn btn-primary" id="btn_dashboard" name="btn_dashboard" onclick="ExportExcel()">Export</button>*@
+                        </div>
+                    </div>
+                }
+
+            </div>
+        </div>
+        <!-- /.col -->
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="box box-primary">
+                <div class="box-header with-border">
+                    <h3 class="box-title">Opt in VS Opt out</h3>
+                    <div class="box-tools pull-right">
+                        @*<img src="~/Images/up_arrow.png" width="30px" class="sort_img" onclick="SortDashBoardData(1);" />
+                            <img src="~/Images/down_arrow.png" width="30px" class="sort_img" onclick="SortDashBoardData(2);" />*@
+                        <button type="button" class="btn btn-box-tool" data-widget="collapse">
+                            <i class="fa fa-minus"></i>
+                        </button>
+                        <button type="button" class="btn btn-box-tool" data-widget="remove"><i class="fa fa-times"></i></button>
+                    </div>
+                </div>
+                <div class="box-body chart-responsive">
+                    <div id="container1"></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="box box-info">
+                <div class="box-header with-border">
+                    <h3 class="box-title">
+                        Join Member VS Guest
+                    </h3>
+                    <div class="box-tools pull-right">
+                        @*<img src="~/Images/up_arrow.png" width="30px" class="sort_img" onclick="SortDashBoardData(3);" />
+                            <img src="~/Images/down_arrow.png" width="30px" class="sort_img" onclick="SortDashBoardData(4);" />*@
+                        <button type="button" class="btn btn-box-tool" data-widget="collapse">
+                            <i class="fa fa-minus"></i>
+                        </button>
+                        <button type="button" class="btn btn-box-tool" data-widget="remove"><i class="fa fa-times"></i></button>
+                    </div>
+                </div>
+                <div class="box-body chart-responsive">
+                    <div id="container2" height="800px">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="box box-primary">
+                <div class="box-header with-border">
+                    <h3 class="box-title">Interest Product</h3>
+                    <div class="box-tools pull-right">
+                        @*<img src="~/Images/up_arrow.png" width="30px" class="sort_img" onclick="SortDashBoardData(1);" />
+                            <img src="~/Images/down_arrow.png" width="30px" class="sort_img" onclick="SortDashBoardData(2);" />*@
+                        <button type="button" class="btn btn-box-tool" data-widget="collapse">
+                            <i class="fa fa-minus"></i>
+                        </button>
+                        <button type="button" class="btn btn-box-tool" data-widget="remove"><i class="fa fa-times"></i></button>
+                    </div>
+                </div>
+                <div class="box-body chart-responsive">
+                    <div id="container3"></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="box box-info">
+                <div class="box-header with-border">
+                    <h3 class="box-title">
+                        Telecom Provider
+                    </h3>
+                    <div class="box-tools pull-right">
+                        @*<img src="~/Images/up_arrow.png" width="30px" class="sort_img" onclick="SortDashBoardData(3);" />
+                            <img src="~/Images/down_arrow.png" width="30px" class="sort_img" onclick="SortDashBoardData(4);" />*@
+                        <button type="button" class="btn btn-box-tool" data-widget="collapse">
+                            <i class="fa fa-minus"></i>
+                        </button>
+                        <button type="button" class="btn btn-box-tool" data-widget="remove"><i class="fa fa-times"></i></button>
+                    </div>
+                </div>
+                <div class="box-body chart-responsive">
+                    <div id="container4" height="800px">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="box box-primary">
+                <div class="box-header with-border">
+                    <h3 class="box-title">Country Code</h3>
+                    <div class="box-tools pull-right">
+                        @*<img src="~/Images/up_arrow.png" width="30px" class="sort_img" onclick="SortDashBoardData(1);" />
+                            <img src="~/Images/down_arrow.png" width="30px" class="sort_img" onclick="SortDashBoardData(2);" />*@
+                        <button type="button" class="btn btn-box-tool" data-widget="collapse">
+                            <i class="fa fa-minus"></i>
+                        </button>
+                        <button type="button" class="btn btn-box-tool" data-widget="remove"><i class="fa fa-times"></i></button>
+                    </div>
+                </div>
+                <div class="box-body chart-responsive">
+                    <div id="container5"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /.row -->
+</section>
+<style>
+    .sort_img {
+        opacity: 0.5;
+        filter: alpha(opacity=40);
+        cursor:pointer;
+    }
+
+        .sort_img:hover {
+            opacity: 1.0;
+            filter: alpha(opacity=100);
+            cursor: pointer;
+        }
+</style>
+    <!-- /.content -->
+<script type="text/javascript">
+     var alias = '@(System.Configuration.ConfigurationManager.AppSettings["alias"].ToString())'
+
+
+     function ChartGeneration(div,data,title) {
+         //chart1 =  Highcharts.chart(div, {
+         //    chart: {
+         //        type: 'bar',
+         //        style: {
+         //            fontSize: '14px',
+         //            height: "1600px",
+         //        }
+         //    },
+
+         //    xAxis: {
+         //        type: 'category',
+         //        reversed: order
+         //    },
+
+         //    yAxis: {
+         //        min: 0,
+         //        max:200,
+         //        title: {
+         //            text: title
+         //        },
+         //    },
+
+         //    plotOptions: {
+         //        series: {
+         //            stacking: 'normal',
+         //        }
+         //    },
+
+         //    series: data,
+         //    plotOptions: {
+         //        series: {
+         //            groupPadding: 0.3,
+         //            dataLabels: {
+         //                enabled: true,
+         //                color: '#FFF',
+         //                //y: 0,
+         //                //crop: false,
+         //                //overflow: false,
+         //                inside: true,
+         //                style: {
+         //                    fontWeight: 'bold',
+         //                    fontSize: '12px'
+         //                },
+         //                //formatter: function () {
+         //                //    return this.y !== 0 ? this.y : '';
+         //                //}
+         //            }
+         //        }
+         //    },
+         //});
+         chart1 = Highcharts.chart(div, {
+             chart: {
+                 type: 'pie',
+                 zooming: {
+                     type: 'xy'
+                 },
+                 panning: {
+                     enabled: true,
+                     type: 'xy'
+                 },
+                 panKey: 'shift'
+             },
+             title: {
+                 text: title
+             },
+             tooltip: {
+                 valueSuffix: ''
+             },
+             //subtitle: {
+             //    text: 'Source:<a href="https://www.mdpi.com/2072-6643/11/3/684/htm" target="_default">MDPI</a>'
+             //},
+             plotOptions: {
+                 pie: {
+                     allowPointSelect: true,
+                     cursor: 'pointer',
+                     dataLabels: [{
+                         enabled: true,
+                         style: {
+                             fontSize: '14px', // Set size here
+                             fontWeight: 'bold',
+                             textOutline: '1px contrast' // Enhances readability
+                         },
+                         distance: 20
+                     }, {
+                         enabled: true,
+                         distance: -40,
+                         format: '{point.percentage:.1f}%',
+                         style: {
+                             fontSize: '1.2em',
+                             textOutline: 'none',
+                             opacity: 0.7
+                         },
+                         filter: {
+                             operator: '>',
+                             property: 'percentage',
+                             value: 10
+                         }
+                     }]
+                 }
+             },
+             series: [
+                 {
+                     name: 'Count',
+                     colorByPoint: true,
+                     data: data
+                 }
+             ]
+         });
+    }
+
+
+
+    function ExportExcel() {
+        //alert($("#workshop_id").val());
+        if ($("#workshop_id").val() == -1) {
+            alert("Please select workshop !!")
+            return false;
+        }
+            //location.href = alias + "/CRMWorkshop/ExportDashBoardToExcel?id=" + $("#workshop_id").val() + "&workshop_date=" + $("#workshop_date").val() + "&workshop_location=" + $("#workshop_location").val();
+        var url = alias + "/CRMWorkshopDashboard/ExportDashBoardToExcel?id=" + $("#workshop_id").val() + "&workshop_date=" + $("#workshop_date").val() + "&workshop_location=" + $("#workshop_location").val() + "&reg_status=" + $("#reg_status").val();
+        document.getElementById("loading-screen").style.display = "inline";
+        fetch(url)
+            .then(response => response.blob())
+            .then(blob => {
+                // Create a temporary link element to trigger the file download
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = 'data.xlsx';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+            })
+            .finally(() => {
+                // Hide the loading mask
+                document.getElementById("loading-screen").style.display = "none";
+            });
+    }
+
+
+
+        $(function () {
+            $("#btn_dashboard").on('click', function () {
+                LoadDashboardData(false);
+            })
+        });
+
+
+
+
+    function LoadDashboardData(session) {
+            $.ajax({
+                type: "POST",
+                url: alias + "/DigitalFormDashboard/GetDigitalFormData",
+                data: JSON.stringify({ campaign_id: $("#campaign_id").val(), start_date: $("#start_date").val(), end_date: $("#end_date").val(), load_session: session }),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+
+                    ChartGeneration("container1", response.data[0], "Opt in VS Otp out");
+                    ChartGeneration("container2", response.data[1], "Join Member VS Guest");
+                    ChartGeneration("container3", response.data[2], "Interest Product");
+                    ChartGeneration("container4", response.data[3], "Telecom Provider");
+                    ChartGeneration("container5", response.data[4], "Country Code");
+
+                    $('svg').removeAttr('viewBox');
+                    $('svg').each(function () { $(this)[0].setAttribute('viewBox', '0 0 100% 100%') });
+
+                },
+                failure: function (response) {
+                    alert(response.responseText);
+                },
+                error: function (response) {
+                    alert(response.responseText);
+                }
+            });
+        }
+
+</script>
+
+@section Scripts {
+    @Scripts.Render("~/AdminLTE/plugins/datatables/js")
+    @Scripts.Render("~/Scripts/Tables/Data")
+}

@@ -1,0 +1,61 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.33927.289
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ClubsCRM", "ClubsCRM_revamp\ClubsCRM.csproj", "{2AD3ACB9-AE01-4AA2-8B82-A06137109700}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ClubsCRM.Repository", "CLubsCRM.Repository\ClubsCRM.Repository.csproj", "{8BB3C34E-CE40-47B8-8426-181D7BEAA043}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ClubsCRM.Model", "ClubsCRM.Model\ClubsCRM.Model.csproj", "{28003BD2-8790-45CC-B926-B2D471531404}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ClubsCRM.Services", "ClubsCRM.Services\ClubsCRM.Services.csproj", "{034414AC-6499-4DBF-B0D8-FD9F36C5FAE3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ClubsAPI", "ClubsAPI\ClubsAPI.csproj", "{3024FA78-9915-4B99-9B8B-D0D7B0544647}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ClubsData.Repository", "ClubsData.Repository\ClubsData.Repository.csproj", "{DB8A7BC2-02DC-4D0C-A437-E7D7CA812573}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ClubsCRM.Utilities", "ClubsCRM.Utilities\ClubsCRM.Utilities.csproj", "{BA955E78-EC2A-45F3-9069-7ED5FD3A5BE3}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{2AD3ACB9-AE01-4AA2-8B82-A06137109700}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2AD3ACB9-AE01-4AA2-8B82-A06137109700}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2AD3ACB9-AE01-4AA2-8B82-A06137109700}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2AD3ACB9-AE01-4AA2-8B82-A06137109700}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8BB3C34E-CE40-47B8-8426-181D7BEAA043}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8BB3C34E-CE40-47B8-8426-181D7BEAA043}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8BB3C34E-CE40-47B8-8426-181D7BEAA043}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8BB3C34E-CE40-47B8-8426-181D7BEAA043}.Release|Any CPU.Build.0 = Release|Any CPU
+		{28003BD2-8790-45CC-B926-B2D471531404}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{28003BD2-8790-45CC-B926-B2D471531404}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{28003BD2-8790-45CC-B926-B2D471531404}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{28003BD2-8790-45CC-B926-B2D471531404}.Release|Any CPU.Build.0 = Release|Any CPU
+		{034414AC-6499-4DBF-B0D8-FD9F36C5FAE3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{034414AC-6499-4DBF-B0D8-FD9F36C5FAE3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{034414AC-6499-4DBF-B0D8-FD9F36C5FAE3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{034414AC-6499-4DBF-B0D8-FD9F36C5FAE3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3024FA78-9915-4B99-9B8B-D0D7B0544647}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3024FA78-9915-4B99-9B8B-D0D7B0544647}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3024FA78-9915-4B99-9B8B-D0D7B0544647}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3024FA78-9915-4B99-9B8B-D0D7B0544647}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DB8A7BC2-02DC-4D0C-A437-E7D7CA812573}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DB8A7BC2-02DC-4D0C-A437-E7D7CA812573}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DB8A7BC2-02DC-4D0C-A437-E7D7CA812573}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DB8A7BC2-02DC-4D0C-A437-E7D7CA812573}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BA955E78-EC2A-45F3-9069-7ED5FD3A5BE3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BA955E78-EC2A-45F3-9069-7ED5FD3A5BE3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BA955E78-EC2A-45F3-9069-7ED5FD3A5BE3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BA955E78-EC2A-45F3-9069-7ED5FD3A5BE3}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {765ECEC4-E8BC-44B7-97AE-ECC798F0EBA9}
+	EndGlobalSection
+EndGlobal

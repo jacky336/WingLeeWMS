@@ -1,0 +1,246 @@
+﻿@model WebApplication.Models.VideoLandingModel
+
+
+@Styles.Render("~/AdminLTE/plugins/datatables/css")
+@Styles.Render("~/AdminLTE/plugins/datetimepicker/css")
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        Update Video
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="@Url.Action("Index", "VideoLanding",new {nav=1 })"><i class="fa fa-folder"></i>Video</a></li>
+        <li>Update Video</li>
+    </ol>
+</section>
+<!-- Main content -->
+@using (Html.BeginForm("VideoLandingUpdate", "VideoLanding", FormMethod.Post, new
+{
+    enctype = "multipart/form-data",
+    id = "myForm"
+}))
+{
+    <section class="content">
+        @if (ViewBag.Error == false)
+        {
+            <div class="alert alert-success alert-dismissible">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="icon fa fa-check"></i> Success!</h4>
+                @Html.Raw(ViewBag.Message)
+            </div>
+        }
+        else if (ViewBag.Error == true)
+        {
+            <div class="alert alert-danger alert-dismissible">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="icon fa fa-ban"></i> Fail!</h4>
+                @Html.Raw(ViewBag.Message)
+            </div>
+        }
+
+
+
+        <div class="row">
+            <div class="col-xs-12">
+
+                @*<div class="form-group">
+                    <label class="required">
+                        Video Url
+                    </label>
+                    @Html.TextBoxFor(m => m.url, new { @class = "create_inputbox form-control" })
+                </div>*@
+
+                <div class="nav-tabs-custom">
+                    <ul class="nav nav-tabs">
+                        <li class="active"><a href="#tab_1" data-toggle="tab">TC</a></li>
+                        <li><a href="#tab_2" data-toggle="tab">EN</a></li>
+                    </ul>
+
+
+
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="tab_1">
+                            <div class="form-group">
+                                <label class="required">
+                                    Title
+                                </label>
+                                @Html.TextBoxFor(m => m.title_hk, new { @class = "create_inputbox form-control" })
+                            </div>
+
+                            <div class="form-group">
+                        <label class="required">
+                            Video Url
+                        </label>
+                        @Html.TextBoxFor(m => m.url_hk, new { @class = "create_inputbox form-control" })
+                    </div>
+
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-lg-4">
+                                        <label for="exampleInputFile" class="required">
+                                            Thumbnail  <font color="blue">Suggest size : 600 x 400</font>
+                                        </label>
+                                        <br />
+                                        <a href="@Model.thumbnail_hk_src" target="_blank">Current Image</a>
+                                        <input type="file" id="thumbnail_hk" name="thumbnail_hk" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="required">
+                                    Html
+                                </label>
+                                @Html.TextAreaFor(m => m.html_hk, new { @class = "create_inputbox form-control", rows = 10, columns = 40 })
+                            </div>
+
+                            <div class="form-group">
+                                <label class="required">
+                                    Description
+                                </label>
+                                @Html.TextAreaFor(m => m.desc_hk, new { @class = "create_inputbox form-control", rows = 10, columns = 40 })
+                            </div>
+
+                        </div>
+                        <div class="tab-pane" id="tab_2">
+
+
+                            <div class="form-group">
+                                <label class="required">
+                                    Title
+                                </label>
+                                @Html.TextBoxFor(m => m.title_hk_en, new { @class = "create_inputbox form-control" })
+                            </div>
+
+                            <div class="form-group">
+                        <label class="required">
+                            Video Url
+                        </label>
+                        @Html.TextBoxFor(m => m.url_hk_en, new { @class = "create_inputbox form-control" })
+                    </div>
+
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-lg-4">
+                                        <label for="exampleInputFile" class="required">
+                                            Thumbnail  <font color="blue">Suggest size : 600 x 400</font>
+                                        </label>
+                                        <br />
+                                        <a href="@Model.thumbnail_hk_en_src" target="_blank">Current Image</a>
+                                        <input type="file" id="thumbnail_hk_en" name="thumbnail_hk_en" />
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+                            <div class="form-group">
+                                <label class="required">
+                                    Html
+                                </label>
+                                @Html.TextAreaFor(m => m.html_hk_en, new { @class = "create_inputbox form-control", rows = 10, columns = 40 })
+                            </div>
+
+
+
+                            <div class="form-group">
+                                <label class="required">
+                                    Description
+                                </label>
+                                @Html.TextAreaFor(m => m.desc_hk_en, new { @class = "create_inputbox form-control", rows = 10, columns = 40 })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="box">
+                    <div class="box-body">
+
+
+                        <div class="form-group">
+                            <label class="required">Publish Type</label>
+                            <select id="type" name="type" class="create_inputbox form-control">
+                                <option value="1" @(Model.type == "1" ? "selected" : "")>Public</option>
+                                @*<option value="2">Private</option>*@
+                                <option value="3" @(Model.type == "3" ? "selected" : "")>Member</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Status</label>
+                            <select id="status" name="status" class="create_inputbox form-control">
+                                <option value="1" @(Model.status == "1" ? "selected" : "")>Yes</option>
+                                <option value="0" @(Model.status == "0" ? "selected" : "")>No</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Theme</label>
+                            <br />
+                            @for (int i = 0; i < Model.video_theme_items.Count; i++)
+                            {
+                                bool isChecked = false;
+                                if (Model.selected_video_theme != null)
+                                {
+                                    isChecked = Model.selected_video_theme.Contains(Model.video_theme_items[i].Value);
+                                }
+                                <label><input type="checkbox" name="selected_video_theme" value="@Model.video_theme_items[i].Value" style="display: inline-block; vertical-align: middle;" @if (isChecked) { <text> checked="checked" </text> }>@Model.video_theme_items[i].Text</label>
+                                @Html.Raw("&nbsp;")
+                            }
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Product</label>
+                            <br />
+                            @for (int i = 0; i < Model.video_product_items.Count; i++)
+                            {
+                                bool isChecked = false;
+                                if (Model.selected_video_product != null)
+                                {
+                                    isChecked = Model.selected_video_product.Contains(Model.video_product_items[i].Value);
+                                }
+                                <label><input type="checkbox" name="selected_video_product" value="@Model.video_product_items[i].Value" style="display: inline-block; vertical-align: middle;" @if (isChecked) { <text> checked=" checked" </text> }>@Model.video_product_items[i].Text</label>
+                                @Html.Raw("&nbsp;")
+                            }
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">
+                                Hashtag
+                            </label>
+                            @Html.TextBoxFor(m => m.hashtag, new { @class = "create_inputbox form-control" })
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="box-body" style="margin-left:22px;">
+                    <button type="submit" class="btn btn-primary update_btn">Update</button>
+                    <button type="button" class="btn btn-primary" onclick="location.href = '@Url.Action("Index", "VideoLanding",new { isBack = 1 })'">Back</button>
+                </div>
+            </div>
+            <!-- /.box-body -->
+        </div>
+
+        <!-- /.col -->
+        <!-- /.row -->
+    </section>
+}
+<!-- /.content -->
+
+
+@section Scripts {
+    @Scripts.Render("~/AdminLTE/plugins/datatables/js")
+    @Scripts.Render("~/AdminLTE/plugins/datetimepicker/js")
+    @Scripts.Render("~/Scripts/Tables/Data")
+}
+<script type="text/javascript">
+    $("#close_datetime").datetimepicker({ format: 'Y-m-d H:i:s', timepicker: true });
+</script>

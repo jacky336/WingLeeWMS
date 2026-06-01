@@ -1,0 +1,516 @@
+﻿@model WebApplication.Models.MemberDetailViewModel
+
+
+@Styles.Render("~/AdminLTE/plugins/datatables/css")
+@Styles.Render("~/AdminLTE/plugins/datepicker/css")
+@Styles.Render("~/AdminLTE/plugins/icheck/css")
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        Client Record
+    </h1>
+    <ol class="breadcrumb">
+        <li>Client Record</li>
+    </ol>
+</section>
+<!-- Main content -->
+@using (Html.BeginForm("SESPromotionCustomerDetail", "SESPromotionCustomer", FormMethod.Post, new
+{
+    enctype = "multipart/form-data",
+    id = "myForm"
+}))
+{
+    <section class="content">
+        @if (ViewBag.Error == false)
+        {
+            <div class="alert alert-success alert-dismissible">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="icon fa fa-check"></i> Success!</h4>
+                @Html.Raw(ViewBag.Message)
+            </div>
+        }
+        else if (ViewBag.Error == true)
+        {
+            <div class="alert alert-danger alert-dismissible">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="icon fa fa-ban"></i> Fail!</h4>
+                @Html.Raw(ViewBag.Message)
+            </div>
+        }
+
+
+
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="box">
+                    <div class="box-body">
+                        <div class="form-group">
+                            <label class="required">Sua ID</label>
+                            @Html.TextBoxFor(m => m.sua_id, new { @class = "create_inputbox form-control", @readonly = "readonly" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">First Name</label>
+                            @Html.TextBoxFor(m => m.first_name, new { @class = "create_inputbox form-control", @readonly = "readonly" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Last Name</label>
+                            @Html.TextBoxFor(m => m.last_name, new { @class = "create_inputbox form-control", @readonly = "readonly" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Email</label>
+                            @Html.TextBoxFor(m => m.email, new { @class = "create_inputbox form-control", @readonly = "readonly" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Phone</label>
+                            @Html.TextBoxFor(m => m.phoneNumber, new { @class = "create_inputbox form-control", @readonly = "readonly" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Date of Birth</label>
+                            @Html.TextBoxFor(m => m.date_of_birth, new { @class = "create_inputbox form-control", @readonly = "readonly" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Opt In</label>
+                            @Html.TextBoxFor(m => m.newsLetter, new { @class = "create_inputbox form-control", @readonly = "readonly" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Language</label>
+                            @Html.TextBoxFor(m => m.default_language, new { @class = "create_inputbox form-control", @readonly = "readonly" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Point Balance</label>
+                            @Html.TextBoxFor(m => m.point_balance, new { @class = "create_inputbox form-control", @readonly = "readonly" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Member Type</label>
+                            @if (Model.member_type == 1)
+                            {
+                                <input class="create_inputbox form-control" value="Unlink Member" readonly="readonly" />
+                            }
+                            else if (Model.member_type == 2)
+                            {
+                                <input class="create_inputbox form-control" value="Linked Member" readonly="readonly" />
+                            }
+                            else if (Model.member_type == 3)
+                            {
+                                <input class="create_inputbox form-control" value="SA Member" readonly="readonly" />
+                            }
+                        </div>
+
+
+                        <div class="form-group">
+                            <label class="required">Created Date</label>
+                            <input class="create_inputbox form-control" value="@Model.record_datetime.Value.ToString("yyyy-MM-dd HH:mm:ss")" readonly="readonly" />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Link Up Date</label>
+                            @if (Model.sa_link_datetime.HasValue)
+                            {
+                                <input class="create_inputbox form-control" value="@Model.sa_link_datetime.Value.ToString("yyyy-MM-dd HH:mm:ss")" readonly="readonly" />
+                            }
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Campaign Code</label>
+                            @Html.TextBoxFor(m => m.campaign_code, new { @class = "create_inputbox form-control", @readonly = "readonly" })
+                        </div>
+
+
+                        <label>Client Activities</label>
+                        <div class="box">
+                            <div class="nav-tabs-custom">
+                                <ul class="nav nav-tabs">
+                                    <li class="active"><a href="#tab_1" data-toggle="tab">Product Registration</a></li>
+                                    <li><a href="#tab_2" data-toggle="tab">Redeem Records</a></li>
+                                    <li><a href="#tab_3" data-toggle="tab">Workshop Enrollment</a></li>
+                                    <li><a href="#tab_4" data-toggle="tab">Point History</a></li>
+                                    <li><a href="#tab_5" data-toggle="tab">Point Cycle</a></li>
+                                </ul>
+                                <div class="tab-content">
+
+                                    <div class="tab-pane active" id="tab_1">
+                                        <table id="datatable1" class="table table-bordered table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th>ID</th>
+                                                    <th>Model Name</th>
+                                                    <th>S/N</th>
+                                                    <th>Purchase Date</th>
+                                                    <th>Purchase Price</th>
+                                                    <th>Point Gain</th>
+                                                    <th>Record Date</th>
+                                                    <th>Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @{
+                                                    if (Model.lst_product_registation != null)
+                                                    {
+                                                        if (Model.lst_product_registation.Count > 0)
+                                                        {
+                                                            foreach (var _product in Model.lst_product_registation)
+                                                            {
+                                                                <tr>
+                                                                    <td><a href="@Url.Action("ApproveProductDetail", "ProductRegistration", new { id = _product.id })" target="_blank">@_product.id</a></td>
+                                                                    <td>@_product.model_name</td>
+                                                                    <td>@_product.serial_number</td>
+                                                                    <td>@_product.purchase_date</td>
+                                                                    <td>@_product.purchase_price</td>
+                                                                    <td>@_product.point_gain</td>
+                                                                    <td>@_product.record_datetime</td>
+                                                                    <td>
+                                                                        @if (_product.status == 0)
+                                                                        {
+                                                                            <b style="color:green">Pending</b>
+                                                                        }
+                                                                        else if (_product.status == 1)
+                                                                        {
+                                                                            <b style="color:blue">Accpeted</b>
+                                                                        }
+                                                                        else if (_product.status == -1)
+                                                                        {
+                                                                            <b style="color:red">Rejected</b>
+                                                                        }
+                                                                    </td>
+                                                                </tr>
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                    <div class="tab-pane" id="tab_2">
+                                        <table id="datatable2" class="table table-bordered table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th>ID</th>
+                                                    <th>Redeem Name</th>
+                                                    <th>Quantity</th>
+                                                    <th>Point Used</th>
+                                                    <th>Record Date</th>
+                                                    <th>Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @{
+                                                    if (Model.lst_redeem_record != null)
+                                                    {
+                                                        if (Model.lst_redeem_record.Count > 0)
+                                                        {
+                                                            foreach (var _redeem in Model.lst_redeem_record)
+                                                            {
+                                                                <tr>
+                                                                    <td><a href="@Url.Action("RedeemRecordDetail", "RedeemRecord", new { id = _redeem.id })" target="_blank">@_redeem.id</a></td>
+                                                                    <td>@_redeem.title_tc</td>
+                                                                    <td>@_redeem.quantity</td>
+                                                                    <td>@_redeem.point_used</td>
+                                                                    <td>@_redeem.record_datetime</td>
+                                                                    <td>
+                                                                        @if (_redeem.status == 2)
+                                                                        {
+
+                                                                            <b style="color:blue">Accpeted</b>
+                                                                        }
+                                                                        else
+                                                                        {
+                                                                            <b style="color:red">Rejected</b>
+                                                                        }
+                                                                    </td>
+                                                                </tr>
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                    <div class="tab-pane" id="tab_3">
+                                        <table id="datatable2" class="table table-bordered table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th>ID</th>
+                                                    <th>Course Title</th>
+                                                    <th>Date</th>
+                                                    <th>Timeslot</th>
+                                                    <th>Location</th>
+                                                    <th>Enrollment Date</th>
+                                                    <th>Attend Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @{
+                                                    if (Model.lst_enrollment != null)
+                                                    {
+                                                        if (Model.lst_enrollment.Count > 0)
+                                                        {
+                                                            foreach (var _workshop in Model.lst_enrollment)
+                                                            {
+                                                                <tr>
+                                                                    <td>@_workshop.id</td>
+                                                                    <td>@_workshop.title_tc</td>
+                                                                    <td>@_workshop.date</td>
+                                                                    <td>@_workshop.timeslot</td>
+                                                                    <td>@_workshop.location_tc</td>
+                                                                    <td>@_workshop.enroll_timestamp</td>
+                                                                    <td>
+                                                                        @if (_workshop.attend_status == 1)
+                                                                        {
+
+                                                                            <b style="color:blue">Attended</b>
+                                                                        }
+                                                                        else if (_workshop.attend_status == -1)
+                                                                        {
+                                                                            <b style="color:red">Cancelled</b>
+                                                                        }
+                                                                        else if (_workshop.attend_status == 10)
+                                                                        {
+                                                                            <b style="color:gray">Waitling List</b>
+                                                                        }
+                                                                        else if (_workshop.attend_status == 2)
+                                                                        {
+                                                                            <b style="color:orange">Walk In</b>
+                                                                        }
+                                                                        else if (_workshop.attend_status == 0)
+                                                                        {
+                                                                            <b style="color:green">Enrolled</b>
+                                                                        }
+                                                                    </td>
+                                                                </tr>
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+
+
+                                    <div class="tab-pane" id="tab_4">
+                                        <table id="datatable3" class="table table-bordered table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th>ID</th>
+                                                    <th>Point Gain/Deduct</th>
+                                                    <th>Description</th>
+                                                    <th>Type</th>
+                                                    <th>Record Date</th>
+                                                    <th>Point Cycle ID</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @{
+                                                    if (Model.lst_point_history != null)
+                                                    {
+                                                        if (Model.lst_point_history.Count > 0)
+                                                        {
+                                                            foreach (var _point_history in Model.lst_point_history)
+                                                            {
+                                                                <tr>
+                                                                    <td>@_point_history.id</td>
+                                                                    <td>@_point_history.point</td>
+                                                                    <td>@_point_history.description</td>
+                                                                    <td>@_point_history.related_table</td>
+                                                                    <td>@_point_history.record_datetime</td>
+                                                                    <td>@_point_history.point_cycle_id</td>
+                                                                </tr>
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                    <div class="tab-pane" id="tab_5">
+                                        <table id="datatable4" class="table table-bordered table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th>ID</th>
+                                                    <th>Start Date</th>
+                                                    <th>End Date</th>
+                                                    <th>Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @{
+                                                    if (Model.lst_point_cycle != null)
+                                                    {
+                                                        if (Model.lst_point_cycle.Count > 0)
+                                                        {
+                                                            foreach (var _point_cycle in Model.lst_point_cycle)
+                                                            {
+                                                                <tr>
+                                                                    <td>@_point_cycle.id</td>
+                                                                    <td>@_point_cycle.start_date.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                                                                    <td>@_point_cycle.end_date.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                                                                    <td>
+                                                                        @if (_point_cycle.status == 1)
+                                                                        {
+                                                                            <b style="color:blue">On going</b>
+                                                                        }
+                                                                        else if (_point_cycle.status == -1)
+                                                                        {
+                                                                            <b style="color:blue">Expire</b>
+                                                                        }
+                                                                    </td>
+                                                                </tr>
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="box-body" style="margin-left:22px;">
+                                @if (Model.member_type == 2)
+                                {
+                                    <button type="button" class="btn btn-primary delete_btn" onclick="DelinkAccount('@Model.sua_id')">Delink</button>
+                                }
+                                <button type="button" class="btn btn-primary read_btn" onclick="ExportClientActivities()">Export Data</button>
+                                <button type="button" class="btn btn-primary read_btn" onclick="location.href = '@Url.Action("Index", "ClientAccount",new { isBack = 1 })'">Back</button>
+                            </div>
+                        </div>
+                        <!-- /.box-body -->
+                    </div>
+                </div>
+
+                <!-- /.col -->
+            </div>
+            <!-- /.row -->
+        </div>
+
+    </section>
+}
+
+<script>
+
+    var alias = '@(System.Configuration.ConfigurationManager.AppSettings["alias"].ToString())'
+
+    $(document).ready(function () {
+        $('#datatable1').DataTable({
+            'paging': true,
+            'lengthChange': false,
+            'searching': false,
+            'ordering': false,
+            'info': true,
+            'autoWidth': false,
+            "stateSave": true,
+            "stateDuration": 60 * 10,
+        })
+
+        $('#datatable2').DataTable({
+            'paging': true,
+            'lengthChange': false,
+            'searching': false,
+            'ordering': false,
+            'info': true,
+            'autoWidth': false,
+            "stateSave": true,
+            "stateDuration": 60 * 10,
+        })
+
+        $('#datatable3').DataTable({
+            'paging': true,
+            'lengthChange': false,
+            'searching': false,
+            'ordering': false,
+            'info': true,
+            'autoWidth': false,
+            "stateSave": true,
+            "stateDuration": 60 * 10,
+        })
+
+        $('#datatable4').DataTable({
+            'paging': true,
+            'lengthChange': false,
+            'searching': false,
+            'ordering': false,
+            'info': true,
+            'autoWidth': false,
+            "stateSave": true,
+            "stateDuration": 60 * 10,
+        })
+
+        $('#datatable5').DataTable({
+            'paging': true,
+            'lengthChange': false,
+            'searching': false,
+            'ordering': false,
+            'info': true,
+            'autoWidth': false,
+            "stateSave": true,
+            "stateDuration": 60 * 10,
+        })
+    })
+
+
+    function DelinkAccount(Id) {
+        if (confirm("Are you sure want to delink this account ?")) {
+            $.ajax({
+                type: "POST",
+                url: alias + "/ClientAccount/DelinkAccount",
+                data: JSON.stringify({ SuaId: Id }),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    alert("account delinked")
+                    location.reload();
+                },
+                failure: function (response) {
+                    //alert(response.responseText);
+                },
+                error: function (response) {
+                    //alert(response.responseText);
+                }
+            });
+        }
+    }
+
+
+
+
+
+    function ExportClientActivities() {
+
+        var url = alias + "/ClientAccount/ExportToExcel?sua_id=" + $("#sua_id").val();
+         DownloadExcelWithFetch(url, "client_activities_" + @DateTime.Now.ToString("yyyyMMddHHmmss") + ".xlsx");
+    }
+
+</script>
+<!-- /.content -->
+@section Scripts {
+    @Scripts.Render("~/AdminLTE/plugins/datatables/js")
+    @Scripts.Render("~/AdminLTE/plugins/datetimepicker/js")
+    @Scripts.Render("~/Scripts/Tables/Data")
+    @Scripts.Render("~/AdminLTE/plugins/select2/js")
+    @Scripts.Render("~/AdminLTE/plugins/input-mask/js")
+    @Scripts.Render("~/AdminLTE/plugins/momentjs/js")
+    @Scripts.Render("~/AdminLTE/plugins/daterangepicker/js")
+    @Scripts.Render("~/AdminLTE/plugins/colorpicker/js")
+    @Scripts.Render("~/AdminLTE/plugins/timepicker/js")
+    @Scripts.Render("~/AdminLTE/plugins/icheck/js")
+    @Scripts.Render("~/Scripts/Forms/Advanced")
+}

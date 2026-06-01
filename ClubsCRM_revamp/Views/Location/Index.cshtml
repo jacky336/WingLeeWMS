@@ -1,0 +1,207 @@
+﻿@model WebApplication.Models.LocationViewModel
+
+@Styles.Render("~/AdminLTE/plugins/datatables/css")
+
+@{
+    ViewBag.Title = "Location List";
+}
+
+
+<!-- Main content -->
+<section class="content-header">
+    <h1>
+        Location
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="@Url.Action("Index", "Location",new {nav=1 })"><i class="fa fa-folder"></i>Location</a></li>
+    </ol>
+</section>
+<section class="content">
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="box">
+                @using (Html.BeginForm("Index", "Location", FormMethod.Post))
+                {
+                    <div class="box-body">
+                        <div class="col-xs-3">
+                            <label class="control-label">Type</label>
+                            <select id="type" name="type" class="form-control">
+                                <option value="All">All</option>
+                                <option value="gift_redemptioncenter">gift_redemptioncenter</option>
+                                <option value="worskhop_center">worskhop_center</option>
+                            </select>
+                        </div>
+
+                        <div class="col-xs-2">
+                            <label class="control-label">Status</label>
+                            <select id="status" name="status" class="form-control">
+                                <option value="100">All</option>
+                                <option value="1">Enable</option>
+                                <option value="0">Disable</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="box-body" style="margin-left:22px;">
+                            <button type="submit" class="btn btn-info">Search</button>
+                            <button type="button" class="btn btn-primary" onclick="location.href = '@Url.Action("LocationCreate", "Location")'">Create Location</button>
+                            <button type="button" class="btn btn-primary read_btn" onclick="ExportLocation()">Export</button>
+                        </div>
+                    </div>
+                }
+
+
+                <!-- /.box-header -->
+                <div class="box-body">
+                    <table id="datatable1" class="table table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Title (TC)</th>
+                                <th>Address (EN)</th>
+                                <th>Phone</th>
+                                <th>Email</th>
+                                <th>Status</th>
+                                <th>Detail</th>
+                                <th>Delete</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                if (Model.lst_location != null)
+                                {
+                                    if (Model.lst_location.Count > 0)
+                                    {
+                                        foreach (var _location in Model.lst_location)
+                                        {
+                                                        <tr>
+                                                            <td>@_location.type</td>
+                                                            <td>@_location.title_tc</td>
+                                                            <td>@_location.address_tc</td>
+                                                            <td>@_location.phone</td>
+                                                            <td>@_location.email</td>
+                                                            <td>
+                                                                @if (_location.status == 1)
+                                                                {
+                                                                    <b style="color:blue">Enable</b>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <b style="color:red">Disable</b>
+                                                                }
+                                                            </td>
+                                                            <td>
+                                                                <button type="button" class="btn btn-success read_btn" onclick="location.href = '@Url.Action("LocationUpdate", "Location", new { id = _location.id })'">Detail</button>&nbsp;&nbsp;&nbsp;
+
+                                                            </td>
+                                                            <td>
+                                                                <button type="button" class="btn btn-danger delete_btn" onclick="DeleteRecord(@_location.id)">Delete</button>&nbsp;&nbsp;&nbsp;
+                                                            </td>
+                                                        </tr>
+                                        }
+                                    }
+                                }
+
+                            }
+
+                        </tbody>
+                    </table>
+                </div>
+                <!-- /.box-body -->
+            </div>
+        </div>
+        <!-- /.col -->
+    </div>
+    <!-- /.row -->
+</section>
+<!-- /.content -->
+
+<script type="text/javascript">
+     var alias = '@(System.Configuration.ConfigurationManager.AppSettings["alias"].ToString())'
+
+
+    //$("#status").val("@Model.status");
+    //$("#type").val("@Model.type");
+
+    $(document).ready(function () {
+        $('#datatable1').DataTable({
+            'paging': true,
+            'lengthChange': false,
+            'searching': false,
+            'ordering': false,
+            'info': true,
+            'autoWidth': false,
+            "stateSave": true,
+            "stateDuration": 60 * 10,
+        })
+    })
+
+
+    // Add an event listener to the popstate event
+    window.addEventListener('popstate', function (event) {
+        // Refresh your datatable here
+        refreshDataTable();
+    });
+
+    // Function to refresh the datatable
+    function refreshDataTable() {
+        // Code to refresh your datatable goes here
+        // For example:
+        var dataTable = $('#datatable1');
+        dataTable.clear();
+        dataTable.draw();
+    }
+
+    function DeleteRecord(Id) {
+        if (confirm("Are you sure want to delete this record ?")) {
+            $.ajax({
+                type: "POST",
+                url: "/Location/DeleteLocation",
+                data: JSON.stringify({ id: Id }),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    alert("record deleted")
+                    location.reload();
+                    //alert("123");
+                },
+                failure: function (response) {
+                    //alert(response.responseText);
+                },
+                error: function (response) {
+                    //alert(response.responseText);
+                }
+            });
+        }
+    }
+
+    function ExportLocation() {
+
+        var url = alias + "/Location/ExportToExcel"
+         DownloadExcelWithFetch(url, "location_" + @DateTime.Now.ToString("yyyyMMddHHmmss") + ".xlsx");
+    }
+
+    function changeDisplayOrder(swapId, OriginId) {
+        $.ajax({
+            type: "POST",
+            url: alias + "/CRMWorkshop/CRMWorkShopUpdateDisplayOrder",
+            data: JSON.stringify({ swap_id: swapId, org_id: OriginId }),
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                location.reload();
+            },
+            failure: function (response) {
+            },
+            error: function (response) {
+            }
+        });
+        }
+
+</script>
+
+@section Scripts {
+    @Scripts.Render("~/AdminLTE/plugins/datatables/js")
+    @Scripts.Render("~/Scripts/Tables/Data")
+}

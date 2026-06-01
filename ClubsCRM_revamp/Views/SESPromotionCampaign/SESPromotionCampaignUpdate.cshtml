@@ -1,0 +1,756 @@
+﻿@model WebApplication.Models.SESPromotionCampaignUpdateModel
+
+
+@Styles.Render("~/AdminLTE/plugins/datatables/css")
+@Styles.Render("~/AdminLTE/plugins/datepicker/css")
+@Styles.Render("~/AdminLTE/plugins/icheck/css")
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        Update Promotion Campaign
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="@Url.Action("Index", "SESPromotionUser",new {nav=1 })"><i class="fa fa-folder"></i>SES Promotion Campaign</a></li>
+        <li>Update Promotion Campaign</li>
+    </ol>
+</section>
+<!-- Main content -->
+@using (Html.BeginForm("SESPromotionCampaignUpdate", "SESPromotionCampaign", FormMethod.Post, new
+{
+    enctype = "multipart/form-data",
+    id = "myForm"
+}))
+{
+    <section class="content">
+        @if (ViewBag.Error == false)
+        {
+            <div class="alert alert-success alert-dismissible">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="icon fa fa-check"></i> Success!</h4>
+                @Html.Raw(ViewBag.Message)
+            </div>
+        }
+        else if (ViewBag.Error == true)
+        {
+            <div class="alert alert-danger alert-dismissible">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="icon fa fa-ban"></i> Fail!</h4>
+                @Html.Raw(ViewBag.Message)
+            </div>
+        }
+
+
+
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="box">
+                    <div class="box-body">
+                        <input type="hidden" id="id" name="id" value="@Model.id" />
+                        <div class="form-group">
+                            <label class="required">Campaign Name</label>
+                            @Html.TextBoxFor(m => m.campaignName, new { @class = "create_inputbox form-control" })
+                            @Html.ValidationMessageFor(model => model.campaignName, "", new { @class = "text-danger" })
+                        </div>
+
+
+                        <div class="form-group">
+                            <label class="required">Start Date</label>
+                            @Html.TextBoxFor(m => m.startDate, new { @class = "create_inputbox form-control datepicker", @Value = Model.startDate.ToString("yyyy-MM-dd"), })
+                            @Html.ValidationMessageFor(model => model.startDate, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">End Date</label>
+                            @Html.TextBoxFor(m => m.endDate, new { @class = "create_inputbox form-control datepicker", @Value = Model.endDate.ToString("yyyy-MM-dd") })
+                            @Html.ValidationMessageFor(model => model.endDate, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Is Pre Order</label>
+                            @Html.CheckBoxFor(m => m.is_preorder_code, new { @class = "checkbox" })
+                            @*<input type="checkbox" id="is_preorder_code" name="is_preorder_code" class="checkbox" />*@
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Required Field</label>
+                            <br />
+                            <div class="radio_list">
+                                <label class="required" style="width:100px">Promo Code</label>
+                                @Html.CheckBoxFor(m => m.promo_code_isManda, new { @class = "checkbox" })
+                            </div>
+                            <br />
+                            <div class="radio_list">
+                                <label class="required" style="width:100px">Purchase Date</label>
+                                @Html.CheckBoxFor(m => m.purchasre_date_isManda, new { @class = "checkbox" })
+                            </div>
+                            <br />
+                            <div class="radio_list">
+                                <label class="required" style="width:100px">Invoice No</label>
+                                @Html.CheckBoxFor(m => m.invoice_no_isManda, new { @class = "checkbox" })
+                            </div>
+                            <br />
+                            <div class="radio_list">
+                                <label class="required" style="width:100px">Price</label>
+                                @Html.CheckBoxFor(m => m.price_isManda, new { @class = "checkbox" })
+                            </div>
+                            <br />
+                            <div class="radio_list">
+                                <label class="required" style="width:100px">Name</label>
+                                @Html.CheckBoxFor(m => m.pii_isManda, new { @class = "checkbox" })
+                            </div>
+                            <br />
+                            <div class="radio_list">
+                                <label class="required" style="width:100px">Email</label>
+                                @Html.CheckBoxFor(m => m.email_isManda, new { @class = "checkbox" })
+                            </div>
+                            <br />
+                            <div class="radio_list">
+                                <label class="required" style="width:100px">Phone</label>
+                                @Html.CheckBoxFor(m => m.phone_isManda, new { @class = "checkbox" })
+                            </div>
+                            <br />
+                            <div class="radio_list">
+                                <label class="required" style="width:100px">Pre Order Inv. No</label>
+                                @Html.CheckBoxFor(m => m.preorder_no_isManda, new { @class = "checkbox" })
+                            </div>
+                            @*<input type="checkbox" id="is_preorder_code" name="is_preorder_code" class="checkbox" />*@
+                        </div>
+
+
+                        <div class="form-group">
+                            <label class="required">All Product </label>
+                            @Html.CheckBoxFor(m => m.is_allproducts, new { @class = "checkbox" })
+                            @*<input type="checkbox" id="is_preorder_code" name="is_preorder_code" class="checkbox" />*@
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Status</label>
+                            <select class="create_inputbox form-control" id="status" name="status">
+                                <option value="1">Enable</option>
+                                <option value="0">Disable</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <input type="hidden" id="product_type" name="product_type" />
+                        </div>
+
+                        <div>
+                            <label>Model List</label>
+                            <br />
+                            <div class="form-group" style=" border: 1px solid #000;padding: 10px">
+                                @{
+                                    foreach (var _product_type in Model.lst_device_model)
+                                    {
+                                        <div>
+                                            <label class="collapsible">@_product_type.product_type</label>
+                                            <div class="model_content" id="type_@_product_type.id" name="type_@_product_type.id">
+                                                <div class="btn btn-primary bg-aqua" onclick="CheckAllType('type_@_product_type.id','select_btn_@_product_type.id')" id="select_btn_@_product_type.id" name="select_btn_@_product_type.id">Select All</div>
+                                                <br /><br />
+                                                @foreach (var _product_model in _product_type.lst_product_model)
+                                                {
+                                                    bool isSelected = false;
+
+                                                    foreach (var _selected in Model.selected_device_model)
+                                                    {
+
+                                                        if (Convert.ToInt32(_selected.model_code) == _product_model.id)
+                                                        {
+                                                            isSelected = true;
+                                                            break;
+                                                        }
+                                                    }
+
+                                                    if (isSelected)
+                                                    {
+                                                        <div style="display:flex">
+                                                            <div style="padding-right:5px;"><b>@_product_model.model_name (@_product_model.model_code)</b></div>
+                                                            <div style="padding-right:20px;">
+                                                                <input name="product_@_product_model.id" id="product_@_product_model.id" type="checkbox" class="flat-red product_class" value="@_product_model.id" checked>
+                                                            </div>
+                                                        </div>
+                                                        <br />
+                                                        <script> document.getElementById("type_@_product_type.product_type").style.display = "block" </script>
+                                                    }
+                                                    else
+                                                    {
+                                                        <div style="display:flex">
+                                                            <div style="padding-right:5px;"><b>@_product_model.model_name (@_product_model.model_code)</b></div>
+                                                            <div style="padding-right:20px;">
+                                                                <input name="product_@_product_model.id" id="product_@_product_model.id" type="checkbox" class="flat-red product_class" value="@_product_model.id">
+                                                            </div>
+                                                        </div>
+                                                        <br />
+                                                    }
+
+
+                                                }
+                                            </div>
+
+                                        </div>
+                                        <hr style="border: none; height: 1px; /* Set the hr color */ color: #808080; /* old IE */ background-color: #808080; /* Modern Browsers */ " />
+                                    }
+                                }
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="box-body" style="margin-left:22px;">
+                                <button type="submit" class="btn btn-primary create_btn" onclick="submitForm()">Update</button>
+                                <button type="button" class="btn btn-primary" onclick="location.href = '@Url.Action("Index", "SESPromotionCampaign",new { isBack = 1 })'">Back</button>
+                            </div>
+                        </div>
+                        <!-- /.box-body -->
+                    </div>
+                </div>
+                <!-- /.col -->
+            </div>
+            <!-- /.row -->
+        </div>
+
+    </section>
+}
+
+<!-- /.box-header -->
+<div class="box">
+    <div style="font-size:18px;font-weight:bold;margin: 10px;">Gift List</div>
+    <div id="popupForm" class="form-popup hidden">
+        <div>
+            <form class="form-container">
+                <div id="div_error_msg" class="alert alert-danger alert-dismissible hidden">
+                    @*<button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>*@
+                    <h4><i class="icon fa fa-ban"></i> Fail!</h4>
+                    <span id="error_msg"></span>
+                </div>
+
+                <input type="hidden" id="gift_id" name="gift_id" value="" />
+
+                <label>Gift Name</label>
+                <input type="text" id="gift_name" name="gift_name" class="form-control">
+
+                <label>Image</label>
+                <input type="file" id="gift_img" name="gift_img">
+                <a href="" target="_blank" style="display:none" id="gift_img_src" name="gift_img_src">Current Image</a>
+
+                <label>Start Date</label>
+                <input type="text" id="gift_start_date" name="gift_start_date" class="form-control datepicker" data-inputmask="'alias': 'yyyy-mm-dd'" data-mask>
+
+                <label>End Date</label>
+                <input type="text" id="gift_end_date" name="gift_end_date" class="form-control datepicker" data-inputmask="'alias': 'yyyy-mm-dd'" data-mask>
+
+                <label>CE Product</label>
+                <select class="form-control" id="is_ce_product" name="is_ce_product">
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                </select>
+
+                <label>Quota</label>
+                <input type="number" id="gift_quota" name="gift_quota" class="form-control" />
+
+                <label id="lbl_status" for="email" style="display:none">Status</label>
+                <select class="form-control" id="gift_status" name="gift_status" style="display:none">
+                    <option value="1">Enable</option>
+                    <option value="0">Disable</option>
+                </select>
+                <br />
+                <div class="btn-container">
+                    <button id="btn_gift_form_submit" type="button" class="btn create_btn">Create</button>
+                    <button id="btn_close_gift_form" type="button" class="btn cancel">Close</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="box-body">
+        <button type="button" class="btn btn-primary create_btn" id="btn_open_gift_form">Create Gift</button>
+        <div class="box-body">
+            <table id="datatable1" class="table table-bordered table-hover">
+                <thead>
+                    <tr>
+                        <th width="20%">Gift Name</th>
+                        <th width="15%">Start Date</th>
+                        <th width="15%">End Date</th>
+                        <th width="15%">Image</th>
+                        <th width="15%">Status</th>
+                        <th width="15%">Update</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        if (Model.lst_offer_gift != null)
+                        {
+                            if (Model.lst_offer_gift.Count > 0)
+                            {
+                                foreach (var gift in Model.lst_offer_gift)
+                                {
+                                    <tr>
+                                        <td>@gift.giftName</td>
+                                        <td>@gift.startDate.ToString("yyyy-MM-dd")</td>
+                                        <td>@gift.endDate.ToString("yyyy-MM-dd")</td>
+                                        @if (!String.IsNullOrEmpty(gift.img))
+                                        {
+                                            <td><a href="@gift.img" target="_blank"><img src="@gift.img" width="35%" height="35%" /></a></td>
+                                        }
+                                        else
+                                        {
+                                            <td></td>
+                                        }
+
+
+                                        @if (gift.status == 1)
+                                        {
+                                            <td><b style="color:blue">Enable</b></td>
+                                        }
+                                        else
+                                        {
+                                            <td><b style="color:red">Disable</b></td>
+                                        }
+                                        <td>
+                                            <button type="button" class="btn btn-success update_btn" onclick="UpdateGift(@gift.id)">Update</button>&nbsp;&nbsp;&nbsp;
+
+                                        </td>
+                                        <td>
+                                            <button type="button" class="btn btn-danger delete_btn" onclick="DeleteRecord(@gift.id)">Delete</button>&nbsp;&nbsp;&nbsp;
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+<!-- /.box-header -->
+@*<div class="box">
+        <div style="font-size:18px;font-weight:bold;margin: 10px;">Device Model</div>
+        <div class="box-body">
+            <div class="box-body">
+                <table id="datatable1" class="table table-bordered table-hover">
+                    <thead>
+                        <tr>
+                            <th width="20%">Model Code</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            if (Model.lst_device_model != null)
+                            {
+                                if (Model.lst_device_model.Count > 0)
+                                {
+                                    foreach (var _device in Model.lst_device_model)
+                                    {
+                                        <tr>
+                                            <td>@_device.model_code</td>
+                                        </tr>
+                                    }
+                                }
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>*@
+<!-- /.content -->
+<style>
+    .radio_list {
+        display: inline-flex;
+        align-items: flex-end;
+    }
+
+    .form-popup {
+        position: fixed;
+        z-index: 1;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    .form-container {
+        max-width: 600px;
+        margin: 10% auto;
+        padding: 20px;
+        background-color: #ffffff;
+        border-radius: 10px;
+    }
+
+        .form-container h2 {
+            text-align: center;
+        }
+
+        .form-container label,
+        .form-container input,
+        .form-container button {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+        }
+
+        .form-container .btn {
+            background-color: #4CAF50;
+            color: #ffffff;
+            cursor: pointer;
+            margin: 5px 20px;
+        }
+
+    .btn-container {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-around;
+    }
+
+    .form-container .cancel {
+        background-color: #ff0000;
+    }
+
+
+    .collapsible {
+        background-color: #777;
+        color: white;
+        cursor: pointer;
+        padding: 18px;
+        width: 100%;
+        border: none;
+        text-align: left;
+        outline: none;
+        font-size: 15px;
+    }
+
+        .active, .collapsible:hover {
+            background-color: #555;
+        }
+
+    .model_content {
+        padding: 10px 18px;
+        display: none;
+        overflow: hidden;
+        background-color: #f1f1f1;
+    }
+</style>
+<script>
+
+    var alias = '@(System.Configuration.ConfigurationManager.AppSettings["alias"].ToString())'
+    $("#status").val(@Model.status);
+
+
+    var coll = document.getElementsByClassName("collapsible");
+    var i;
+
+    for (i = 0; i < coll.length; i++) {
+        coll[i].addEventListener("click", function () {
+            this.classList.toggle("active");
+            var content = this.nextElementSibling;
+            if (content.style.display === "block") {
+                content.style.display = "none";
+            } else {
+                content.style.display = "block";
+            }
+        });
+    }
+
+    $("#is_preorder_code").click(function () {
+        if ($('#is_preorder_code').prop('checked')) {
+            $("#promo_code_isManda").prop('checked', true);
+        }
+
+
+        if ($('#is_preorder_code').prop('checked') == false && $('#is_allproducts').prop('checked') == false) {
+            $("#preorder_no_isManda").prop('checked', false);
+        }
+    });
+
+
+    $("#promo_code_isManda").click(function () {
+        if (!$('#promo_code_isManda').prop('checked')) {
+            $("#is_preorder_code").prop('checked', false);
+        }
+    });
+
+
+    $("#preorder_no_isManda").click(function () {
+        if ($('#is_preorder_code').prop('checked') == false && $('#is_allproducts').prop('checked') == false) {
+            $("#preorder_no_isManda").prop('checked', false);
+        }
+    });
+
+
+    $("#is_allproducts").click(function () {
+        if ($('#is_allproducts').prop('checked')) {
+            $('input.product_class').prop('checked', false);
+            $('.btn_select_allproduct').removeClass('bg-orange');
+            $('.btn_select_allproduct').addClass('bg-aqua');
+            $('.btn_select_allproduct').text("Select All");
+        }
+
+        if ($('#is_preorder_code').prop('checked') == false && $('#is_allproducts').prop('checked') == false) {
+            $("#preorder_no_isManda").prop('checked', false);
+        }
+    });
+
+    $(".product_class").change(function () {
+        if ($(this).val() == 1 || $(this).val() == "1") {
+            $("#is_allproducts").prop('checked', false);
+        }
+    });
+
+
+    $(".btn_select_allproduct").click(function () {
+        if ($(this).hasClass("bg-orange")) {
+            $("#is_allproducts").prop('checked', false);
+        }
+    });
+
+
+    function CheckAllType(id, btn) {
+        $('#' + btn).toggleClass('bg-aqua');
+        $('#' + btn).toggleClass('bg-orange');
+
+        const divElement = document.getElementById(id);
+        const inputElements = divElement.querySelectorAll("input");
+        if ($('#' + btn).hasClass('bg-orange')) {
+            inputElements.forEach(cb => cb.checked = true);
+            $('#' + btn).text("Unselect All");
+        }
+        else {
+            inputElements.forEach(cb => cb.checked = false);
+            $('#' + btn).text("Select All");
+        }
+    }
+
+    function submitForm() {
+        var selectedOption = "";
+        const form = document.getElementById('myForm');
+        const radios = form.querySelectorAll('input.product_class[type="checkbox"]');
+
+        radios.forEach(radio => {
+
+            if (radio.checked) {
+                selectedOption = selectedOption + "," + radio.value;
+                console.log(selectedOption);
+            }
+        });
+
+        $('#product_type').val(selectedOption.slice(1));
+        form.submit();
+    }
+
+    function ClearForm() {
+        $("#gift_name").val("");
+        $("#gift_start_date").val("");
+        $("#gift_end_date").val("");
+        $("#gift_status").val(1);
+        $("#gift_id").val("");
+        $("#gift_img").val("");
+        $("#gift_quota").val("");
+        $("#is_ce_product").val(0);
+        $("#gift_img_src").css("display", "none");
+        $("#lbl_status").css("display", "none");
+        $("#gift_status").css("display", "none");
+    }
+
+
+    $('#btn_open_gift_form').click(function () {
+        org_quota = 0
+        ClearForm()
+        $("#gift_start_date").val("@Model.startDate.ToString("yyyy-MM-dd")");
+        $("#gift_end_date").val("@Model.endDate.ToString("yyyy-MM-dd")");
+        $("#popupForm").removeClass("hidden");
+        var button = document.getElementById('btn_gift_form_submit');
+        button.innerHTML = "Create";
+        button.onclick = RedemptionGiftCreate;
+    });
+
+
+    $('#btn_close_gift_form').click(function () {
+        $("#popupForm").addClass("hidden");
+    });
+
+    function RedemptionGiftCreate() {
+        //var gift_start_date = new Date($("#gift_start_date").val());
+        //var gift_end_date = new Date($("#gift_end_date").val());
+        //var gift_name = $("#gift_name").val();
+        //var gift_status = $("#gift_status").val();
+        //var gift_img = $("#gift_img")[0].files[0];
+        //var campaign_id = $("#id").val();
+
+
+
+        var formData = new FormData();
+        formData.append('campaign_id', $('#id').val());
+        formData.append('gift_name', $('#gift_name').val());
+        formData.append('gift_img', $('#gift_img')[0].files[0]); // Get the file
+        formData.append('gift_start_date', $('#gift_start_date').val());
+        formData.append('gift_end_date', $('#gift_end_date').val());
+        formData.append('gift_status', $('#gift_status').val());
+        formData.append('gift_quota', $('#gift_quota').val());
+        formData.append('is_ce_product', $('#is_ce_product').val());
+
+        $.ajax({
+            type: "POST",
+            url: alias + "/SESPromotionCampaign/RedmeptionGiftCreate",
+            //data: JSON.stringify({ campaign_id: campaign_id, giftName: gift_name, startDate: gift_start_date, endDate: gift_end_date, status: gift_status, gift_img: gift_img}),
+            data: formData,
+            contentType: false,
+            processData: false,
+            success: function (response) {
+                if (response.success == false) {
+                    $("#div_error_msg").removeClass("hidden");
+                    $("#error_msg").html(response.responseText);
+                }
+                else {
+                    alert("record created");
+                    location.reload();
+                }
+            },
+            failure: function (response) {
+                console.log(response)
+            },
+            error: function (response) {
+                console.log(response)
+            }
+        });
+    }
+
+
+    function UpdateGift(id) {
+        ClearForm();
+        var button = document.getElementById('btn_gift_form_submit');
+        button.innerHTML = "Update";
+        button.onclick = UpdateGiftById;
+        $("#id").val(id);
+        $.ajax({
+            type: "GET",
+            url: alias + "/SESPromotionCampaign/GetGiftById",
+            data: { id: id },
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                $("#gift_name").val(response.data.giftName);
+                $("#gift_start_date").val(formartDate(response.data.startDate));
+                $("#gift_end_date").val(formartDate(response.data.endDate));
+                $("#gift_status").val(response.data.status);
+                $("#gift_id").val(response.data.id);
+                $("#is_ce_product").val(response.data.is_ce_product ? 1 : 0);
+                if (response.data.img != "" && response.data.img != null) {
+                    $("#gift_img_src").attr("href", response.data.img);
+                    $("#gift_img_src").css("display", "block");
+                }
+
+                if (response.data.giftQuota < 99999) {
+                    $("#gift_quota").val(response.data.giftQuota);
+                }
+
+                $("#lbl_status").css("display", "");
+                $("#gift_status").css("display", "");
+                $("#popupForm").removeClass("hidden");
+            },
+            failure: function (response) {
+                console.log(response)
+            },
+            error: function (response) {
+                console.log(response)
+            }
+        });
+    }
+
+
+    function formartDate(datetime) {
+        var timestamp = parseInt(datetime.replace("/Date(", "").replace(")/", ""));
+        var date = new Date(timestamp);
+        var year = date.getFullYear();
+        var month = String(date.getMonth() + 1).padStart(2, '0');
+        var day = String(date.getDate()).padStart(2, '0');
+        var formattedDate = year + '-' + month + '-' + day;
+        return formattedDate;
+    }
+
+
+    function UpdateGiftById() {
+        //var gift_start_date = new Date($("#gift_start_date").val());
+        //var gift_end_date = new Date($("#gift_end_date").val());
+        //var gift_name = $("#gift_name").val();
+        //var gift_status = $("#gift_status").val();
+        //var gift_id = $("#gift_id").val();
+
+        var formData = new FormData();
+        formData.append('campaign_id', $('#id').val());
+        formData.append('gift_name', $('#gift_name').val());
+        formData.append('gift_img', $('#gift_img')[0].files[0]); // Get the file
+        formData.append('gift_start_date', $('#gift_start_date').val());
+        formData.append('gift_end_date', $('#gift_end_date').val());
+        formData.append('gift_status', $('#gift_status').val());
+        formData.append('gift_id', $('#gift_id').val());
+        formData.append('gift_quota', $('#gift_quota').val());
+        formData.append('is_ce_product', $('#is_ce_product').val());
+
+
+        $.ajax({
+            type: "POST",
+            url: alias + "/SESPromotionCampaign/UpdateGiftById",
+            //data: JSON.stringify({giftName: gift_name, startDate: gift_start_date, endDate: gift_end_date, status: gift_status, id: gift_id }),
+            //contentType: "application/json; charset=utf-8",
+            //dataType: "json",
+            data: formData,
+            contentType: false,
+            processData: false,
+            success: function (response) {
+                if (response.success == false) {
+                    $("#div_error_msg").removeClass("hidden");
+                    $("#error_msg").html(response.responseText);
+                }
+                else {
+                    alert("record updated !");
+                    location.reload();
+                }
+            },
+            failure: function (response) {
+                console.log(response)
+            },
+            error: function (response) {
+                console.log(response)
+            }
+        });
+    }
+
+
+    function DeleteRecord(Id) {
+        if (confirm("Are you sure want to delete this record ?")) {
+            $.ajax({
+                type: "POST",
+                url: alias + "/SESPromotionCampaign/DeleteGift",
+                data: JSON.stringify({ id: Id }),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    alert("record deleted !");
+                    location.reload();
+                },
+                failure: function (response) {
+                    //alert(response.responseText);
+                },
+                error: function (response) {
+                    //alert(response.responseText);
+                }
+            });
+        }
+    }
+
+</script>
+@section Scripts {
+    @Scripts.Render("~/AdminLTE/plugins/datatables/js")
+    @Scripts.Render("~/AdminLTE/plugins/datetimepicker/js")
+    @Scripts.Render("~/Scripts/Tables/Data")
+    @Scripts.Render("~/AdminLTE/plugins/icheck/js")
+}

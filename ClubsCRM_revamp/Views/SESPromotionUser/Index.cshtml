@@ -1,0 +1,181 @@
+﻿@model WebApplication.Models.SESPromotionUserListViewModel
+
+
+@Styles.Render("~/AdminLTE/plugins/datatables/css")
+
+@{
+    ViewBag.Title = "Work Shop";
+}
+
+
+    <!-- Main content -->
+<section class="content-header">
+    <h1>
+        SES Promotion Staff
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="@Url.Action("Index", "SESPromotionUser",new {nav=1 })"><i class="fa fa-folder"></i>SES Promotion Staff</a></li>
+    </ol>
+</section>
+    <section class="content">
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="box">
+                    @using (Html.BeginForm("Index", "SESPromotionUser", FormMethod.Post))
+                    {
+
+                        <div class="box-body">
+                            <div class="col-xs-3">
+                                <label class="control-label">Staff ID</label>
+                                @Html.TextBoxFor(m => m.staff_id, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.staff_id, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="col-xs-3">
+                                <label class="control-label">Staff Name</label>
+                                @Html.TextBoxFor(m => m.staff_name, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.staff_name, "", new { @class = "text-danger" })
+                            </div>
+
+
+                            @*<div class="col-xs-2">
+                                <label class="control-label">Location</label>
+                                @Html.DropDownListFor(model => model.location_id, new SelectList(Model.lst_location, "id", "title_tc"), new { @class = "form-control" })
+                            </div>*@
+
+                            <div class="col-xs-2">
+                                <label class="control-label">Status</label>
+                                  <select class="form-control" id="status" name="status">
+                                    <option value="100">All</option>
+                                    <option value="1">Enable</option>
+                                    <option value="0">Disable</option>
+                                    </select>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="box-body" style="margin-left:22px;">
+                                <button type="submit" class="btn btn-info read_btn">Search</button>
+                                <button type="button" class="btn btn-primary create_btn" onclick="location.href = '@Url.Action("SESPromotionUserCreate", "SESPromotionUser")'">Create Staff</button>
+                            </div>
+                        </div>
+                    }
+
+                    <!-- /.box-header -->
+                    <div class="box-body">
+                        <table id="datatable1" class="table table-bordered table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Staff ID</th>
+                                    <th>Staff Name</th>
+                                    <th>Status</th>
+                                    <th>Detail</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @{
+                                    if (Model.lst_promotion_account != null)
+                                    {
+                                        if (Model.lst_promotion_account.Count > 0)
+                                        {
+                                            foreach (var promotion_user in Model.lst_promotion_account)
+                                            {
+                                                    <tr>
+                                                        <td>@promotion_user.staff_id</td>
+                                                        <td>@promotion_user.staff_name</td>
+
+                                                        @if (@promotion_user.status == 1)
+                                                        {
+                                                            <td><b style="color:blue">Enable</b></td>
+                                                        }
+                                                        else
+                                                        {
+                                                            <td><b style="color:red">Disable</b></td>
+                                                        }
+                                                        <td>
+                                                            <button type="button" class="btn btn-success read_btn" onclick="location.href = '@Url.Action("SESPromotionUserUpdate", "SESPromotionUser", new { id = promotion_user.id })'">Detail</button>&nbsp;&nbsp;&nbsp;
+
+                                                        </td>
+                                                        <td>
+                                                            <button type="button" class="btn btn-danger delete_btn" onclick="DeleteRecord(@promotion_user.id)">Delete</button>&nbsp;&nbsp;&nbsp;
+                                                        </td>
+                                                    </tr>
+                                            }
+                                        }
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- /.box-body -->
+                </div>
+            </div>
+            <!-- /.col -->
+        </div>
+        <!-- /.row -->
+    </section>
+    <!-- /.content -->
+
+    <script type="text/javascript">
+     var alias = '@(System.Configuration.ConfigurationManager.AppSettings["alias"].ToString())'
+
+    $(document).ready(function () {
+        $('#datatable1').DataTable({
+            'paging': true,
+            'lengthChange': false,
+            'searching': false,
+            'ordering': false,
+            'info': true,
+            'autoWidth': false,
+            "stateSave": true,
+            "stateDuration": 60 * 10,
+        })
+    })
+
+
+    // Add an event listener to the popstate event
+    window.addEventListener('popstate', function (event) {
+        // Refresh your datatable here
+        refreshDataTable();
+    });
+
+    // Function to refresh the datatable
+    function refreshDataTable() {
+        // Code to refresh your datatable goes here
+        // For example:
+        var dataTable = $('#datatable1');
+        dataTable.clear();
+        dataTable.draw();
+    }
+
+
+
+
+        function DeleteRecord(Id) {
+            if (confirm("Are you sure want to delete this record ?")) {
+                $.ajax({
+                    type: "POST",
+                    url: alias + "/SESPromotionUser/DeleteUser",
+                    data: JSON.stringify({ id: Id }),
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "json",
+                    success: function (response) {
+                        alert(response.responseText);
+                        location.reload();
+                    },
+                    failure: function (response) {
+                        alert(response.responseText);
+                    },
+                    error: function (response) {
+                        alert(response.responseText);
+                    }
+                });
+            }
+        }
+
+    </script>
+
+@section Scripts {
+    @Scripts.Render("~/AdminLTE/plugins/datatables/js")
+    @Scripts.Render("~/Scripts/Tables/Data")
+}

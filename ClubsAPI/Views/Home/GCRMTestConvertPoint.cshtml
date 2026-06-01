@@ -1,0 +1,68 @@
+﻿@model ClubsAPI.Models.GCRMConvertRewardsResponse
+
+@{ ViewBag.Title = "Get Balance"; }
+
+<h2>File Upload</h2>
+
+@using (Html.BeginForm("GCRMTestConvertPoint", "Home", FormMethod.Post))
+{
+<div>
+    access_token : <input type="text" name="access_token" id="access_token" />
+    <br />
+    sign : <input type="text" name="sign" id="sign" />
+    <br />
+    gcrm_token : <input type="text" name="gcrm_token" id="gcrm_token" />
+    <br />
+    gcrm_api : <input type="text" name="gcrm_api" id="gcrm_api" />
+    <br />
+    gcrm_pid : <input type="text" name="gcrm_pid" id="gcrm_pid" />
+    <br />
+    gcrm_country_code : <input type="text" name="gcrm_country_code" id="gcrm_country_code" />
+    <br />
+    gcrm_policy_id : <input type="text" name="gcrm_policy_id" id="gcrm_policy_id" />
+    <br />
+    point : <input type="text" name="point" id="point" />
+    <br />
+    redeem_id : <input type="text" name="redeem_id" id="redeem_id" />    <br />
+</div>
+                <input type="submit" value="Get Balance" />}
+
+@if (Model != null)
+{
+<div>
+    Error Code : @Model.errorCode
+</div>
+<div>
+    Error Message : @Model.errorMessage
+</div>
+<div>
+    Transaction Id : @Model.transactionId
+</div>
+<div>
+    Point Balance : @Model.pointBalance
+</div>
+<div>
+    Exchanged Amount : @Model.exchangedAmount
+</div>
+<div>
+    Return Code: @Model.returnCode
+</div>
+<div>
+    Return Message : @Model.returnMsg
+</div>
+<div>
+    Approvval Time : @Model.approvalTime
+</div>
+<div>
+    Approval Id : @Model.approvalId
+</div>
+<div>
+    Approval Amount : @Model.approvalAmount
+</div>
+<div>
+    Approval Info : @Model.approvalInfo
+</div>
+}
+
+
+

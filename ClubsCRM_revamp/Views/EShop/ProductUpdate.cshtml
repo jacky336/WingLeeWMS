@@ -1,0 +1,162 @@
+﻿@model ClubsCRM.Model.Model.Table.ProductMonitorList
+
+@Styles.Render("~/AdminLTE/plugins/datatables/css")
+@Styles.Render("~/AdminLTE/plugins/datetimepicker/css")
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        Update Estore Product
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="@Url.Action("ProductMonitorList", "EShop", new { nav = 1 })"><i class="fa fa-folder"></i>Access Control</a></li>
+        <li>Create Module</li>
+    </ol>
+</section>
+
+<!-- Main content -->
+<script type="text/javascript">
+    var selectedValue = "@Model.ProductType";
+    var modelProductCategory = "@Model.ProductCategory";
+
+
+    function handleChangeSelectedValue(v) {
+        selectedValue = v;
+        console.log("Selected Value:", selectedValue);
+        updateCategoryOptions();
+    }
+
+    function updateCategoryOptions() {
+        var categorySelect = document.getElementById("ProductCategory");
+        categorySelect.innerHTML = ""; // Clear previous options
+
+        var options = [];
+        if (selectedValue === "CE") {
+            options = [
+                { value: "TV", text: "TV" },
+                { value: "HTS (Soundbar)", text: "HTS (Soundbar)" },
+                { value: "Monitor", text: "Monitor" },
+                { value: "Refrigerator", text: "Refrigerator" },
+                { value: "Vacuum cleaner", text: "Vacuum cleaner" },
+                { value: "Washing Machine", text: "Washing Machine" }
+            ];
+        } else if (selectedValue === "MX") {
+            options = [
+                { value: "Smartphone", text: "Smartphone" },
+                { value: "Tablet", text: "Tablet" },
+                { value: "NPC", text: "NPC" },
+                { value: "Accessories", text: "Accessories" }
+            ];
+        } else if (selectedValue === "Premium") {
+            options = [
+                { value: "Premium", text: "Premium" }
+            ];
+        }
+
+        options.forEach(function (option) {
+            var newOption = document.createElement("option");
+            newOption.value = option.value;
+            newOption.text = option.text;
+            if (option.value === modelProductCategory) {
+                newOption.selected = true; // Set this option as selected
+            }
+            categorySelect.add(newOption);
+        });
+    }
+
+    // Call to set default category options on page load
+    document.addEventListener("DOMContentLoaded", function () {
+        updateCategoryOptions();
+    });
+</script>
+
+@using (Html.BeginForm("ProductUpdate", "EShop", FormMethod.Post, new
+{
+    enctype = "multipart/form-data",
+    id = "myForm"
+}))
+{
+<section class="content">
+    @if (ViewBag.Error == false)
+    {
+        <div class="alert alert-success alert-dismissible">
+            <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+            <h4><i class="icon fa fa-check"></i> Success!</h4>
+            @Html.Raw(ViewBag.Message)
+        </div>
+    }
+    else if (ViewBag.Error == true)
+    {
+        <div class="alert alert-danger alert-dismissible">
+            <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+            <h4><i class="icon fa fa-ban"></i> Fail!</h4>
+            @Html.Raw(ViewBag.Message)
+        </div>
+    }
+
+
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="box">
+             
+                <div class="box-body">
+                    <div class="form-group">
+                        <label class="required">Type</label>
+                        <select class="form-control" id="ProductType" name="ProductType" onchange="handleChangeSelectedValue(this.value)">
+                            <option value="CE" @(Model.ProductType == "CE" ? "selected" : "")>CE</option>
+                            <option value="MX" @(Model.ProductType == "MX" ? "selected" : "")>MX</option>
+                            <option value="Premium" @(Model.ProductType == "Premium" ? "selected" : "")>Premium</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">Category</label>
+                        <select class="form-control" id="ProductCategory" name="ProductCategory">
+                            <!-- Categories will be populated by JavaScript -->
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">Product code</label>
+
+                        <div class="create_inputbox form-control"> @Model.ProductCode</div>
+                        @Html.TextBoxFor(p => p.ProductCode, new { @class = "create_inputbox form-control", @name = "ProductCode", @id = "ProductCode", style = "display:none;" })
+
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">
+                            Is Key product?
+                        </label>
+                        <select class="create_inputbox form-control" id="IsKeyProduct" name="IsKeyProduct">
+                            <option value="0"  @((Model.IsKeyProduct == 0 || Model.IsKeyProduct == null) ? "selected" : "")>No</option>
+                            <option value="1"  @(Model.IsKeyProduct == 1 ? "selected" : "")>Yes</option>
+                        </select>
+                    </div>
+
+                    <div class="row">
+                        <div class="box-body" style="margin-left:22px;">
+                            <button type="submit" class="btn btn-primary">Update</button>
+                            <button type="button" class="btn btn-primary" onclick="location.href = '@Url.Action("ProductMonitorList", "Eshop")'">Back</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- /.box -->
+        </div>
+        <!-- /.col -->
+    </div>
+    <!-- /.row -->
+</section>
+}
+<!-- /.content -->
+
+@section Scripts {
+    @Scripts.Render("~/AdminLTE/plugins/datatables/js")
+    @Scripts.Render("~/AdminLTE/plugins/datetimepicker/js")
+    @Scripts.Render("~/Scripts/Tables/Data")
+}

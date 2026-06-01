@@ -1,0 +1,157 @@
+﻿@model WebApplication.Models.ProductRegistrationReportViewModel
+
+@Styles.Render("~/AdminLTE/plugins/datatables/css")
+@Styles.Render("~/AdminLTE/plugins/datepicker/css")
+
+@{
+    ViewBag.Title = "Work Shop";
+}
+
+
+<!-- Main content -->
+<section class="content-header">
+    <h1>
+        Product Registration Report
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="@Url.Action("Index", "CRMWorkshop",new {nav=1 })"><i class="fa fa-folder"></i>CRM Workshop</a></li>
+        <li>CRM Workshop Detail</li>
+    </ol>
+</section>
+<section class="content">
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="box">
+                <div class="box-body">
+                    <div class="form-group">
+                        <label class="control-label">Redeem Coupon</label>
+                    </div>
+                    <div class="form-group">
+                        SUA ID : <input type="text" class="form-control-sm" id="coupon_sua_id" name="coupon_sua_id" value="" style="width:300px">
+                        &nbsp;&nbsp;&nbsp;<button type="button" class="btn btn-primary" onclick="ExportRedeemCoupon()">Export</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="box">
+                <div class="box-body">
+                    <div class="form-group">
+                        <label class="control-label">Reject Redeem Record </label>
+                    </div>
+                    <div class="form-group">
+                        Record ID : <input type="text" class="form-control-sm" id="reject_record_id" name="reject_record_id" value="" style="width:300px">
+                        &nbsp;&nbsp;&nbsp;<button type="button" class="btn btn-danger delete_btn" onclick="RejectRedeemRecord()">Reject</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+     </div>
+</section>
+<!-- /.content -->
+
+
+<style>
+    .form-popup {
+        position: fixed;
+        z-index: 1;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    .form-container {
+        max-width: 600px;
+        margin: 10% auto;
+        padding: 20px;
+        background-color: #ffffff;
+        border-radius: 10px;
+    }
+
+        .form-container h2 {
+            text-align: center;
+        }
+
+        .form-container label,
+        .form-container input,
+        .form-container button {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+        }
+
+        .form-container .btn {
+            background-color: #4CAF50;
+            color: #ffffff;
+            cursor: pointer;
+            margin: 5px 20px;
+        }
+
+    .btn-container {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-around;
+    }
+
+    .form-container .cancel {
+        background-color: #ff0000;
+    }
+</style>
+@section Scripts {
+    @Scripts.Render("~/AdminLTE/plugins/datatables/js")
+    @Scripts.Render("~/Scripts/Tables/Data")
+    @Scripts.Render("~/AdminLTE/plugins/select2/js")
+    @Scripts.Render("~/AdminLTE/plugins/input-mask/js")
+    @Scripts.Render("~/AdminLTE/plugins/momentjs/js")
+    @Scripts.Render("~/AdminLTE/plugins/daterangepicker/js")
+    @Scripts.Render("~/AdminLTE/plugins/colorpicker/js")
+    @Scripts.Render("~/AdminLTE/plugins/timepicker/js")
+    @Scripts.Render("~/AdminLTE/plugins/icheck/js")
+    @Scripts.Render("~/AdminLTE/plugins/datepicker/js")
+    @Scripts.Render("~/Scripts/Forms/Advanced")
+
+}
+
+<script type="text/javascript">
+
+
+    var alias = '@(System.Configuration.ConfigurationManager.AppSettings["alias"].ToString())'
+
+    function ExportRedeemCoupon() {
+        if ($("#coupon_sua_id").val() == null || $("#coupon_sua_id").val() == "") {
+            alert("Please input sua id !")
+            return false;
+        }
+        var url = alias + "/RedeemOperation/RedeemCoupon?sua_id=" + $("#coupon_sua_id").val();
+         DownloadExcelWithFetch(url, "redeem_coupon_" + @DateTime.Now.ToString("yyyyMMddHHmmss") + ".xlsx");
+    }
+
+
+
+    function RejectRedeemRecord() {
+        if (confirm("Are you sure want to reject this record ?")) {
+            $.ajax({
+                type: "POST",
+                url: alias + "/RedeemOperation/RejectRedeemRecord",
+                data: JSON.stringify({ record_id: $('#reject_record_id').val()}),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    //location.reload();
+                    alert(response.responseText);
+                },
+                failure: function (response) {
+                    //alert(response.responseText);
+                },
+                error: function (response) {
+                    //alert(response.responseText);
+                }
+            });
+        }
+    }
+
+
+</script>

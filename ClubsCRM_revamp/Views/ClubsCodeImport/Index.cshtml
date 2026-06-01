@@ -1,0 +1,159 @@
+﻿@model WebApplication.Models.ClubsCodeImportViewModel
+
+
+@Styles.Render("~/AdminLTE/plugins/datatables/css")
+
+@{
+    ViewBag.Title = "Work Shop";
+}
+
+
+    <!-- Main content -->
+<section class="content-header">
+    <h1>
+        CRM Workshop
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="@Url.Action("Index", "ClubsCodeImport",new {nav=1 })"><i class="fa fa-folder"></i>CRM Workshop Import Data</a></li>
+    </ol>
+</section>
+<section class="content">
+    @if (ViewBag.Error == false)
+    {
+        <div class="alert alert-success alert-dismissible">
+            <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+            <h4><i class="icon fa fa-check"></i> Success!</h4>
+            @Html.Raw(ViewBag.Message)
+        </div>
+    }
+    else if (ViewBag.Error == true)
+    {
+        <div class="alert alert-danger alert-dismissible">
+            <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+            <h4><i class="icon fa fa-ban"></i> Fail!</h4>
+            @Html.Raw(ViewBag.Message)
+        </div>
+    }
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="box">
+                @using (Html.BeginForm("Index", "ClubsCodeImport", FormMethod.Post, new { enctype = "multipart/form-data" ,id="import_data_form"}))
+                {
+                    <div class="box">
+                        <br />
+                        <form role="form">
+                            <div class="box-body" style="border:1px solid">
+                                <div class="form-group">
+                                    <label>Import Used Clubs Weclome Code</label>
+                                    <input type="file" id="used_code_file" name="used_code_file">
+                                </div>
+                                <div class="box-footer">
+                                    <button t type="button" onclick="SubmitForm('ClubsWelcomeImport')" class="btn btn-primary">Submit</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                }
+                <!-- /.box-body -->
+            </div>
+        </div>
+        <!-- /.col -->
+    </div>
+    <!-- /.row -->
+</section>
+    <!-- /.content -->
+
+    <script type="text/javascript">
+     var alias = '@(System.Configuration.ConfigurationManager.AppSettings["alias"].ToString())'
+
+    $(document).ready(function () {
+        $('#datatable1').DataTable({
+                            'paging': true,
+            'lengthChange': false,
+            'searching': false,
+            'ordering': false,
+            'info': true,
+            'autoWidth': false,
+            "stateSave": true,
+            "stateDuration": 60 * 10,
+        })
+    })
+
+
+        $("#form_clear_btn").on('click', function () {
+            if (confirm("Are you sure want to delete this record ?")) {
+                $.ajax({
+                    type: "POST",
+                    url: alias + "/CRMWorkshopImport/ClearExclusiveEmailList",
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "json",
+                    success: function (response) {
+                        alert("record deleted");
+                    },
+                    failure: function (response) {
+                        //alert(response.responseText);
+                    },
+                    error: function (response) {
+                        //alert(response.responseText);
+                    }
+                });
+            }
+
+        })
+
+
+        function SubmitForm(action) {
+            //if (action == "ImportExclusiveEmailList") {
+            //    if(!confirm("This action will replace the remarks for same email, Are you sure import a new email list ?"))
+            //    {
+            //        return false;
+            //    }
+            //}
+            objForm = document.getElementById("import_data_form");
+            objForm.action =  action
+            objForm.submit();
+        }
+
+
+
+    // Add an event listener to the popstate event
+    window.addEventListener('popstate', function (event) {
+                        // Refresh your datatable here
+                        refreshDataTable();
+                    });
+
+    // Function to refresh the datatable
+    function refreshDataTable() {
+        // Code to refresh your datatable goes here
+        // For example:
+        var dataTable = $('#datatable1');
+        dataTable.clear();
+        dataTable.draw();
+    }
+
+
+
+
+    function changeDisplayOrder(swapId, OriginId) {
+        $.ajax({
+            type: "POST",
+            url: alias + "/CRMWorkshop/CRMWorkShopUpdateDisplayOrder",
+            data: JSON.stringify({ swap_id: swapId, org_id: OriginId }),
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                location.reload();
+            },
+            failure: function (response) {
+            },
+            error: function (response) {
+            }
+        });
+    }
+
+    </script>
+
+@section Scripts {
+    @Scripts.Render("~/AdminLTE/plugins/datatables/js")
+    @Scripts.Render("~/Scripts/Tables/Data")
+}

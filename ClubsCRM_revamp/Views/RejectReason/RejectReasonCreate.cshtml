@@ -1,0 +1,105 @@
+﻿@model ClubsCRM.Model.Model.Table.RejectReason
+
+
+@Styles.Render("~/AdminLTE/plugins/datatables/css")
+@Styles.Render("~/AdminLTE/plugins/datetimepicker/css")
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        Create Reject Reason
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="@Url.Action("Index", "RejectReason",new {nav=1 })"><i class="fa fa-folder"></i>Reject Reason</a></li>
+        <li>Create Reject Reason</li>
+    </ol>
+</section>
+<!-- Main content -->
+@using (Html.BeginForm("RejectReasonCreate", "RejectReason", FormMethod.Post, new
+{
+    enctype = "multipart/form-data",
+    id = "myForm"
+}))
+{
+    <section class="content">
+        @if (ViewBag.Error == false)
+        {
+            <div class="alert alert-success alert-dismissible">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="icon fa fa-check"></i> Success!</h4>
+                @Html.Raw(ViewBag.Message)
+            </div>
+        }
+        else if (ViewBag.Error == true)
+        {
+            <div class="alert alert-danger alert-dismissible">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="icon fa fa-ban"></i> Fail!</h4>
+                @Html.Raw(ViewBag.Message)
+            </div>
+        }
+
+
+
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="box">
+                    <div class="box-body">
+
+                        <div class="form-group">
+                            <label class="required">
+                                Name
+                            </label>
+                            @Html.TextBoxFor(m => m.name, new { @class = "create_inputbox form-control" })
+                            @Html.ValidationMessageFor(model => model.name, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">
+                                Reason (TC)
+                            </label>
+                            @Html.TextAreaFor(m => m.reason_tc, new { @class = "create_inputbox form-control", rows = 4 })
+                            @Html.ValidationMessageFor(model => model.reason_tc, "", new { @class = "text-danger" })
+                        </div>
+
+
+                        <div class="form-group">
+                            <label class="required">
+                                Reason (EN)
+                            </label>
+                            @Html.TextAreaFor(m => m.reason_en, new { @class = "create_inputbox form-control", rows = 4 })
+                            @Html.ValidationMessageFor(model => model.reason_tc, "", new { @class = "text-danger" })
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="box-body" style="margin-left:22px;">
+                    <button type="submit" class="btn btn-primary create_btn">Create</button>
+                    <button type="button" class="btn btn-primary" onclick="location.href = '@Url.Action("Index", "RejectReason",new { isBack = 1 })'">Back</button>
+                </div>
+            </div>
+            <!-- /.box-body -->
+        </div>
+        <!-- /.col -->
+        <!-- /.row -->
+    </section>
+}
+<!-- /.content -->
+
+@section Scripts {
+    @Scripts.Render("~/AdminLTE/plugins/datatables/js")
+    @Scripts.Render("~/AdminLTE/plugins/datetimepicker/js")
+    @Scripts.Render("~/Scripts/Tables/Data")
+}
+<script type="text/javascript">
+
+
+
+</script>

@@ -1,0 +1,19 @@
+﻿@model WebApplication.Models.NavigationMenuViewModel
+
+<ul class="sidebar-menu">
+    <li class="header">MAIN NAVIGATION</li>
+    @foreach (var _section in Model.lst_menu)
+    {
+        <li id="left-sidebar-menu" class="treeview">
+            <a href="#">
+                <i class="fa fa-folder"></i> <span>@_section.section</span> <i class="fa fa-angle-left pull-right"></i>
+            </a>
+            <ul class="treeview-menu">
+            @foreach (var module in _section.lst_module)
+            {
+                <li id="left-sidebar-menu"><a href="@module.url?nav=1"><i class="fa fa-circle-o"></i>@module.module</a></li>
+            }
+            </ul>
+            </li>
+      }
+    </ul>

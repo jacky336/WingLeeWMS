@@ -1,0 +1,205 @@
+﻿@model WebApplication.Models.SESPromotionUserModel
+
+
+@Styles.Render("~/AdminLTE/plugins/datatables/css")
+@Styles.Render("~/AdminLTE/plugins/datetimepicker/css")
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Content Header (Page header) -->
+<style>
+    .checkbox-container {
+        display: flex;
+        align-items: center; /* Aligns items vertically */
+        margin: 10px 0; /* Adds some space between checkboxes */
+    }
+
+    input[type="checkbox"] {
+        margin-right: 8px; /* Space between checkbox and text */
+    }
+</style>
+<section class="content-header">
+    <h1>
+        Update Promotion Campaign
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="@Url.Action("Index", "SESPromotionUser",new {nav=1 })"><i class="fa fa-folder"></i>SES Promotion Campaign</a></li>
+        <li>Update Promotion Campaign</li>
+    </ol>
+</section>
+<!-- Main content -->
+@using (Html.BeginForm("SESPromotionUserUpdate", "SESPromotionUser", FormMethod.Post, new
+{
+    enctype = "multipart/form-data",
+    id = "myForm"
+}))
+{
+    <section class="content">
+        @if (ViewBag.Error == false)
+        {
+            <div class="alert alert-success alert-dismissible">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="icon fa fa-check"></i> Success!</h4>
+                @Html.Raw(ViewBag.Message)
+            </div>
+        }
+        else if (ViewBag.Error == true)
+        {
+            <div class="alert alert-danger alert-dismissible">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="icon fa fa-ban"></i> Fail!</h4>
+                @Html.Raw(ViewBag.Message)
+            </div>
+        }
+
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="box">
+                    <div class="box-body">
+
+                        @Html.HiddenFor(m => m.id, new { @class = "create_inputbox form-control", @readonly = "readonly" })
+
+                        <div class="form-group">
+                            <label class="required">Staff ID</label>
+                            @Html.TextBoxFor(m => m.staff_id, new { @class = "create_inputbox form-control", @readonly = "readonly" })
+                        </div>
+
+
+                        <div class="form-group">
+                            <label class="required">Staff Name</label>
+                            @Html.TextBoxFor(m => m.staff_name, new { @class = "create_inputbox form-control" })
+                        </div>
+
+                        <div class="form-group password" style="display:none;">
+                            <label class="required">Password</label>
+                            @Html.TextBoxFor(m => m.password, new { @class = "create_inputbox form-control" })
+                            @Html.ValidationMessageFor(model => model.password, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group password" style="display:none;">
+                            <label class="required">Confirm Password</label>
+                            @Html.TextBoxFor(m => m.confirm_Password, new { @class = "create_inputbox form-control" })
+                            @Html.ValidationMessageFor(model => model.confirm_Password, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Location</label>
+                            <div class="checkbox-container">
+                                <input type="checkbox" id="check_all_btn">
+                                <span for="checkbox2">Check All</span>&nbsp;&nbsp;&nbsp;
+                                <input type="checkbox" id="uncheck_all_btn">
+                                <span for="checkbox2">Uncheck All</span>
+                            </div>
+                            @foreach (var _location in Model.lst_location)
+                            {
+                                <div class="checkbox-container">
+                                    <input type="checkbox" value="@_location.id" id="location_@_location.id" name="arr_location">
+                                    <span for="checkbox2">@_location.title_tc</span>
+                                </div>
+                            }
+                            @Html.ValidationMessageFor(model => model.arr_location, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Status</label>
+                            <select class="create_inputbox form-control" id="status" name="status">
+                                <option value="1">Enable</option>
+                                <option value="0">Disable</option>
+                            </select>
+                        </div>
+
+                        <div class="row">
+                            <div class="box-body" style="margin-left:22px;">
+                                <button type="submit" class="btn btn-primary update_btn">Update</button>
+                                <button id="btn_update_password" type="button" class="btn btn-primary update_btn" onclick="TogglePassword()">Update Password</button>
+                                <button type="button" class="btn btn-primary" onclick="location.href = '@Url.Action("Index", "SESPromotionUser",new { isBack = 1 })'">Back</button>
+                            </div>
+                        </div>
+                        <!-- /.box-body -->
+                    </div>
+                </div>
+                <!-- /.col -->
+            </div>
+            <!-- /.row -->
+        </div>
+    </section>
+}
+<!-- /.content -->
+<script>
+    @if(Model.arr_location != null) {
+        if(Model.arr_location.Length > 0) {
+            foreach(var _location in Model.arr_location)
+            {
+                @:$("#location_@_location").prop("checked", true);
+
+            }
+        }
+    }
+
+    function TogglePassword() {
+        $('.password').each(function () {
+            if ($(this).css('display') === 'none') {
+                $(this).css('display', 'inline');
+                $("#btn_update_password").text('Cancel Password Update');
+            } else {
+                $(this).css('display', 'none');
+                $("#btn_update_password").text('Update Password');
+            }
+        });
+    }
+
+
+
+    $('#check_all_btn').on('change', function () {
+        // This function will execute whenever the checkbox's state changes
+
+        // Check if the checkbox is currently checked
+        if ($(this).is(':checked')) {
+            $('input[name="arr_location"]').prop('checked', true);
+            $('#uncheck_all_btn').prop('checked', false);
+            // Perform actions when checked
+        }
+        //else {
+        //   alert('Checkbox is unchecked!');
+        //    // Perform actions when unchecked
+        //}
+
+        // You can also get the checked state using .prop('checked')
+        //var isChecked = $(this).prop('checked');
+       // console.log('Checked state using .prop(): ' + isChecked);
+    });
+
+
+    $('#uncheck_all_btn').on('change', function () {
+        // This function will execute whenever the checkbox's state changes
+
+        // Check if the checkbox is currently checked
+        if ($(this).is(':checked')) {
+            $('input[name="arr_location"]').prop('checked', false);
+            $('#check_all_btn').prop('checked', false);
+        }
+        //else {
+        //    alert('Checkbox is unchecked!');
+        //    // Perform actions when unchecked
+        //}
+
+        // You can also get the checked state using .prop('checked')
+        //var isChecked = $(this).prop('checked');
+        // console.log('Checked state using .prop(): ' + isChecked);
+    });
+
+
+    $('input[name="arr_location"]').change(function () {
+        $('#check_all_btn').prop('checked', false);
+        $('#uncheck_all_btn').prop('checked', false);
+    });
+
+</script>
+
+@section Scripts {
+    @Scripts.Render("~/AdminLTE/plugins/datatables/js")
+    @Scripts.Render("~/AdminLTE/plugins/datetimepicker/js")
+    @Scripts.Render("~/Scripts/Tables/Data")
+}

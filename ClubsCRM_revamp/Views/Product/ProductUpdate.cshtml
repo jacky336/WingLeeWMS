@@ -1,0 +1,750 @@
+﻿@model ClubsCRM.Model.Model.Table.Product
+
+
+@Styles.Render("~/AdminLTE/plugins/datatables/css")
+@Styles.Render("~/AdminLTE/plugins/datetimepicker/css")
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        Update Product
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="@Url.Action("Index", "Product",new {nav=1 })"><i class="fa fa-folder"></i>Update</a></li>
+        <li>Update Product</li>
+    </ol>
+</section>
+<!-- Main content -->
+@using (Html.BeginForm("ProductUpdate", "Product", FormMethod.Post, new
+{
+    enctype = "multipart/form-data",
+    id = "myForm"
+}))
+{
+    <section class="content">
+        @if (ViewBag.Error == false)
+        {
+            <div class="alert alert-success alert-dismissible">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="icon fa fa-check"></i> Success!</h4>
+                @Html.Raw(ViewBag.Message)
+            </div>
+        }
+        else if (ViewBag.Error == true)
+        {
+            <div class="alert alert-danger alert-dismissible">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="icon fa fa-ban"></i> Fail!</h4>
+                @Html.Raw(ViewBag.Message)
+            </div>
+        }
+
+
+
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="box">
+                    <div class="box-body">
+
+                        <div class="form-group">
+                            <label class="required">
+                                Product Code
+                            </label>
+                            @Html.TextBoxFor(m => m.ProductCode, new { @class = "create_inputbox form-control", @readonly = "readonly" })
+                        </div>
+
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-sm-6 col-xs-12">
+                                    <label class="required">
+                                        Product Name (TC)
+                                    </label>
+                                    @Html.TextBoxFor(m => m.ProductNameTC, new { @class = "create_inputbox form-control" })
+                                    @Html.ValidationMessageFor(model => model.ProductNameTC, "", new { @class = "text-danger" })
+                                </div>
+
+                                <div class="col-sm-6 col-xs-12">
+                                    <label class="required">
+                                        Product Name (EN)
+                                    </label>
+                                    @Html.TextBoxFor(m => m.ProductNameEN, new { @class = "create_inputbox form-control" })
+                                    @Html.ValidationMessageFor(model => model.ProductNameEN, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-sm-6 col-xs-12">
+                                    <label class="required">
+                                        Description (TC)
+                                    </label>
+                                    @Html.TextAreaFor(m => m.DescTC, new { @class = "create_inputbox form-control", rows = 10, columns = 40 })
+                                </div>
+
+                                <div class="col-sm-6 col-xs-12">
+                                    <label class="required">
+                                        Description (EN)
+                                    </label>
+                                    @Html.TextAreaFor(m => m.DescEN, new { @class = "create_inputbox form-control", rows = 10, columns = 40 })
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">
+                                BarCode
+                            </label>
+                            @Html.TextBoxFor(m => m.Barcode, new { @class = "create_inputbox form-control" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">
+                                Country Code
+                            </label>
+                            <select name="Country" id="Country" create_inputbox form-control>
+                                <option value="AD">Andorra</option>
+                                <option value="AE">United Arab Emirates</option>
+                                <option value="AG">Antigua &amp; Barbuda</option>
+                                <option value="AI">Anguilla</option>
+                                <option value="AL">Albania</option>
+                                <option value="AM">Armenia</option>
+                                <option value="AN">Netherlands Antilles</option>
+                                <option value="AO">Angola</option>
+                                <option value="AR">Argentina</option>
+                                <option value="AS">American Samoa</option>
+                                <option value="AT">Austria</option>
+                                <option value="AU">Australia</option>
+                                <option value="AW">Aruba</option>
+                                <option value="AZ">Azerbaijan</option>
+                                <option value="BA">Bosnia and Herzegovina</option>
+                                <option value="BB">Barbados</option>
+                                <option value="BD">Bangladesh</option>
+                                <option value="BE">Belgium</option>
+                                <option value="BF">Burkina Faso</option>
+                                <option value="BG">Bulgaria</option>
+                                <option value="BH">Bahrain</option>
+                                <option value="BI">Burundi</option>
+                                <option value="BJ">Benin</option>
+                                <option value="BM">Bermuda</option>
+                                <option value="BN">Brunei Darussalam</option>
+                                <option value="BO">Bolivia</option>
+                                <option value="BR">Brazil</option>
+                                <option value="BS">Bahama</option>
+                                <option value="BT">Bhutan</option>
+                                <option value="BW">Botswana</option>
+                                <option value="BY">Belarus</option>
+                                <option value="BZ">Belize</option>
+                                <option value="CA">Canada</option>
+                                <option value="CD">Congo, Democratic Republic Of</option>
+                                <option value="CG">Congo</option>
+                                <option value="CH">Switzerland</option>
+                                <option value="CHN">China</option>
+                                <option value="CI">Cote D'Ivoire (Ivory Coast)</option>
+                                <option value="CK">Cook Iislands</option>
+                                <option value="CL">Chile</option>
+                                <option value="CM">Cameroon</option>
+                                <option value="CN">China</option>
+                                <option value="CO">Colombia</option>
+                                <option value="CR">Costa Rica</option>
+                                <option value="CV">Cape Verde</option>
+                                <option value="CY">Cyprus</option>
+                                <option value="CZ">Czech Republic</option>
+                                <option value="DE">Germany</option>
+                                <option value="DJ">Djibouti</option>
+                                <option value="DK">Denmark</option>
+                                <option value="DM">Dominica</option>
+                                <option value="DO">Dominican Republic</option>
+                                <option value="DZ">Algeria</option>
+                                <option value="EC">Ecuador</option>
+                                <option value="EE">Estonia</option>
+                                <option value="EG">Egypt</option>
+                                <option value="ER">Eritrea</option>
+                                <option value="ES">Spain</option>
+                                <option value="ESP">Spain</option>
+                                <option value="ET">Ethiopia</option>
+                                <option value="FI">Finland</option>
+                                <option value="FIN">Finland</option>
+                                <option value="FJ">Fiji</option>
+                                <option value="FM">Micronesia</option>
+                                <option value="FO">Faroe Islands</option>
+                                <option value="FR">France</option>
+                                <option value="FRA">France</option>
+                                <option value="GA">Gabon</option>
+                                <option value="GB">United Kingdom (Great Britain)</option>
+                                <option value="GBR">United Kingdom</option>
+                                <option value="GD">Grenada</option>
+                                <option value="GE">Georgia</option>
+                                <option value="GER">Germany</option>
+                                <option value="GF">French Guiana</option>
+                                <option value="GH">Ghana</option>
+                                <option value="GI">Gibraltar</option>
+                                <option value="GL">Greenland</option>
+                                <option value="GM">Gambia</option>
+                                <option value="GN">Guinea</option>
+                                <option value="GP">Guadeloupe</option>
+                                <option value="GR">Greece</option>
+                                <option value="GT">Guatemala</option>
+                                <option value="GU">Guam</option>
+                                <option value="GY">Guyana</option>
+                                <option value="HK">Hong Kong</option>
+                                <option value="HKG">Hong Kong</option>
+                                <option value="HN">Honduras</option>
+                                <option value="HR">Croatia</option>
+                                <option value="HT">Haiti</option>
+                                <option value="HU">Hungary</option>
+                                <option value="ID">Indonesia</option>
+                                <option value="IE">Ireland</option>
+                                <option value="IL">Israel</option>
+                                <option value="IN">India</option>
+                                <option value="IQ">Iraq</option>
+                                <option value="IR">Islamic Republic of Iran</option>
+                                <option value="IS">Iceland</option>
+                                <option value="IT">Italy</option>
+                                <option value="ITA">Italy</option>
+                                <option value="JM">Jamaica</option>
+                                <option value="JO">Jordan</option>
+                                <option value="JOR">Jordan</option>
+                                <option value="JP">Japan</option>
+                                <option value="JPN">Japan</option>
+                                <option value="KE">Kenya</option>
+                                <option value="KG">Kyrgyzstan</option>
+                                <option value="KH">Cambodia</option>
+                                <option value="KN">St. Kitts and Nevis</option>
+                                <option value="KOR">Korea</option>
+                                <option value="KR">Korea, Republic of</option>
+                                <option value="KW">Kuwait</option>
+                                <option value="KY">Cayman Islands</option>
+                                <option value="KZ">Kazakhstan</option>
+                                <option value="LA">Lao People's Democratic Republic</option>
+                                <option value="LB">Lebanon</option>
+                                <option value="LC">Saint Lucia</option>
+                                <option value="LI">Liechtenstein</option>
+                                <option value="LK">Sri Lanka</option>
+                                <option value="LR">Liberia</option>
+                                <option value="LS">Lesotho</option>
+                                <option value="LT">Lithuania</option>
+                                <option value="LU">Luxembourg</option>
+                                <option value="LV">Latvia</option>
+                                <option value="MA">Morocco</option>
+                                <option value="MC">Monaco</option>
+                                <option value="MD">Moldova, Republic of</option>
+                                <option value="ME">Montenegro</option>
+                                <option value="MG">Madagascar</option>
+                                <option value="MH">Marshall Islands</option>
+                                <option value="MK">F.Y.R.O.M. (Macedonia)</option>
+                                <option value="ML">Mali</option>
+                                <option value="MLA">Malaysia</option>
+                                <option value="MN">Mongolia</option>
+                                <option value="MO">Macau</option>
+                                <option value="MP">Northern Mariana Islands</option>
+                                <option value="MQ">Martinique</option>
+                                <option value="MR">Mauritania</option>
+                                <option value="MS">Monserrat</option>
+                                <option value="MT">Malta</option>
+                                <option value="MU">Mauritius</option>
+                                <option value="MV">Maldives</option>
+                                <option value="MW">Malawi</option>
+                                <option value="MX">Mexico</option>
+                                <option value="MY">Malaysia</option>
+                                <option value="MZ">Mozambique</option>
+                                <option value="NA">Nambia</option>
+                                <option value="NC">New Caledonia</option>
+                                <option value="NE">Niger</option>
+                                <option value="NG">Nigeria</option>
+                                <option value="NI">Nicaragua</option>
+                                <option value="NL">Netherlands</option>
+                                <option value="NLD">Netherlands</option>
+                                <option value="NO">Norway</option>
+                                <option value="NP">Nepal</option>
+                                <option value="NZ">New Zealand</option>
+                                <option value="OM">Oman</option>
+                                <option value="PA">Panama</option>
+                                <option value="PE">Peru</option>
+                                <option value="PF">French Polynesia</option>
+                                <option value="PG">Papua New Guinea</option>
+                                <option value="PH">Philippines</option>
+                                <option value="PHI">Philippines</option>
+                                <option value="PK">Pakistan</option>
+                                <option value="PL">Poland</option>
+                                <option value="PS">Palestinian Territory, Occupied</option>
+                                <option value="PT">Portugal</option>
+                                <option value="PW">Palau</option>
+                                <option value="PY">Paraguay</option>
+                                <option value="QA">Qatar</option>
+                                <option value="RE">Reunion</option>
+                                <option value="RO">Romania</option>
+                                <option value="RS">Serbia</option>
+                                <option value="RU">Russian Federation</option>
+                                <option value="RW">Rwanda</option>
+                                <option value="SA">Saudi Arabia</option>
+                                <option value="SC">Seychelles</option>
+                                <option value="SE">Sweden</option>
+                                <option value="SG">Singapore</option>
+                                <option value="SI">Slovenia</option>
+                                <option value="SK">Slovakia</option>
+                                <option value="SN">Senegal</option>
+                                <option value="SR">Suriname</option>
+                                <option value="SV">El Salvador</option>
+                                <option value="SWE">Sweden</option>
+                                <option value="SY">Syrian Arab Republic</option>
+                                <option value="SZ">Swaziland</option>
+                                <option value="TC">Turks &amp; Caicos Islands</option>
+                                <option value="TD">Chad</option>
+                                <option value="TG">Togo</option>
+                                <option value="TH">Thailand</option>
+                                <option value="TL">TIMOR-LESTE</option>
+                                <option value="TN">Tunisia</option>
+                                <option value="TR">Turkey</option>
+                                <option value="TT">Trinidad &amp; Tobago</option>
+                                <option value="TW">Taiwan, Province of China</option>
+                                <option value="TWN">Taiwan</option>
+                                <option value="TZ">Tanzania, United Republic of</option>
+                                <option value="UA">Ukraine</option>
+                                <option value="UG">Uganda</option>
+                                <option value="US">United States of America</option>
+                                <option value="USA">United States of America</option>
+                                <option value="UY">Uruguay</option>
+                                <option value="UZ">Uzbekistan</option>
+                                <option value="VC">St. Vincent &amp; the Grenadines</option>
+                                <option value="VE">Venezuela</option>
+                                <option value="VG">British Virgin Islands</option>
+                                <option value="VI">United States Virgin Islands</option>
+                                <option value="VN">Viet Nam</option>
+                                <option value="VU">Vanuatu</option>
+                                <option value="WF">Wallis &amp; Futuna Islands</option>
+                                <option value="YE">Yemen</option>
+                                <option value="ZA">South Africa</option>
+                                <option value="ZM">Zambia</option>
+                                <option value="ZW">Zimbabwe</option>
+                                <option value="ZZ">unknown</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">
+                                Country of Origin
+                            </label>
+                            @Html.TextBoxFor(m => m.COO, new { @class = "create_inputbox form-control" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required" for="isMFG">MFG</label>
+                            <input type="checkbox"
+                                   id="isMFG"
+                                   name="isMFG"
+                                   value="1"
+                                   style="display: inline-block; vertical-align: middle;"
+                                   @(Model.isMFG == 1 ? "checked" : ""
+                                   ) />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Batch Lot/Control</label>
+                            <select id="BatchControl" name="BatchControl" class="create_inputbox form-control" disabled>
+                                <option value="0">No</option>
+                                <option value="1">Match Lot QTY</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Unit</label>
+                            @Html.TextBoxFor(m => m.Unit, new { @class = "create_inputbox form-control", @readonly = "readonly" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">
+                                Category
+                            </label>
+                            <select id="Category" name="Category" class="create_inputbox form-control">
+                                <option value="101">101</option>
+                                <option value="102">102</option>
+                                <option value="103">103</option>
+                                <option value="104">104</option>
+                                <option value="105">105</option>
+                                <option value="106">106</option>
+                                <option value="107">107</option>
+                                <option value="109">109</option>
+                                <option value="11">test</option>
+                                <option value="110">110</option>
+                                <option value="111">111</option>
+                                <option value="112">112</option>
+                                <option value="113">113</option>
+                                <option value="115">115</option>
+                                <option value="116">116</option>
+                                <option value="117">117</option>
+                                <option value="118">118</option>
+                                <option value="119">119</option>
+                                <option value="120">120</option>
+                                <option value="121">121</option>
+                                <option value="123">123</option>
+                                <option value="124">124</option>
+                                <option value="156">156</option>
+                                <option value="157">157</option>
+                                <option value="186">186</option>
+                                <option value="187">187</option>
+                                <option value="188">188</option>
+                                <option value="190">190</option>
+                                <option value="191">191</option>
+                                <option value="192">192</option>
+                                <option value="194">194</option>
+                                <option value="195">195</option>
+                                <option value="197">197</option>
+                                <option value="199">199</option>
+                                <option value="200">200</option>
+                                <option value="201">201</option>
+                                <option value="202">202</option>
+                                <option value="203">203</option>
+                                <option value="204">204</option>
+                                <option value="206">206</option>
+                                <option value="208">208</option>
+                                <option value="209">209</option>
+                                <option value="211">211</option>
+                                <option value="215">215</option>
+                                <option value="216">216</option>
+                                <option value="217">217</option>
+                                <option value="218">218</option>
+                                <option value="220">220</option>
+                                <option value="224">224</option>
+                                <option value="500">500</option>
+                                <option value="602">602</option>
+                                <option value="603">603</option>
+                                <option value="604">604</option>
+                                <option value="606">606</option>
+                                <option value="609">609</option>
+                                <option value="ACC">Accessories</option>
+                                <option value="AQM">Aquarium Supplies</option>
+                                <option value="BOOK">Book</option>
+                                <option value="CBL">Cable</option>
+                                <option value="CLO">Cloth</option>
+                                <option value="COMP">Computer Material</option>
+                                <option value="COSMT">Cosmetic</option>
+                                <option value="DRINK">Drink</option>
+                                <option value="ELC">Electronics</option>
+                                <option value="ELE">Electrics</option>
+                                <option value="FG">Finished Goods</option>
+                                <option value="FOOD">Food</option>
+                                <option value="FRN">Furniture</option>
+                                <option value="GMT">Garment</option>
+                                <option value="HAC">Home Accessories</option>
+                                <option value="HMA">Home Appliance</option>
+                                <option value="HSP">Health Supplement</option>
+                                <option value="JEW">Jewellery</option>
+                                <option value="MIS">Miscellaneous</option>
+                                <option value="OTHER">Others</option>
+                                <option value="PKG">Packaging Material</option>
+                                <option value="SFG">Semi Finished Goods</option>
+                                <option value="STATN">Stationary</option>
+                                <option value="TOO">Tools</option>
+                                <option value="TOY">TOY</option>
+                                <option value="WINE">WINE</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-sm-6 col-xs-12">
+                                    <label class="required">
+                                        Cost
+                                    </label>
+                                    @Html.TextBoxFor(m => m.Cost, new
+                                    {
+                                        @class = "create_inputbox form-control decimal-input",
+                                    placeholder = "0.00",
+                                    inputmode = "decimal"
+                               })
+                                </div>
+
+                                <div class="col-sm-6 col-xs-12">
+                                    <label class="required">
+                                        Price
+                                    </label>
+                                    @Html.TextBoxFor(m => m.Price, new
+                                    {
+                                        @class = "create_inputbox form-control decimal-input",
+                                   placeholder = "0.00",
+                                   inputmode = "decimal"
+                               })
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-sm-6 col-xs-12">
+                                    <label class="required">
+                                        Small Packing Description (TC)
+                                    </label>
+                                    @Html.TextBoxFor(m => m.PackageDescTC, new { @class = "create_inputbox form-control" })
+                                </div>
+
+                                <div class="col-sm-6 col-xs-12">
+                                    <label class="required">
+                                        Small Packing Description (EN)
+                                    </label>
+                                    @Html.TextBoxFor(m => m.PackageDescEN, new { @class = "create_inputbox form-control" })
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-sm-12 col-xs-12">
+                                    <label class="required">
+                                        Smallest QTY
+                                    </label>
+                                    @Html.TextBoxFor(m => m.SmallestQty, new
+                               {
+                                   @class = "create_inputbox form-control",
+                                   type = "number"
+                               })
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-sm-6 col-xs-12">
+                                    <label class="required">
+                                        Inbox QTY
+                                    </label>
+                                    @Html.TextBoxFor(m => m.InboxQty, new
+                                    {
+                                        @class = "create_inputbox form-control",
+                                   type = "number"
+                               })
+                                </div>
+
+                                <div class="col-sm-6 col-xs-12">
+                                    <label class="required">
+                                        Out Box QTY
+                                    </label>
+                                    @Html.TextBoxFor(m => m.OutboxQty, new
+                               {
+                                   @class = "create_inputbox form-control",
+                                   type = "number"
+                               })
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-sm-6 col-xs-12">
+                                    <label class="required">
+                                        Carton QTY
+                                    </label>
+                                    @Html.TextBoxFor(m => m.CartonQty, new
+                                    {
+                                        @class = "create_inputbox form-control",
+                                   type = "number"
+                               })
+                                </div>
+
+                                <div class="col-sm-6 col-xs-12">
+                                    <label class="required">
+                                        Pallet QTY
+                                    </label>
+                                    @Html.TextBoxFor(m => m.PalletQty, new
+                               {
+                                   @class = "create_inputbox form-control",
+                                   type = "number"
+                               })
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-sm-4 col-xs-12">
+                                    <label class="required">
+                                        Unit Length (cm)
+                                    </label>
+                                    @Html.TextBoxFor(m => m.UnitLength, new
+                                    {
+                                        @class = "create_inputbox form-control decimal-input",
+                                   placeholder = "0.00",
+                                   inputmode = "decimal"
+                               })
+                                </div>
+
+                                <div class="col-sm-4 col-xs-12">
+                                    <label class="required">
+                                        Unit Width (cm)
+                                    </label>
+                                    @Html.TextBoxFor(m => m.UnitWidth, new
+                                    {
+                                        @class = "create_inputbox form-control decimal-input",
+                                   placeholder = "0.00",
+                                   inputmode = "decimal"
+                                    })
+                                </div>
+
+                                <div class="col-sm-4 col-xs-12">
+                                    <label class="required">
+                                        Unit Height (cm)
+                                    </label>
+                                    @Html.TextBoxFor(m => m.UnitHeight, new
+                                    {
+                                        @class = "create_inputbox form-control decimal-input",
+                                   placeholder = "0.00",
+                                   inputmode = "decimal"
+                                    })
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-sm-4 col-xs-12">
+                                    <label class="required">
+                                        Outer Length (cm)
+                                    </label>
+                                    @Html.TextBoxFor(m => m.OuterLength, new
+                                    {
+                                        @class = "create_inputbox form-control decimal-input",
+                                   placeholder = "0.00",
+                                   inputmode = "decimal"
+                                    })
+                                </div>
+
+                                <div class="col-sm-4 col-xs-12">
+                                    <label class="required">
+                                        Outer Width (cm)
+                                    </label>
+                                    @Html.TextBoxFor(m => m.OuterWidth, new
+                                    {
+                                        @class = "create_inputbox form-control decimal-input",
+                                   placeholder = "0.00",
+                                   inputmode = "decimal"
+                                    })
+                                </div>
+
+                                <div class="col-sm-4 col-xs-12">
+                                    <label class="required">
+                                        Outer Height (cm)
+                                    </label>
+                                    @Html.TextBoxFor(m => m.OuterHeight, new
+                                        {
+                                            @class = "create_inputbox form-control decimal-input",
+                                        placeholder = "0.00",
+                                        inputmode = "decimal"
+                                        })
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-sm-6 col-xs-12">
+                                    <label class="required">
+                                        Net Weight (g)
+                                    </label>
+                                    @Html.TextBoxFor(m => m.NetWeight, new
+                                    {
+                                        @class = "create_inputbox form-control decimal-input",
+                                    placeholder = "0.00",
+                                    inputmode = "decimal"
+                                    })
+                                </div>
+
+                                <div class="col-sm-6 col-xs-12">
+                                    <label class="required">
+                                        Gross Weight (g)
+                                    </label>
+                                    @Html.TextBoxFor(m => m.GrossWeight, new
+                                    {
+                                        @class = "create_inputbox form-control decimal-input",
+                                    placeholder = "0.00",
+                                    inputmode = "decimal"
+                                    })
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-sm-6 col-xs-12">
+                                    <label class="required">
+                                        Product Remarks (TC)
+                                    </label>
+                                    @Html.TextAreaFor(m => m.RemarksTC, new { @class = "create_inputbox form-control", rows = 10, columns = 40 })
+                                </div>
+
+                                <div class="col-sm-6 col-xs-12">
+                                    <label class="required">
+                                        Product Remarks (EN)
+                                    </label>
+                                    @Html.TextAreaFor(m => m.RemarksEN, new { @class = "create_inputbox form-control", rows = 10, columns = 40 })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="box-body" style="margin-left:22px;">
+                    <button type="submit" class="btn btn-primary create_btn">Create</button>
+                    <button type="button" class="btn btn-primary" onclick="location.href = '@Url.Action("Index", "Product",new { isBack = 1 })'">Back</button>
+                </div>
+            </div>
+            <!-- /.box-body -->
+        </div>
+        <!-- /.col -->
+        <!-- /.row -->
+    </section>
+}
+<!-- /.content -->
+
+@section Scripts {
+    @Scripts.Render("~/AdminLTE/plugins/datatables/js")
+    @Scripts.Render("~/AdminLTE/plugins/datetimepicker/js")
+    @Scripts.Render("~/Scripts/Tables/Data")
+}
+<script type="text/javascript">
+    $("#Category").val('@Model.Category');
+    $("#Category").val('@Model.Category');
+    $("#BatchControl").val(@Model.BatchControl);
+
+    $(document).ready(function () {
+        // 鎖定所有有 .decimal-input 類別的輸入框
+        $('.decimal-input').on('input', function () {
+            let value = $(this).val();
+
+            // 1. 先清除所有非數字和小數點的字元
+            value = value.replace(/[^0-9.]/g, '');
+
+            // 2. 防止輸入多過一個小數點 (例如 12.34.56 -> 12.3456)
+            const parts = value.split('.');
+            if (parts.length > 2) {
+                value = parts[0] + '.' + parts.slice(1).join('');
+            }
+
+            // 3. 限制最多輸入小數點後兩位 (你可以根據需要修改 2 這個數字)
+            if (parts[1] && parts[1].length > 2) {
+                value = parts[0] + '.' + parts[1].substring(0, 2);
+            }
+
+            // 更新回輸入框
+            $(this).val(value);
+        });
+
+        // 額外防止使用者在第一格就直接打小數點
+        $('.decimal-input').on('blur', function () {
+            let value = $(this).val();
+            if (value === '.') {
+                $(this).val('0.00');
+            } else if (value.dark && value.endsWith('.')) {
+                $(this).val(value + '00');
+            }
+        });
+    });
+
+</script>

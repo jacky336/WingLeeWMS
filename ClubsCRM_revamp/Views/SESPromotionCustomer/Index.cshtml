@@ -1,0 +1,211 @@
+﻿@model WebApplication.Models.SESCustomerViewModel
+
+
+@Styles.Render("~/AdminLTE/plugins/datatables/css")
+@Styles.Render("~/AdminLTE/plugins/datepicker/css")
+
+@{
+    ViewBag.Title = "Work Shop";
+}
+
+
+<!-- Main content -->
+<section class="content-header">
+    <h1>
+        SES Promotion Customer
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="@Url.Action("Index", "SESPromotionCustomer",new {nav=1 })"><i class="fa fa-folder"></i>SES Promotion Customer</a></li>
+    </ol>
+</section>
+<section class="content">
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="box">
+                @using (Html.BeginForm("Index", "SESPromotionCustomer", FormMethod.Post))
+                {
+
+                <div class="box-body">
+                    <div class="col-xs-3">
+                        <label class="control-label">Campaign Name</label>
+                        <select class="form-control" id="campaign_id" name="campaign_id">
+                            @foreach (var _campaaign in Model.lst_offer_campaign)
+                            {
+                                <option value="@_campaaign.id">@_campaaign.campaignName</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-xs-3">
+                        <label class="control-label">Name</label>
+                        @Html.TextBoxFor(m => m.name, new { @class = "form-control" })
+                    </div>
+
+                    <div class="col-xs-3">
+                        <label class="control-label">Email</label>
+                        @Html.TextBoxFor(m => m.email, new { @class = "form-control" })
+                    </div>
+
+                    <div class="col-xs-3">
+                        <label class="control-label">Phone</label>
+                        @Html.TextBoxFor(m => m.phone, new { @class = "form-control" })
+                    </div>
+
+                    <div class="col-xs-3">
+                        <label class="control-label">S/N</label>
+                        @Html.TextBoxFor(m => m.imei, new { @class = "form-control" })
+                    </div>
+
+                    <div class="col-xs-3">
+                        <label class="control-label">Invoice No</label>
+                        @Html.TextBoxFor(m => m.invoice_no, new { @class = "form-control" })
+                    </div>
+                </div>
+
+                    <div class="row">
+                        <div class="box-body" style="margin-left:22px;">
+                            <button type="submit" class="btn btn-info read_btn">Search</button>
+                            <button type="button" class="btn btn-primary read_btn" onclick="ExportExcel()">Export</button>
+                        </div>
+                    </div>
+                }
+
+                <!-- /.box-header -->
+                <div class="box-body">
+                    <table id="datatable1" class="table table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <th>Campaign Name</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Imei</th>
+                                <th>Invoice No</th>
+                                <th>Model Name</th>
+                                <th>Purchase date</th>
+                                <th>Detail</th>
+                                <th>Delete</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                if (Model.lst_customer != null)
+                                {
+                                    if (Model.lst_customer.Count > 0)
+                                    {
+                                        foreach (var _customer in Model.lst_customer)
+                                        {
+                                                        <tr>
+                                                            <td>@_customer.campaignName</td>
+                                                            <td>@_customer.name</td>
+                                                            <td>@_customer.email</td>
+                                                            <td>@_customer.phoneNumber</td>
+                                                            <td>@_customer.imei</td>
+                                                            <td>@_customer.invoiceNo</td>
+                                                            <td>@_customer.modelName</td>
+                                                            @if (_customer.purchaseDate.HasValue)
+                                                            {
+                                                                <td>@_customer.purchaseDate.Value.ToString("yyyy-MM-dd")</td>
+                                                            }
+                                                            else
+                                                            {
+                                                                <td></td>
+                                                            }
+                                                            <td>
+                                                                <button type="button" class="btn btn-success read_btn" onclick="location.href = '@Url.Action("SESPromotionCustomerDetail", "SESPromotionCustomer", new { id = _customer.id })'">Detail</button>&nbsp;&nbsp;&nbsp;
+
+                                                            </td>
+                                                            <td>
+                                                                <button type="button" class="btn btn-danger delete_btn" onclick="DeleteRecord(@_customer.id)">Delete</button>&nbsp;&nbsp;&nbsp;
+                                                            </td>
+                                                        </tr>
+                                        }
+                                    }
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <!-- /.box-body -->
+            </div>
+        </div>
+        <!-- /.col -->
+    </div>
+    <!-- /.row -->
+</section>
+<!-- /.content -->
+
+<script type="text/javascript">
+    var alias = '@(System.Configuration.ConfigurationManager.AppSettings["alias"].ToString())'
+
+    if (@Model.campaign_id > 0) {
+        $("#campaign_id").val(@Model.campaign_id);
+    }
+
+    function ExportExcel() {
+
+        if ($("#campaign_id").val() == 100 || $("#campaign_id").val() == null || $("#campaign_id").val() == null) {
+            alert("Please select campaign")
+        }
+        else {
+            location.href = alias + "/SESPromotionCustomer/ExportToExcel?campaign_id=" + $("#campaign_id").val();
+        }
+    }
+
+    $(document).ready(function () {
+        $('#datatable1').DataTable({
+            'paging': true,
+            'lengthChange': false,
+            'searching': false,
+            'ordering': false,
+            'info': true,
+            'autoWidth': false,
+            "stateSave": true,
+            "stateDuration": 60 * 10,
+        })
+    })
+
+
+    // Add an event listener to the popstate event
+    window.addEventListener('popstate', function (event) {
+        // Refresh your datatable here
+        refreshDataTable();
+    });
+
+    // Function to refresh the datatable
+    function refreshDataTable() {
+        // Code to refresh your datatable goes here
+        // For example:
+        var dataTable = $('#datatable1');
+        dataTable.clear();
+        dataTable.draw();
+    }
+
+    function DeleteRecord(Id) {
+        if (confirm("Are you sure want to delete this record ?")) {
+            $.ajax({
+                type: "POST",
+                url: alias + "/SESPromotionCustomer/DeleteRecord",
+                data: JSON.stringify({ id: Id }),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    alert(response.responseText);
+                    location.reload();
+                },
+                failure: function (response) {
+                    alert(response.responseText);
+                },
+                error: function (response) {
+                    alert(response.responseText);
+                }
+            });
+        }
+    }
+
+</script>
+
+@section Scripts {
+    @Scripts.Render("~/AdminLTE/plugins/datatables/js")
+    @Scripts.Render("~/Scripts/Tables/Data")
+}

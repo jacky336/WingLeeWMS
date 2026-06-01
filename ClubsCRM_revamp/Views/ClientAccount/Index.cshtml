@@ -1,0 +1,208 @@
+﻿@model WebApplication.Models.MemberViewModel
+
+
+@Styles.Render("~/AdminLTE/plugins/datatables/css")
+@Styles.Render("~/AdminLTE/plugins/datepicker/css")
+
+@{
+    ViewBag.Title = "Work Shop";
+}
+
+
+<!-- Main content -->
+<section class="content-header">
+    <h1>
+        Client Records
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="@Url.Action("Index", "ClientAccount",new {nav=1 })"><i class="fa fa-folder"></i>Client Records</a></li>
+    </ol>
+</section>
+<section class="content">
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="box">
+                @using (Html.BeginForm("Index", "ClientAccount", FormMethod.Post, new { @id = "client_account_form" }))
+                {
+
+                <div class="box-body">
+                    <div class="col-xs-3">
+                        <label class="control-label">Email</label>
+                        @Html.TextBoxFor(m => m.email, new { @class = "form-control" })
+                    </div>
+
+                    <div class="col-xs-3">
+                        <label class="control-label">Phone</label>
+                        @Html.TextBoxFor(m => m.phone, new { @class = "form-control" })
+                    </div>
+
+                    <div class="col-xs-3">
+                        <label class="control-label">SUA ID</label>
+                        @Html.TextBoxFor(m => m.sua_id, new { @class = "form-control" })
+                    </div>
+
+                    <div class="col-xs-3">
+                        <label class="control-label">Campaign Code</label>
+                        @Html.TextBoxFor(m => m.campaign_code, new { @class = "form-control" })
+                    </div>
+                </div>
+
+                    <div class="row">
+                        <div class="box-body" style="margin-left:22px;">
+                            <button type="button" class="btn btn-info read_btn" onclick="FormSubmit()">Search</button>
+                            <button type="button" class="btn btn-primary read_btn" onclick="ExportExcel()">Export By Campaign Code</button>
+                        </div>
+                    </div>
+                }
+
+                <!-- /.box-header -->
+                <div class="box-body">
+                    <table id="datatable1" class="table table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>First Name</th>
+                                <th>Last Name</th>
+                                <th>Member Type</th>
+                                <th>Join Date</th>
+                                <th>Last Login Date</th>
+                                <th>Detail</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                if (Model.lst_member != null)
+                                {
+                                    if (Model.lst_member.Count > 0)
+                                    {
+                                        foreach (var _customer in Model.lst_member)
+                                        {
+                                                        <tr>
+                                                            <td>@_customer.email</td>
+                                                            <td>@_customer.phoneNumber</td>
+                                                            <td>@_customer.first_name</td>
+                                                            <td>@_customer.last_name</td>
+                                                            @if (_customer.member_type == 1)
+                                                            {
+                                                                <td>Unlink Member</td>
+                                                            }
+                                                            else if (_customer.member_type == 2)
+                                                            {
+                                                                <td>Linked Member</td>
+                                                            }
+                                                            else if (_customer.member_type == 3)
+                                                            {
+                                                                <td>SA member</td>
+                                                            }
+                                                            <td>@_customer.record_datetime.Value.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                                                            
+                                                            @if (_customer.last_login_time.HasValue)
+                                                            {
+                                                                <td>@_customer.last_login_time.Value.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                                                            }
+                                                            else
+                                                            {
+                                                                <td></td>
+                                                            }
+
+                                                            <td>
+                                                                <button type="button" class="btn btn-danger delete_btn" onclick="location.href = '@Url.Action("ClientDetails", "ClientAccount", new { id = _customer.id })'">Detail</button>&nbsp;&nbsp;&nbsp;
+                                                            </td>
+                                                        </tr>
+                                        }
+                                    }
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <!-- /.box-body -->
+            </div>
+        </div>
+        <!-- /.col -->
+    </div>
+    <!-- /.row -->
+</section>
+<!-- /.content -->
+
+<script type="text/javascript">
+    var alias = '@(System.Configuration.ConfigurationManager.AppSettings["alias"].ToString())'
+
+    function ExportExcel() {
+
+        //if ($("#campaign_code").val() == 100 || $("#campaign_code").val() == "" || $("#campaign_code").val() == null) {
+        //    alert("Please select campaign")
+        //}
+        //else {
+        location.href = alias + "/ClientAccount/ExportCampaign?campaign_code=" + $("#campaign_code").val();
+        //}
+    }
+
+    function FormSubmit() {
+
+        if ($("#email").val() == "" && $("#phone").val() == "" && $("#sua_id").val() == "" && $("#campaign_code").val() == "") {
+            alert("Please input at least one filter criteria !")
+        }
+        else {
+            $("#client_account_form").submit();
+        }
+    }
+
+    $(document).ready(function () {
+        $('#datatable1').DataTable({
+            'paging': true,
+            'lengthChange': false,
+            'searching': false,
+            'ordering': false,
+            'info': true,
+            'autoWidth': false,
+            "stateSave": true,
+            "stateDuration": 60 * 10,
+        })
+    })
+
+
+    // Add an event listener to the popstate event
+    window.addEventListener('popstate', function (event) {
+        // Refresh your datatable here
+        refreshDataTable();
+    });
+
+    // Function to refresh the datatable
+    function refreshDataTable() {
+        // Code to refresh your datatable goes here
+        // For example:
+        var dataTable = $('#datatable1');
+        dataTable.clear();
+        dataTable.draw();
+    }
+
+    function DeleteRecord(Id) {
+        if (confirm("Are you sure want to delete this record ?")) {
+            $.ajax({
+                type: "POST",
+                url: alias + "/SESPromotionCustomer/DeleteRecord",
+                data: JSON.stringify({ id: Id }),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    alert(response.responseText);
+                    location.reload();
+                },
+                failure: function (response) {
+                    alert(response.responseText);
+                },
+                error: function (response) {
+                    alert(response.responseText);
+                }
+            });
+        }
+    }
+
+</script>
+
+@section Scripts {
+    @Scripts.Render("~/AdminLTE/plugins/datatables/js")
+    @Scripts.Render("~/Scripts/Tables/Data")
+}

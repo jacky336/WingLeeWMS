@@ -1,0 +1,152 @@
+﻿@model WebApplication.Models.HomeKVViewModel
+
+
+@Styles.Render("~/AdminLTE/plugins/datatables/css")
+@Styles.Render("~/AdminLTE/plugins/datetimepicker/css")
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        Update Landing KV
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="@Url.Action("Index", "HomeKV",new {nav=1 })"><i class="fa fa-folder"></i>Landing KV</a></li>
+        <li>Update Landing KV</li>
+    </ol>
+</section>
+<!-- Main content -->
+@using (Html.BeginForm("HomeKVUpdate", "HomeKV", FormMethod.Post, new
+{
+    enctype = "multipart/form-data",
+    id = "myForm"
+}))
+{
+    <section class="content">
+        @if (ViewBag.Error == false)
+        {
+            <div class="alert alert-success alert-dismissible">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="icon fa fa-check"></i> Success!</h4>
+                @Html.Raw(ViewBag.Message)
+            </div>
+        }
+        else if (ViewBag.Error == true)
+        {
+            <div class="alert alert-danger alert-dismissible">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="icon fa fa-ban"></i> Fail!</h4>
+                @Html.Raw(ViewBag.Message)
+            </div>
+        }
+
+
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="box">
+                    <div class="box-body">
+
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-lg-4">
+                                    <label for="exampleInputFile" class="required"> KV Desktop Image (TC)  <font color="blue">Suggest size : 2800 x 1500</font></label>
+                                    <br />
+                                    <a href="@Model.desktop_img_hk_src" target="_blank">Current Image</a>
+                                    <input type="file" id="desktop_img_hk" name="desktop_img_hk" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-lg-4">
+                                    <label for="exampleInputFile" class="required">KV Desktop Image (EN) <font color="blue">Suggest size : 2800 x 1500</font></label>
+                                    <br />
+                                    <a href="@Model.desktop_img_hk_en_src" target="_blank">Current Image</a>
+                                    <input type="file" id="desktop_img_hk_en" name="desktop_img_hk_en" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-lg-4">
+                                    <label for="exampleInputFile" class="required">KV Mobile Image (TC) <font color="blue">Suggest size :1320 x 2448</font></label>
+                                    <br />
+                                    <a href="@Model.mobile_hk_src" target="_blank">Current Image</a>
+                                    <input type="file" id="mobile_hk" name="mobile_hk" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-lg-4">
+                                    <label for="exampleInputFile" class="required">KV Mobile Image (EN) <font color="blue">Suggest size : 1320 x 2448</font></label>
+                                    <br />
+                                    <a href="@Model.mobile_hk_en_src" target="_blank">Current Image</a>
+                                    <input type="file" id="mobile_hk_en" name="mobile_hk_en" />
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                        <div class="form-group">
+                            <label class="required">Description (TC)</label>
+                            @Html.TextBoxFor(m => m.desc_hk, new { @class = "create_inputbox form-control"})
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Description (EN)</label>
+                            @Html.TextBoxFor(m => m.desc_hk_en, new { @class = "create_inputbox form-control" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">URL (TC)</label>
+                            @Html.TextBoxFor(m => m.url_hk, new { @class = "create_inputbox form-control" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">URL (EN)</label>
+                            @Html.TextBoxFor(m => m.url_hk_en, new { @class = "create_inputbox form-control", rows = 10, columns = 40 })
+                        </div>
+
+
+                        <div class="form-group">
+                            <label class="required">Status</label>
+                            <select id="status" name="status" class="create_inputbox form-control">
+                                <option value="1">Yes</option>
+                                <option value="0">No</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+                        <div class="box-body" style="margin-left:22px;">
+                            <button type="submit" class="btn btn-primary">Update</button>
+                            <button type="button" class="btn btn-primary" onclick="location.href = '@Url.Action("Index", "HomeKV",new { isBack = 1 })'">Back</button>
+                        </div>
+                    </div>
+                    <!-- /.box-body -->
+                </div>
+            </div>
+            <!-- /.col -->
+        </div>
+        <!-- /.row -->
+    </section>
+}
+<!-- /.content -->
+@section Scripts {
+    @Scripts.Render("~/AdminLTE/plugins/datatables/js")
+    @Scripts.Render("~/AdminLTE/plugins/datetimepicker/js")
+    @Scripts.Render("~/Scripts/Tables/Data")
+}
+
+<script type="text/javascript">
+    $("#status").val(@Model.status);
+</script>

@@ -1,0 +1,572 @@
+﻿@model WebApplication.Models.ApproveProductRegistrationViewModel
+
+
+@Styles.Render("~/AdminLTE/plugins/datatables/css")
+@Styles.Render("~/AdminLTE/plugins/datepicker/css")
+@Styles.Render("~/AdminLTE/plugins/icheck/css")
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        Product Registration Detail
+    </h1>
+    <ol class="breadcrumb">
+        <li>Product Registration Detail</li>
+    </ol>
+</section>
+<!-- Main content -->
+@using (Html.BeginForm("ApproveProduct", "ProductRegistration", FormMethod.Post, new
+{
+    enctype = "multipart/form-data",
+    id = "myForm"
+}))
+{
+    <section class="content">
+        @if (ViewBag.Error == false)
+        {
+            <div class="alert alert-success alert-dismissible">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="icon fa fa-check"></i> Success!</h4>
+                @Html.Raw(ViewBag.Message)
+            </div>
+        }
+        else if (ViewBag.Error == true)
+        {
+            <div class="alert alert-danger alert-dismissible">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="icon fa fa-ban"></i> Fail!</h4>
+                @Html.Raw(ViewBag.Message)
+            </div>
+        }
+
+
+        <div class="row">
+            <div class="col-xs-7">
+                <div class="box">
+                    <div class="box-body">
+                        <div class="form-group"><label>Product Info</label></div>
+
+                        <input type="hidden" id="sua_id" name="sua_id" class="create_inputbox form-control" readonly value="@Model.sua_id" />
+                        <input type="hidden" id="status" name="status" class="create_inputbox form-control" readonly value="0" />
+
+                        <div class="form-group">
+                            <label class="required">
+                                Registration ID :
+                            </label>
+                            <input type="text" id="id" name="id" class="create_inputbox form-control" readonly value="@Model.id" />
+                        </div>
+
+
+                        <div class="form-group">
+                            <label class="required">
+                                Registration Date :
+                            </label>
+                            <input type="text" class="create_inputbox form-control" readonly value="@Model.record_datetime.ToString("yyyy-MM-dd HH:mm:ss")" />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">
+                                Invoice Number:
+                            </label>
+
+                            <input type="text" class="create_inputbox form-control" readonly value="@Model.invoice_number" />
+
+                            <br />
+                            @if (!String.IsNullOrEmpty(Model.invoice_image))
+                            {
+                                if (Path.GetExtension(Model.invoice_image).Equals(".pdf", StringComparison.OrdinalIgnoreCase))
+                                {
+                                    <div class="form-group"><button type="button" id="image_1_btn" name="image_1_btn" onclick="DownloadImage('@Url.Encode(Model.invoice_image)')">Download File</button></div>
+                                }
+                                else
+                                {
+                                    <div class="form-group"><button type="button" id="image_1_btn" name="image_1_btn" onclick="zoomeImage('@Url.Encode(Model.invoice_image)')">Image 1</button></div>
+                                }
+                            }
+
+                            @if (!String.IsNullOrEmpty(Model.invoice_image2))
+                            {
+                                if (Path.GetExtension(Model.invoice_image2).Equals(".pdf", StringComparison.OrdinalIgnoreCase))
+                                {
+                                    <div class="form-group"><button type="button" id="image_1_btn" name="image_1_btn" onclick="DownloadImage('@Url.Encode(Model.invoice_image2)')">Download File</button></div>
+                                }
+                                else
+                                {
+                                    <div class="form-group"><button type="button" id="image_1_btn" name="image_1_btn" onclick="zoomeImage('@Url.Encode(Model.invoice_image2)')">Image 2</button></div>
+                                }
+                            }
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">
+                                IMEI / Serial No. :
+                            </label>
+                            <input type="text" class="create_inputbox form-control" readonly value="@Model.serial_number" />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">
+                                Model Name :
+                            </label>
+                            <input type="text" class="create_inputbox form-control" readonly value="@Model.model_name" />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">
+                                Model Code :
+                            </label>
+                            <input type="text" class="create_inputbox form-control" readonly value="@Model.model_code" />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">
+                                Purchase Price:
+                            </label>
+                            <input type="text" class="create_inputbox form-control" readonly value="@Model.purchase_price" />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">
+                                Purchase Date:
+                            </label>
+                            <input type="text" class="create_inputbox form-control" readonly value="@Model.purchase_date.ToString("yyyy-MM-dd")" />
+                        </div>
+
+
+                        <div class="form-group">
+                            <label class="required">
+                                Channel:
+                            </label>
+                            <input type="text" class="create_inputbox form-control" readonly value="@Model.channel_tc" />
+                        </div>
+
+
+
+                        <div class="form-group">
+                            <label class="required">
+                                Point Gain:
+                            </label>
+                            <input type="text" class="create_inputbox form-control" readonly value="@Model.point_gain" />
+                        </div>
+
+
+                    </div>
+                    <div class="box-body">
+                        <div class="form-group"><label>Customer Info</label></div>
+                        <div class="form-group">
+                            <label class="required">
+                                User Name :
+                            </label>
+                            <input type="text" class="create_inputbox form-control" readonly value="@Model.first_name @Model.last_name" />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">
+                                Email :
+                            </label>
+                            <input type="text" class="create_inputbox form-control" readonly value="@Model.email" />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">
+                                Phone :
+                            </label>
+                            <input type="text" class="create_inputbox form-control" readonly value="@Model.phoneNumber" />
+                        </div>
+
+
+                        <div class="form-group">
+                            <label class="required">
+                                Default Language :
+                            </label>
+                            <input type="text" class="create_inputbox form-control" readonly value="@Model.default_language" />
+                        </div>
+                    </div>
+                    <hr />
+                    <div class="box-body">
+                        <div class="form-group"><label>Approve Info</label></div>
+
+                        <div class="form-group">
+                            <label class="required">
+                                Approved Status :
+                            </label>
+                            @if (Model.status == 0)
+                            {
+                                <div><b style="color:green">In Progress</b></div>
+                            }
+                            else if (Model.status == 1)
+                            {
+                                <div><b style="color:blue">Approved</b></div>
+                            }
+                            else if (Model.status == -1)
+                            {
+                                <div><b style="color:red">Rejected</b></div>
+                            }
+                        </div>
+
+                        @if (Model.status == 1 || Model.status == -1)
+                        {
+                            <div class="form-group">
+                                <label class="required">
+                                    Approved/Reject Date :
+                                </label>
+                                <input type="text" class="create_inputbox form-control" readonly value="@Model.approve_datetime.Value.ToString("yyyy-MM-dd HH:mm:ss")" />
+                            </div>
+
+                            <div class="form-group">
+                                <label class="required">
+                                    Reject Reason (TC) :
+                                </label>
+                                <textarea class="create_inputbox form-control" readonly>@Model.remark</textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="required">
+                                    Reject Reason (EN) :
+                                </label>
+                                <textarea class="create_inputbox form-control" readonly>@Model.remark_en</textarea>
+                            </div>
+                        }
+                        else if (Model.status == 0)
+                        {
+
+                            <div class="form-group">
+                                <label class="required">
+                                    Reject Reason:
+                                </label>
+                                <select id="reject_reason" name="reject_reason" class="form-control">
+                                    <option value="0">Please Select</option>
+                                    @foreach (var _reason in Model.lst_reason)
+                                    {
+                                        <option value="@_reason.id">@_reason.name</option>
+                                    }
+                                </select>
+                                <span class="field-validation-error text-danger" id="err_remark" name="err_remark" style="display:none"></span>
+                            </div>
+                            @*<div class="form-group">
+                <label class="required">
+                    Reject Reason (TC) :
+                </label>
+                <textarea class="create_inputbox form-control" id="remark" name="remark"></textarea>
+                <span class="field-validation-error text-danger" id="err_remark" name="err_remark" style="display:none"></span>
+            </div>
+
+            <div class="form-group">
+                <label class="required">
+                    Reject Reason (EN) :
+                </label>
+                <textarea class="create_inputbox form-control" id="remark_en" name="remark_en"></textarea>
+                <span class="field-validation-error text-danger" id="err_remark_en" name="err_remark_en" style="display:none"></span>
+            </div>*@
+                        }
+
+
+
+
+                        <!-- /.box-body -->
+                    </div>
+                        <div class="row">
+                            <div class="box-body" style="margin-left:22px;">
+                                @if (Model.status == 0)
+                                {
+                                    <button type="button" class="btn btn-success bg-orange" onclick="location.href = '@Url.Action("UpdateProduct", "ProductRegistration", new { id = Model.id })'">Update</button>@:&nbsp;&nbsp;&nbsp;&nbsp;
+                                    <button type="button" class="btn btn-primary bg-green" onclick="ApproveRecord(1)">Approve</button>@:&nbsp; &nbsp; &nbsp; &nbsp;
+                                    <button type="button" class="btn btn-primary bg-red" onclick="ApproveRecord(-1)">Reject</button>@:&nbsp; &nbsp; &nbsp; &nbsp;
+                                }
+                                <button type="button" class="btn btn-primary" onclick="location.href = '@Url.Action("Index", "ProductRegistration",new { isBack = 1 })'">Back</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- /.col -->
+                </div>
+            <div class="col-xs-5">
+                <div class="box">
+                    <div class="box-body">
+                        <iframe id="iframeImg" name="iframeImg" src="" width="100%" height="760px" style="border: none;"></iframe>
+                    </div>
+                </div>
+            </div>
+            <!-- /.row -->
+        </div>
+
+    </section>
+}
+<div class="box">
+    <div style="font-size:18px;font-weight:bold;margin: 10px;">Remarks</div>
+    <div id="popupForm" class="form-popup hidden">
+        <div>
+            <form class="form-container">
+                <div id="div_error_msg" class="alert alert-danger alert-dismissible hidden">
+                    @*<button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>*@
+                    <h4><i class="icon fa fa-ban"></i> Fail!</h4>
+                    <span id="error_msg"></span>
+                </div>
+
+                <input type="hidden" id="question_id" name="question_id" value="" />
+
+                <div>
+                    <label>Remark</label>
+                    <textarea id="reg_remark" name="reg_remark"  class="form-control"></textarea>
+                </div>
+
+                <br />
+                <div class="btn-container">
+                    <button id="btn_remark_form_submit" type="button" class="btn update_btn">Create</button>
+                    <button id="btn_close_remark_form" type="button" class="btn cancel">Close</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="box-body">
+        <button type="button" class="btn btn-primary update_btn" id="btn_open_remark_form">Create Remark</button>
+        <table id="datatable1" class="table table-bordered table-hover">
+            <thead>
+                <tr>
+                    <th>Remarks</th>
+                    <th>Created By</th>
+                    <th>Create Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    if (Model.lst_remarks != null)
+                    {
+                        if (Model.lst_remarks.Count > 0)
+                        {
+                            foreach (var _remark in Model.lst_remarks)
+                            {
+                                <tr>
+                                    <td>@Html.Raw(_remark.remarks)</td>
+                                    <td>@_remark.username</td>
+                                    <td>@_remark.CreatedDate.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                                </tr>
+                            }
+                        }
+                    }
+
+                }
+
+            </tbody>
+        </table>
+    </div>
+</div>
+<style>
+
+    .question_field {
+        display: none;
+    }
+
+    .form-popup {
+        position: fixed;
+        z-index: 1;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    .form-container {
+        max-width: 600px;
+        margin: 10% auto;
+        padding: 20px;
+        background-color: #ffffff;
+        border-radius: 10px;
+    }
+
+        .form-container h2 {
+            text-align: center;
+        }
+
+        .form-container label,
+        .form-container input,
+        .form-container button {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+        }
+
+        .form-container .btn {
+            background-color: #4CAF50;
+            color: #ffffff;
+            cursor: pointer;
+            margin: 5px 20px;
+        }
+
+    .btn-container {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-around;
+    }
+
+    .form-container .cancel {
+        background-color: #ff0000;
+    }
+</style>
+<script>
+
+
+    function ApproveRecord(status) {
+        if (confirm("Are you confirm to approve/reject this record ?")) {
+            var formData = new FormData();
+            formData.append('id', $('#id').val());
+            formData.append('reg_remark', $('#reg_remark').val());
+            var isSubmit = true;
+
+            if (status == -1) {
+                if ($("#reject_reason").val() == 0 || $("#reject_reason").val() == "0") {
+                    $("#err_remark").html("reject reason is required.")
+                    $("#err_remark").css("display", "inline");
+                    isSubmit = false;
+                }
+                else {
+                    $("#err_remark").html("")
+                    $("#err_remark").css("display", "none");
+                }
+
+                //if ($("#remark").val() == null || $("#remark").val() == "") {
+                //    $("#err_remark").html("reject reason is required.")
+                //    $("#err_remark").css("display", "inline");
+                //    isSubmit = false;
+                //}
+                //else {
+                //    $("#err_remark").html("")
+                //    $("#err_remark").css("display", "none");
+                //}
+
+                //if ($("#remark_en").val() == null || $("#remark_en").val() == "") {
+                //    $("#err_remark_en").html("reject reason is required.")
+                //    $("#err_remark_en").css("display", "inline");
+                //    isSubmit = false;
+                //}
+                //else {
+                //    $("#err_remark_en").html("")
+                //    $("#err_remark_en").css("display", "none");
+                //}
+            }
+
+            if (isSubmit) {
+                var formData = new FormData();
+                formData.append('sua_id', $('#sua_id').val());
+                formData.append('id', $('#id').val());
+                formData.append('status', status);
+                formData.append('remark', $('#remark').val());
+                formData.append('remark_en', $('#remark_en').val());
+                formData.append('reject_reason', $('#reject_reason').val());
+
+                $.ajax({
+                    type: "POST",
+                    url: alias + "/ProductRegistration/ApproveProduct",
+                    data: formData,
+                    contentType: false,
+                    processData: false,
+                    success: function (response) {
+                        if (response.success == false) {
+                            $("#div_error_msg").removeClass("hidden");
+                            $("#error_msg").html(response.responseText);
+                        }
+                        else {
+                            if (status == -1) {
+                                alert("record rejected");
+                            }
+                            else if (status == 1){
+                                alert("record approved");
+                            }
+
+                            location.reload();
+                        }
+                    },
+                    failure: function (response) {
+                        console.log(response)
+                    },
+                    error: function (response) {
+                        console.log(response)
+                    }
+                });
+            }
+        }
+    }
+
+    function ClearForm() {
+        $("#reg_remark").val("");
+    }
+
+    $('#btn_open_remark_form').click(function () {
+        ClearForm()
+        $("#popupForm").removeClass("hidden");
+        var button = document.getElementById('btn_remark_form_submit');
+        button.onclick = AddRemarks;
+    });
+
+
+    $('#btn_close_remark_form').click(function () {
+        $("#popupForm").addClass("hidden");
+    });
+
+    function AddRemarks() {
+        var formData = new FormData();
+        formData.append('id', $('#id').val());
+        formData.append('reg_remark', $('#reg_remark').val());
+
+
+        $.ajax({
+            type: "POST",
+            url: alias + "/ProductRegistration/AddRemarks",
+            data: formData,
+            contentType: false,
+            processData: false,
+            success: function (response) {
+                if (response.success == false) {
+                    $("#div_error_msg").removeClass("hidden");
+                    $("#error_msg").html(response.responseText);
+                }
+                else {
+                    alert("record created");
+                    location.reload();
+                }
+            },
+            failure: function (response) {
+                console.log(response)
+            },
+            error: function (response) {
+                console.log(response)
+            }
+        });
+    }
+
+
+
+    var alias = '@(System.Configuration.ConfigurationManager.AppSettings["alias"].ToString())'
+
+
+
+    function zoomeImage(imageFile) {
+        const encodedImagePath = encodeURIComponent(imageFile);
+        $('#iframeImg').attr('src', alias + '/iframe/zoomImage_product_invoice.html?image=' + encodedImagePath)
+    }
+
+
+    function DownloadImage(imageFile) {
+        location.href = alias + "/ProductRegistration/GetPdf?fileName=" + imageFile;
+    }
+
+</script>
+<!-- /.content -->
+@section Scripts {
+    @Scripts.Render("~/AdminLTE/plugins/datatables/js")
+    @Scripts.Render("~/AdminLTE/plugins/datetimepicker/js")
+    @Scripts.Render("~/Scripts/Tables/Data")
+    @Scripts.Render("~/AdminLTE/plugins/select2/js")
+    @Scripts.Render("~/AdminLTE/plugins/input-mask/js")
+    @Scripts.Render("~/AdminLTE/plugins/momentjs/js")
+    @Scripts.Render("~/AdminLTE/plugins/daterangepicker/js")
+    @Scripts.Render("~/AdminLTE/plugins/colorpicker/js")
+    @Scripts.Render("~/AdminLTE/plugins/timepicker/js")
+    @Scripts.Render("~/AdminLTE/plugins/icheck/js")
+    @Scripts.Render("~/Scripts/Forms/Advanced")
+}

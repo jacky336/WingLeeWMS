@@ -1,0 +1,179 @@
+﻿@model ClubsCRM.Model.Model.Table.location
+
+
+
+@Styles.Render("~/AdminLTE/plugins/datatables/css")
+@Styles.Render("~/AdminLTE/plugins/datetimepicker/css")
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        Update Location
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="@Url.Action("Index", "Location",new {nav=1 })"><i class="fa fa-folder"></i>Location</a></li>
+        <li>Update Location</li>
+    </ol>
+</section>
+<!-- Main content -->
+@using (Html.BeginForm("LocationUpdate", "Location", FormMethod.Post, new
+{
+    enctype = "multipart/form-data",
+    id = "myForm"
+}))
+{
+    <section class="content">
+        @if (ViewBag.Error == false)
+        {
+            <div class="alert alert-success alert-dismissible">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="icon fa fa-check"></i> Success!</h4>
+                @Html.Raw(ViewBag.Message)
+            </div>
+        }
+        else if (ViewBag.Error == true)
+        {
+            <div class="alert alert-danger alert-dismissible">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="icon fa fa-ban"></i> Fail!</h4>
+                @Html.Raw(ViewBag.Message)
+            </div>
+        }
+
+
+
+    <div class="row">
+        <div class="col-xs-12">
+            @*<div class="box">
+                <div class="box-body">
+
+                </div>
+            </div>*@
+
+            <div class="nav-tabs-custom">
+                <ul class="nav nav-tabs">
+                    <li class="active"><a href="#tab_1" data-toggle="tab">TC</a></li>
+                    <li><a href="#tab_2" data-toggle="tab">EN</a></li>
+                </ul>
+                <div class="tab-content">
+                    <div class="tab-pane active" id="tab_1">
+                        <div class="form-group">
+                            <label class="required">
+                                Title
+                            </label>
+                            @Html.TextBoxFor(m => m.title_tc, new { @class = "create_inputbox form-control" })
+                            @Html.ValidationMessageFor(model => model.title_tc, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">
+                                Address
+                            </label>
+                            @Html.TextBoxFor(m => m.address_tc, new { @class = "create_inputbox form-control" })
+                            @Html.ValidationMessageFor(model => model.address_tc, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">
+                                Google Location
+                            </label>
+                            @Html.TextBoxFor(m => m.google_link_tc, new { @class = "create_inputbox form-control" })
+                        </div>
+
+                    </div>
+                    <div class="tab-pane" id="tab_2">
+
+
+                        <div class="form-group">
+                            <label class="required">
+                                Title
+                            </label>
+                            @Html.TextBoxFor(m => m.title_eng, new { @class = "create_inputbox form-control" })
+                            @Html.ValidationMessageFor(model => model.title_eng, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">
+                                Address
+                            </label>
+                            @Html.TextBoxFor(m => m.address_eng, new { @class = "create_inputbox form-control" })
+                            @Html.ValidationMessageFor(model => model.address_eng, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">
+                                Google Location
+                            </label>
+                            @Html.TextBoxFor(m => m.google_link_eng, new { @class = "create_inputbox form-control" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="box">
+                <div class="box-body">
+
+                    <div class="form-group">
+                        <label class="required">
+                            Email
+                        </label>
+                        @Html.TextBoxFor(m => m.email, new { @class = "create_inputbox form-control" })
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">
+                            Phone
+                        </label>
+                        @Html.TextBoxFor(m => m.phone, new { @class = "create_inputbox form-control" })
+                    </div>
+
+
+                    <div class="form-group">
+                        <label class="required">Type</label>
+                        <select id="type" name="type" class="create_inputbox form-control">
+                            <option value="gift_redemptioncenter">gift_redemptioncenter</option>
+                            <option value="worskhop_center">worskhop_center</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">Status</label>
+                        <select id="status" name="status" class="create_inputbox form-control">
+                            <option value="1">Yes</option>
+                            <option value="0">No</option>
+                        </select>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="box-body" style="margin-left:22px;">
+                <button type="submit" class="btn btn-primary update_btn">Update</button>
+                <button type="button" class="btn btn-primary" onclick="location.href = '@Url.Action("Index", "Location",new { isBack = 1 })'">Back</button>
+            </div>
+        </div>
+        <!-- /.box-body -->
+    </div>
+
+        <!-- /.col -->
+        <!-- /.row -->
+    </section>
+}
+<!-- /.content -->
+
+
+@section Scripts {
+    @Scripts.Render("~/AdminLTE/plugins/datatables/js")
+    @Scripts.Render("~/AdminLTE/plugins/datetimepicker/js")
+    @Scripts.Render("~/Scripts/Tables/Data")
+}
+<script type="text/javascript">
+    $("#status").val(@Model.status);
+    $("#type").val("@Model.type");
+</script>

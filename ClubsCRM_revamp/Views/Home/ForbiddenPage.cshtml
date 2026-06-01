@@ -1,0 +1,30 @@
+﻿
+@Styles.Render("~/AdminLTE/plugins/datatables/css")
+
+@{
+    ViewBag.Title = "Home KV";
+}
+
+
+<!-- Main content -->
+<section class="content-header">
+    <h1>
+        Forbidden Page
+    </h1>
+</section>
+<section class="content">
+    <div class="row">
+       Your account have no permission to access this page
+    </div>
+    <!-- /.row -->
+</section>
+<!-- /.content -->
+
+<script type="text/javascript">
+     var alias = '@(System.Configuration.ConfigurationManager.AppSettings["alias"].ToString())'
+</script>
+
+@section Scripts {
+    @Scripts.Render("~/AdminLTE/plugins/datatables/js")
+    @Scripts.Render("~/Scripts/Tables/Data")
+}

@@ -1,0 +1,195 @@
+﻿@{ ViewBag.Title = "Forms";
+    ViewBag.SubTitle = "Editors"; }
+
+@section Menu {
+    @Scripts.Render("~/Scripts/Forms/Editors/menu")
+}
+
+@Styles.Render("~/AdminLTE/plugins/bootstrap-wysihtml5/css")
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="box box-info">
+            <div class="box-header">
+                <h3 class="box-title">
+                    CK Editor
+                    <small>Advanced and full of features</small>
+                </h3>
+                <div class="pull-right box-tools">
+                    <button type="button" class="btn btn-info btn-sm" data-widget="collapse" data-toggle="tooltip" title="Collapse">
+                        <i class="fa fa-minus"></i>
+                    </button>
+                    <button type="button" class="btn btn-info btn-sm" data-widget="remove" data-toggle="tooltip" title="Remove">
+                        <i class="fa fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="box-body pad">
+                <form>
+                    @*<textarea id="editor1" name="editor1" rows="10" cols="80">
+                        This is my textarea to be replaced with CKEditor.
+                    </textarea>*@
+                </form>
+            </div>
+        </div>
+        <div class="box">
+            <div class="box-header">
+                <h3 class="box-title">
+                    Bootstrap WYSIHTML5
+                    <small>Simple and fast</small>
+                </h3>
+                <div class="pull-right box-tools">
+                    <button type="button" class="btn btn-default btn-sm" data-widget="collapse" data-toggle="tooltip" title="Collapse">
+                        <i class="fa fa-minus"></i>
+                    </button>
+                    <button type="button" class="btn btn-default btn-sm" data-widget="remove" data-toggle="tooltip" title="Remove">
+                        <i class="fa fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="box-body pad">
+                <form>
+                    <textarea class="textarea" placeholder="Place some text here" style="width: 100%; height: 200px; font-size: 14px; line-height: 18px; border: 1px solid #dddddd; padding: 10px;"></textarea>
+                </form>
+            </div>
+        </div>
+    </div>
+    <textarea id="editor1" name="editor1"></textarea>
+    <textarea id="editor2" name="editor2"></textarea>
+    @*<textarea id="editor"></textarea>*@
+</div>
+@*<script src="https://cdn.ckeditor.com/ckeditor5/34.0.0/classic/ckeditor.js"></script>
+    <script>
+        ClassicEditor.create(document.querySelector('#editor1'), {
+                    // Configuration options
+                    ckfinder: {
+                        uploadUrl: '/path/to/your/upload/endpoint', // Replace with your upload URL
+                    },
+                    toolbar: [
+                        'heading', '|',
+                        'bold', 'italic', 'link', '|',
+                        'imageUpload', // Enable image upload
+                        'bulletedList', 'numberedList', '|',
+                        'blockQuote', 'insertTable', 'undo', 'redo'
+                    ]
+                })
+                .catch(error => {
+                    console.error(error);
+                });
+    </script>*@
+@section Scripts {
+    @Scripts.Render("~/AdminLTE/plugins/ckeditor/js")
+    @Scripts.Render("~/AdminLTE/plugins/bootstrap-wysihtml5/js")
+    @Scripts.Render("~/Scripts/Forms/Editors")
+}
+<script>
+
+
+    function configureCKEditor(editorId) {
+        CKEDITOR.replace(editorId, {
+            filebrowserUploadUrl: '/BlogLanding/UploadImage', // Use a constant URL here
+            filebrowserUploadMethod: 'form'
+        });
+
+        // Bind the file upload function to the CKEditor instance
+        CKEDITOR.instances[editorId].on('filebrowserUpload', function (evt) {
+            evt.cancel(); // Prevent the default upload
+            // Now we can use the correct CKEditorFuncNum from the event
+            var CKEditorFuncNum = evt.data.funcNum;
+
+            // Example: to manually trigger upload (as needed)
+            // Implement your file handling logic
+        });
+    }
+
+    configureCKEditor('editor1');
+    configureCKEditor('editor2');
+
+    //CKEDITOR.replace('editor1', {
+    //    filebrowserUploadUrl: '/BlogLanding/UploadImage?CKEditorFuncNum=' + CKEditorFuncNum,
+    //    filebrowserUploadMethod : 'form'
+    //})
+    //CKEDITOR.on('dialogDefinition', function (ev) {
+    //    alert(111);
+    //    // Take the dialog name and its definition from the event data.
+    //    var dialogName = ev.data.name;
+    //    var dialogDefinition = ev.data.definition;
+    //    if (dialogName === 'image') {
+    //        // Modify dialog definition here, e.g., change the 'Upload' tab
+    //        dialogDefinition.onOk = function (e) {
+    //            // This code executes after the image is confirmed
+    //            // e.sender is the dialog instance
+    //            // Get the image URL from the dialog's input fields
+    //            var imageUrl = this.getValueOf('info', 'url');
+    //            alert(imageUrl);
+    //            // Add the image to the editor
+    //            editor.insertImage(imageUrl);
+    //            // Then close the dialog
+    //            e.sender.hide();
+    //        };
+    //    }
+    //});
+
+
+
+
+    //CKEDITOR.replace('editor1', {
+    //    filebrowserUploadUrl: '/upload',  // URL to handle the image upload
+    //    filebrowserUploadMethod: 'form'    // Use form method for uploading
+    //});
+
+    //CKEDITOR.on('instanceReady', function (evt) {
+    //    var editor = evt.editor;
+
+    //    // Enable drag-and-drop uploads
+    //    editor.on('dragover', function () {
+    //        this.data.preventDefault();
+    //    });
+
+    //    editor.on('drop', function (evt) {
+    //        var dataTransfer = evt.data.dataTransfer;
+    //        if (dataTransfer && dataTransfer.files && dataTransfer.files.length) {
+    //            evt.data.preventDefault();
+    //            uploadFiles(dataTransfer.files);
+    //        }
+    //    });
+    //});
+
+
+
+
+    //CKEDITOR.on('instanceReady', function (ev) {
+    //    // Add a custom handler after the instance is ready
+    //    CKEDITOR.style.addCustomHandler({
+    //        type: 'widget',
+    //        // Define your widget properties and behavior here
+    //        // Example:
+    //        // options: { ... },
+    //        // Other relevant properties
+    //    });
+
+    //    // Example of adding a custom style to your edito
+    //    // Setup any other instance-specific configurations here
+    //});
+
+
+    //CKEDITOR.replace('editor1', {
+    //    extraPlugins: 'uploadimage,uploadwidget,widget,filetools,notificationaggregator,widgetselection,lineutils,notification',
+    //    filebrowserUploadUrl: '/uploader/upload.php', // URL to your upload handler
+    //    on: {
+    //        fileUploadResponse: function (evt) {
+    //            // Action to trigger after upload
+    //            const response = evt.data.fileLoader.xhr.responseText;
+    //            // Parse or handle your response as needed
+    //            console.log('Upload complete:', response);
+
+    //            // Here, you can perform additional actions like updating UI
+    //        },
+    //        fileUploadRequest: function (evt) {
+    //            // Optional: Trigger action when the upload starts
+    //            console.log('Uploading image...');
+    //        }
+    //    }
+    //});
+
+</script>

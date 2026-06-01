@@ -1,0 +1,279 @@
+﻿@model WebApplication.Models.CRMWorkshopModel
+
+
+@Styles.Render("~/AdminLTE/plugins/datatables/css")
+@Styles.Render("~/AdminLTE/plugins/datetimepicker/css")
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        Create CRM Workshop
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="@Url.Action("Index", "CRMWorkshop",new {nav=1 })"><i class="fa fa-folder"></i>CRM Workshop</a></li>
+        <li>Create CRM Workshop</li>
+    </ol>
+</section>
+<!-- Main content -->
+@using (Html.BeginForm("CRMWorkShopCreate", "CRMWorkShop", FormMethod.Post, new
+{
+    enctype = "multipart/form-data",
+    id = "myForm"
+}))
+{
+    <section class="content">
+        @if (ViewBag.Error == false)
+        {
+            <div class="alert alert-success alert-dismissible">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="icon fa fa-check"></i> Success!</h4>
+                @Html.Raw(ViewBag.Message)
+            </div>
+        }
+        else if (ViewBag.Error == true)
+        {
+            <div class="alert alert-danger alert-dismissible">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="icon fa fa-ban"></i> Fail!</h4>
+                @Html.Raw(ViewBag.Message)
+            </div>
+        }
+
+
+
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="box">
+                    <div class="box-body">
+
+                        <div class="form-group">
+                            <label class="required">Campaign Code (Set only for one-off campaign; if set campaign code, will display a popup when campaign finished)</label>
+                            @Html.TextBoxFor(m => m.campaign_code, new { @class = "create_inputbox form-control" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">
+                                Event Title (TC)
+                            </label>
+                            @Html.TextBoxFor(m => m.title_tc, new { @class = "create_inputbox form-control" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">
+                                Event Title (EN)
+                            </label>
+                            @Html.TextBoxFor(m => m.title_eng, new { @class = "create_inputbox form-control" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">
+                                Html (TC)
+                            </label>
+                            @Html.TextAreaFor(m => m.html_tc, new { @class = "create_inputbox form-control", rows = 10, columns = 40 })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">
+                                Html (EN)
+                            </label>
+                            @Html.TextAreaFor(m => m.html_eng, new { @class = "create_inputbox form-control", rows = 10, columns = 40 })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">
+                                Event Description (TC)
+                            </label>
+                            @Html.TextAreaFor(m => m.desc_hk, new { @class = "create_inputbox form-control", rows = 10, columns = 40 })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">
+                                Event Description (EN)
+                            </label>
+                            @Html.TextAreaFor(m => m.desc_hk_en, new { @class = "create_inputbox form-control", rows = 10, columns = 40 })
+                        </div>
+
+
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-lg-4">
+                                    <label for="exampleInputFile" class="required">
+                                        KV Desktop Image (TC)  <font color="blue">Suggest size : 1920 x 640</font>
+                                    </label>
+                                    <input type="file" id="desktop_tc_img" name="desktop_tc_img" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-lg-4">
+                                    <label for="exampleInputFile" class="required">
+                                        KV Mobile Image (TC) <font color="blue">Suggest size : 720 x 800</font>
+                                    </label>
+                                    <input type="file" id="mobile_tc_img" name="mobile_tc_img" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-lg-4">
+                                    <label for="exampleInputFile" class="required">
+                                        KV Desktop Image (EN) <font color="blue">Suggest size :1920 x 640</font>
+                                    </label>
+                                    <input type="file" id="desktop_en_img" name="desktop_en_img" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-lg-4">
+                                    <label for="exampleInputFile" class="required">
+                                        KV Mobile Image (EN) <font color="blue">Suggest size : 720 x 800</font>
+                                    </label>
+                                    <input type="file" id="mobile_en_img" name="mobile_en_img" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-lg-4">
+                                    <label for="exampleInputFile" class="required">
+                                        Thumbnail Image (TC) <font color="blue">Suggest size : 600 x 400</font>
+                                    </label>
+                                    <input type="file" id="thumbnail_tc_img" name="thumbnail_tc_img" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-lg-4">
+                                    <label for="exampleInputFile" class="required">
+                                        Thumbnail Image (EN) <font color="blue">Suggest size : 600 x 400</font>
+                                    </label>
+                                    <input type="file" id="thumbnail_en_img" name="thumbnail_en_img" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Publish Type</label>
+                            <select id="publish_type" name="publish_type" class="create_inputbox form-control">
+                                <option value="1">Public</option>
+                                <option value="2">Private</option>
+                                <option value="3">Member</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Waiting List</label>
+                            <select id="waiting_list" name="waiting_list" class="create_inputbox form-control">
+                                <option value="0">No</option>
+                                <option value="1">Yes</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Status</label>
+                            <select id="status" name="status" class="create_inputbox form-control">
+                                <option value="1">Yes</option>
+                                <option value="0">No</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Close Date</label>
+                            <input id="close_datetime" name="close_datetime" type="text" class="form-control">
+                        </div>
+
+                        <div class="form-group">
+                            @Html.CheckBoxFor(m => m.is_landing, new { style = "display: inline-block; vertical-align: middle;" })
+                            <label class="required">Is Landing</label>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Theme</label>
+                            <br />
+                            @for (int i = 0; i < Model.workshop_theme_items.Count; i++)
+                            {
+                                <label><input type="checkbox" name="selected_workshop_theme"  onclick="toggleThemeCheckboxes(@i)" value="@Model.workshop_theme_items[i].Value" style="display: inline-block; vertical-align: middle;">@Model.workshop_theme_items[i].Text</label>
+                                @Html.Raw("&nbsp;")
+                            }
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">Product</label>
+                            <br />
+                            @for (int i = 0; i < Model.workshop_product_items.Count; i++)
+                            {
+                                <label><input type="checkbox" name="selected_workshop_product" value="@Model.workshop_product_items[i].Value" style="display: inline-block; vertical-align: middle;">@Model.workshop_product_items[i].Text</label>
+                                @Html.Raw("&nbsp;")
+                            }
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">
+                                Keywords (TC)
+                            </label>
+                            @Html.TextBoxFor(m => m.keywords_tc, new { @class = "create_inputbox form-control" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">
+                                Keywords (EN)
+                            </label>
+                            @Html.TextBoxFor(m => m.keywords_en, new { @class = "create_inputbox form-control" })
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="box-body" style="margin-left:22px;">
+                            <button type="submit" class="btn btn-primary create_btn">Create</button>
+                            <button type="button" class="btn btn-primary" onclick="location.href = '@Url.Action("Index", "CRMWorkshop",new { isBack = 1 })'">Back</button>
+                        </div>
+                    </div>
+                    <!-- /.box-body -->
+                </div>
+            </div>
+            <!-- /.col -->
+        </div>
+        <!-- /.row -->
+    </section>
+}
+<!-- /.content -->
+
+
+@section Scripts {
+    @Scripts.Render("~/AdminLTE/plugins/datatables/js")
+    @Scripts.Render("~/AdminLTE/plugins/datetimepicker/js")
+    @Scripts.Render("~/Scripts/Tables/Data")
+}
+<script type="text/javascript">
+
+
+    function toggleThemeCheckboxes(radioInex) {
+        // 1. Get all checkboxes belonging to this group
+        const checkboxes = document.getElementsByName('selected_workshop_theme');
+
+        if (radioInex == 0) {
+            checkboxes[0].checked = true;
+            checkboxes[1].checked = false;
+        }
+        else if (radioInex == 1) {
+            checkboxes[0].checked = false;
+            checkboxes[1].checked = true;
+        }
+    }
+
+
+
+    $("#close_datetime").datetimepicker({ format: 'Y-m-d H:i:s', timepicker: true });
+</script>

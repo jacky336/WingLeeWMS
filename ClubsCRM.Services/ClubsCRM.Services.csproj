@@ -1,0 +1,125 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{034414AC-6499-4DBF-B0D8-FD9F36C5FAE3}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>ClubsCRM.Services</RootNamespace>
+    <AssemblyName>ClubsCRM.Services</AssemblyName>
+    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.7\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.7\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.7\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.7\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.7\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.7\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WebApplication">
+      <HintPath>..\ClubsCRM.Model\bin\Debug\WebApplication.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="services\ChannelServices.cs" />
+    <Compile Include="services\ClubsCodeServices.cs" />
+    <Compile Include="services\clubsPointSevices.cs" />
+    <Compile Include="services\CouponCodeServices.cs" />
+    <Compile Include="services\crmWorkshopSevices.cs" />
+    <Compile Include="services\DeliveryAddressServices.cs" />
+    <Compile Include="services\DigitalFormServices.cs" />
+    <Compile Include="services\EdmContentServices.cs" />
+    <Compile Include="services\EmailTaskServices.cs" />
+    <Compile Include="services\EventOfferSevices.cs" />
+    <Compile Include="services\GCDMServices.cs" />
+    <Compile Include="services\HomeLandingSevices.cs" />
+    <Compile Include="services\locationSevices.cs" />
+    <Compile Include="services\LogServices.cs" />
+    <Compile Include="services\MemberServices.cs" />
+    <Compile Include="services\NPSSurveyServices.cs" />
+    <Compile Include="services\BatchJobStatusServices.cs" />
+    <Compile Include="services\OptionServices.cs" />
+    <Compile Include="services\OTPValidationServices.cs" />
+    <Compile Include="services\PointLogServices.cs" />
+    <Compile Include="services\ProductMonitorListServices.cs" />
+    <Compile Include="services\ProductServices.cs" />
+    <Compile Include="services\RedeemServices.cs" />
+    <Compile Include="services\RejectReasonSevices.cs" />
+    <Compile Include="services\ReportServices.cs" />
+    <Compile Include="services\SESPromotionSevices.cs" />
+    <Compile Include="services\systemMenuSevices.cs" />
+    <Compile Include="services\systemUserSevices.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="services\TestingSendListServices.cs" />
+    <Compile Include="services\TrainerServices.cs" />
+    <Compile Include="services\WarehouseLocationServices.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ClubsCRM.Model\ClubsCRM.Model.csproj">
+      <Project>{28003BD2-8790-45CC-B926-B2D471531404}</Project>
+      <Name>ClubsCRM.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\CLubsCRM.Repository\ClubsCRM.Repository.csproj">
+      <Project>{8bb3c34e-ce40-47b8-8426-181d7beaa043}</Project>
+      <Name>ClubsCRM.Repository</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ClubsCRM.Utilities\ClubsCRM.Utilities.csproj">
+      <Project>{BA955E78-EC2A-45F3-9069-7ED5FD3A5BE3}</Project>
+      <Name>ClubsCRM.Utilities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ClubsData.Repository\ClubsData.Repository.csproj">
+      <Project>{db8a7bc2-02dc-4d0c-a437-e7d7ca812573}</Project>
+      <Name>ClubsData.Repository</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

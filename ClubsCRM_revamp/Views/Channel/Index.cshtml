@@ -1,0 +1,208 @@
+﻿@model WebApplication.Models.ListChannelViewModel
+
+@Styles.Render("~/AdminLTE/plugins/datatables/css")
+
+@{
+    ViewBag.Title = "Channel List";
+}
+
+
+<!-- Main content -->
+<section class="content-header">
+    <h1>
+        Channel
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="@Url.Action("Index", "Channel",new {nav=1 })"><i class="fa fa-folder"></i>Channel</a></li>
+    </ol>
+</section>
+<section class="content">
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="box">
+                @using (Html.BeginForm("Index", "Channel", FormMethod.Post))
+                {
+                    <div class="box-body">
+                        <div class="col-xs-3">
+                            <label class="control-label">Title</label>
+                            @Html.TextBoxFor(m => m.title, new { @class = "form-control" })
+                        </div>
+
+                        <div class="col-xs-2">
+                            <label class="control-label">Status</label>
+                            @Html.DropDownListFor(model => model.status, new SelectList(Model.lst_status, "Value", "Text"), new { @class = "form-control" })
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="box-body" style="margin-left:22px;">
+                            <button type="submit" class="btn btn-info">Search</button>
+                            <button type="button" class="btn btn-primary" onclick="location.href = '@Url.Action("ChannelCreate", "Channel")'">Create Channel</button>
+                            <button type="button" class="btn btn-primary read_btn" onclick="ExportToExcel()">Export</button>
+                        </div>
+                    </div>
+                }
+
+
+                <!-- /.box-header -->
+                <div class="box-body">
+                    <table id="datatable1" class="table table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <th>Title (TC)</th>
+                                <th>Title (EN)</th>
+                                <th>District</th>
+                                <th>Status</th>
+                                <th>Display Order</th>
+                                <th>Detail</th>
+                                @*<th>Delete</th>*@
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                if (Model.lst_channel != null)
+                                {
+                                    if (Model.lst_channel.Count > 0)
+                                    {
+                                        foreach (var _channel in Model.lst_channel)
+                                        {
+                                                        <tr>                                                           
+                                                            <td>@_channel.title_tc</td>
+                                                            <td>@_channel.title_eng</td>
+                                                            <td>@_channel.district</td>
+                                                            <td>
+                                                                @if (_channel.status == 1)
+                                                                {
+                                                                    <b style="color:blue">Enable</b>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <b style="color:red">Disable</b>
+                                                                }
+                                                            </td>
+                                                            <td>
+                                                                @if (Model.status == 1)
+                                                                {
+                                                                    if (_channel.pre_id != 0)
+                                                                    {
+                                                                        <i class="fa fa-fw fa-arrow-circle-o-up update_btn" onclick="changeDisplayOrder('@_channel.pre_id', '@_channel.id')"></i>
+                                                                    }
+
+                                                                    if (_channel.next_id != 0)
+                                                                    {
+                                                                        <i class="fa fa-fw fa-arrow-circle-o-down update_btn" onclick="changeDisplayOrder('@_channel.next_id', '@_channel.id')"></i>
+                                                                    }
+                                                                }
+
+                                                            </td>
+                                                            <td>
+                                                                <button type="button" class="btn btn-success read_btn" onclick="location.href = '@Url.Action("ChannelUpdate", "Channel", new { id = _channel.id })'">Detail</button>&nbsp;&nbsp;&nbsp;
+
+                                                            </td>
+                                                            @*<td>
+                                                                <button type="button" class="btn btn-danger delete_btn" onclick="DeleteRecord(@_channel.id)">Delete</button>&nbsp;&nbsp;&nbsp;
+                                                            </td>*@
+                                                        </tr>
+                                        }
+                                    }
+                                }
+
+                            }
+
+                        </tbody>
+                    </table>
+                </div>
+                <!-- /.box-body -->
+            </div>
+        </div>
+        <!-- /.col -->
+    </div>
+    <!-- /.row -->
+</section>
+<!-- /.content -->
+
+<script type="text/javascript">
+     var alias = '@(System.Configuration.ConfigurationManager.AppSettings["alias"].ToString())'
+
+    $(document).ready(function () {
+        $('#datatable1').DataTable({
+            'paging': true,
+            'lengthChange': false,
+            'searching': false,
+            'ordering': false,
+            'info': true,
+            'autoWidth': false,
+            "stateSave": true,
+            "stateDuration": 60 * 10,
+        })
+    })
+
+
+    // Add an event listener to the popstate event
+    window.addEventListener('popstate', function (event) {
+        // Refresh your datatable here
+        refreshDataTable();
+    });
+
+    // Function to refresh the datatable
+    function refreshDataTable() {
+        // Code to refresh your datatable goes here
+        // For example:
+        var dataTable = $('#datatable1');
+        dataTable.clear();
+        dataTable.draw();
+    }
+
+
+    function changeDisplayOrder(swapId, OriginId) {
+        $.ajax({
+            type: "POST",
+            url: alias + "/Channel/UpdateDisplayOrder",
+            data: JSON.stringify({ swap_id: swapId, org_id: OriginId }),
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                location.reload();
+            },
+            failure: function (response) {
+            },
+            error: function (response) {
+            }
+        });
+    }
+
+    //function DeleteRecord(Id) {
+    //    if (confirm("Are you sure want to delete this record ?")) {
+    //        $.ajax({
+    //            type: "POST",
+    //            url: "/Channel/DeleteChannel",
+    //            data: JSON.stringify({ id: Id }),
+    //            contentType: "application/json; charset=utf-8",
+    //            dataType: "json",
+    //            success: function (response) {
+    //                alert("record deleted")
+    //                location.reload();
+    //                //alert("123");
+    //            },
+    //            failure: function (response) {
+    //                //alert(response.responseText);
+    //            },
+    //            error: function (response) {
+    //                //alert(response.responseText);
+    //            }
+    //        });
+    //    }
+    //}
+
+    function ExportToExcel() {
+
+        var url = alias + "/Channel/ExportToExcel"
+         DownloadExcelWithFetch(url, "channel_" + @DateTime.Now.ToString("yyyyMMddHHmmss") + ".xlsx");
+    }
+
+</script>
+
+@section Scripts {
+    @Scripts.Render("~/AdminLTE/plugins/datatables/js")
+    @Scripts.Render("~/Scripts/Tables/Data")
+}
